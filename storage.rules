@@ -1,0 +1,74 @@
+rules_version = '2';
+
+service firebase.storage {
+  match /b/{bucket}/o {
+
+    // ── Helpers
+    function isSignedIn()       { return request.auth != null; }
+    function currentId()        { return request.auth.uid; }
+    function isOwner(id)        { return isSignedIn() && currentId() == id; }
+    function isImage()          { return request.resource != null && request.resource.contentType.matches('image/.*'); }
+    function within(bytes)      { return request.resource != null && request.resource.size < bytes; }
+
+    // Firestore membership check for squads (default DB path required in Storage rules)
+    function isSquadMember(gid) {
+      return isSignedIn() &&
+             exists(/databases/(default)/documents/squads/$(gid)/members/$(currentId()));
+    }
+
+    // Business poster (custom claims set by your backend)
+    // Matches Firestore: businessAdmin == true OR businessVerified == true
+    function isBusinessPoster() {
+      return isSignedIn() &&
+        (request.auth.token.businessAdmin == true || request.auth.token.businessVerified == true);
+    }
+
+    // Default deny unless explicitly allowed below
+    match /{allPaths=**} {
+      allow read, write: if false;
+    }
+
+    // ─────────────────────────────────────────────────────────────
+    // Avatars: public read; owner-only write (images up to 5MB)
+    // ─────────────────────────────────────────────────────────────
+    match /avatars/{id}/{all=**} {
+      allow read: if true;
+      allow write: if isOwner(id) && isImage() && within(5 * 1024 * 1024);
+    }
+
+    // Banners: public read; owner-only write (images up to 5MB)
+    match /banners/{id}/{all=**} {
+      allow read: if true;
+      allow write: if isOwner(id) && isImage() && within(5 * 1024 * 1024);
+    }
+
+    // Posts (server-side only; signed URLs handle reads)
+    match /post-images/{all=**} {
+      allow read: if false;   // tokenized URL still works
+      allow write: if false;  // client cannot write
+    }
+
+    // ─────────────────────────────────────────────────────────────
+    // Explore event media (business-only writes)
+    // Path convention: /explore-event-images/{organizerUid}/{filename}
+    // ─────────────────────────────────────────────────────────────
+    match /explore-event-images/{uid}/{all=**} {
+      // Public read is optional; keep false if you prefer signed URLs only.
+      allow read: if false;
+
+      // Only the organizer herself AND with business poster claims can write
+      allow write: if isOwner(uid) && isBusinessPoster() && isImage() && within(10 * 1024 * 1024);
+    }
+
+    // ─────────────────────────────────────────────────────────────
+    // Group chat images
+    // If you want privacy, restrict read to members. (Recommended)
+    // ─────────────────────────────────────────────────────────────
+    match /group_chat_images/{groupId}/{all=**} {
+      // Change to true if you intentionally want public viewing
+      allow read: if isSquadMember(groupId);
+
+      allow write: if isImage() && within(5 * 1024 * 1024) && isSquadMember(groupId);
+    }
+  }
+}

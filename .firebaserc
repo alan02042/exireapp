@@ -1,0 +1,8 @@
+{
+  "projects": {
+    "default": "exire-go-out-find-connections",
+    "ExireBeta": "exire-go-out-find-connections"
+  },
+  "targets": {},
+  "etags": {}
+}

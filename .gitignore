@@ -1,0 +1,23 @@
+# Dependencies
+node_modules/
+functions/node_modules/
+
+# Firebase / build output
+.firebase/
+.next/
+functions/.next/
+
+# Logs & debug artifacts
+*.log
+database-debug.log
+firestore-debug.log
+firebase-debug.log
+pglite-debug.log
+
+# Misc
+.swp
+.DS_Store
+serviceAccountKey.json
+.env
+.env.local
+.env.production

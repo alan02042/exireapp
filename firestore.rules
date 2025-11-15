@@ -1,0 +1,334 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{db}/documents {
+
+    // ----------------------------------------------------------------
+    // Helpers
+    // ----------------------------------------------------------------
+    function isSignedIn() { return request.auth != null; }
+    function currentId() { return request.auth.uid; }
+    function isUser(id) { return isSignedIn() && currentId() == id; }
+    function isVerified() { return isSignedIn() && request.auth.token.email_verified == true; }
+    function isVerifiedUser(id) { return isVerified() && currentId() == id; }
+    function isAdmin() { return isSignedIn() && request.auth.token.admin == true; }
+
+    // Squads membership via subcollection
+    function isMemberOfSquad(groupId) {
+      return isSignedIn() && (
+        exists(/databases/$(db)/documents/squads/$(groupId)/members/$(currentId()))
+      );
+    }
+
+    // Groups membership: allow either a /members/{uid} subdoc OR participantIds contains uid
+    function isMemberOfGroup(groupId) {
+      return isSignedIn() && (
+        exists(/databases/$(db)/documents/groups/$(groupId)/members/$(currentId())) ||
+        (
+          let g = get(/databases/$(db)/documents/groups/$(groupId)).data;
+          let ids = g.participantIds != null ? g.participantIds : [];
+          currentId() in ids
+        )
+      );
+    }
+
+    // Business verification (custom claims)
+    function isBusinessVerified() {
+      return isSignedIn() &&
+             (request.auth.token.role == 'businessVerified' ||
+              request.auth.token.businessVerified == true);
+    }
+
+    // Can create sponsored posts? (admin or explicit capability flag)
+    function canCreateSponsoredPosts() {
+      return isAdmin() ||
+             (isSignedIn() &&
+              request.auth.token.capabilities != null &&
+              request.auth.token.capabilities.canCreateSponsoredPosts == true);
+    }
+
+    // Application approved decision in Firestore (supports camelCase + legacy)
+    function isApplicationApproved(uid) {
+      let hasNew = exists(/databases/$(db)/documents/businessApplications/$(uid)) &&
+        (
+          let app = get(/databases/$(db)/documents/businessApplications/$(uid)).data;
+          (app.applicationDecision.status == 'approved' ||
+           app.applicationDecision.status == 'auto_approved' ||
+           app.status == 'approved' ||
+           app.status == 'auto_approved')
+        );
+
+      let hasLegacy = exists(/databases/$(db)/documents/business_applications/$(uid)) &&
+        (
+          let app2 = get(/databases/$(db)/documents/business_applications/$(uid)).data;
+          (app2.applicationDecision.status == 'approved' ||
+           app2.applicationDecision.status == 'auto_approved' ||
+           app2.status == 'approved' ||
+           app2.status == 'auto_approved')
+        );
+
+      return hasNew || hasLegacy;
+    }
+
+    // Strict poster guard = must be businessVerified and app approved
+    function isBusinessPoster() {
+      return isBusinessVerified() && isApplicationApproved(currentId());
+    }
+
+    // ----------------------------------------------------------------
+    // COLLECTION-GROUP: notifications (works under ANY ancestor path)
+    //   - Use with collectionGroup('notifications') on the client
+    //   - Enforces ownership via doc field: ownerId == auth.uid
+    //   - Client may only toggle read flags
+    // ----------------------------------------------------------------
+    match /{path=**}/notifications/{noteId} {
+
+      // Allowed client update fields only (read toggles)
+      function notificationUserUpdateOnly() {
+        let diff = request.resource.data.diff(resource.data);
+        return diff.changedKeys().hasOnly(['isRead', 'readAt', 'updatedAt']) &&
+               request.resource.data.isRead is bool &&
+               (!diff.changedKeys().hasAny(['readAt']) || request.resource.data.readAt is timestamp) &&
+               (!diff.changedKeys().hasAny(['updatedAt']) || request.resource.data.updatedAt is timestamp);
+      }
+
+      // Immutable core (owner + content) must stay identical on client update
+      function notificationImmutableCoreIntact() {
+        return
+          request.resource.data.ownerId == resource.data.ownerId &&
+          request.resource.data.type == resource.data.type &&
+          request.resource.data.message == resource.data.message &&
+          request.resource.data.link == resource.data.link &&
+          request.resource.data.createdAt == resource.data.createdAt &&
+          (!('fromUser' in resource.data) || request.resource.data.fromUser == resource.data.fromUser) &&
+          (!('context'  in resource.data) || request.resource.data.context  == resource.data.context);
+      }
+
+      // (Server-side shape guard if you ever allow client create; we keep create=false)
+      function notificationCreateShape() {
+        return
+          request.resource.data.keys().hasAll(['ownerId','type','message','link','isRead','createdAt']) &&
+          request.resource.data.ownerId == currentId() && // if you ever open create to clients
+          request.resource.data.type is string &&
+          request.resource.data.message is string &&
+          request.resource.data.link is string &&
+          request.resource.data.isRead is bool &&
+          request.resource.data.createdAt is timestamp;
+      }
+
+      // Owner can read/list via collection group
+       allow read: if isSignedIn() && (
+        (resource.data.ownerId is string && resource.data.ownerId == currentId()) ||
+        (resource.data.recipientId is string && resource.data.recipientId == currentId())
+       );
+
+      // Writes: server/Admin only (clients denied create/delete)
+      allow create: if false;
+      allow delete: if false;
+
+      // Owner may toggle read flags only
+      allow update: if isSignedIn()
+                    && resource.data.ownerId == currentId()
+                    && notificationUserUpdateOnly()
+                    && notificationImmutableCoreIntact();
+    }
+
+    // ----------------------------------------------------------------
+    // USERS - owner-readable profile + owner-readable nested data
+    //   (No notifications rule here; the collection-group rule above governs it.)
+    // ----------------------------------------------------------------
+    match /users/{uid} {
+      // Owner check: either doc id == auth uid OR the user doc stores uid == auth uid
+      function ownsThisUserDoc() {
+        return isSignedIn() && (
+          uid == currentId() ||
+          (resource != null && resource.data.uid == currentId())
+        );
+      }
+
+      // Owner-readable profile (private-by-default)
+      allow read: if ownsThisUserDoc();
+      allow create: if isUser(uid);
+      allow update: if isUser(uid);
+      allow delete: if isUser(uid) || isAdmin();
+
+      // Default for other nested user subcollections
+      match /{collection=**}/{docId} {
+        allow read: if ownsThisUserDoc();
+        allow create, update, delete: if false;
+      }
+    }
+
+    // ----------------------------------------------------------------
+    // BUSINESS APPLICATIONS (camelCase) - server-only writes; user can read own
+    // ----------------------------------------------------------------
+    match /businessApplications/{uid} {
+      allow read: if isAdmin() || (isSignedIn() && resource.data.userId == currentId());
+      allow create, update, delete: if false;
+    }
+
+    // Manual review queue mirror - ADMIN ONLY
+    match /reviewQueues/businessApplications/{appId} {
+      allow read, write: if isAdmin();
+    }
+
+    // ----------------------------------------------------------------
+    // BUSINESSES (org profiles) + ADMINS + FOLLOWERS
+    // ----------------------------------------------------------------
+    match /businesses/{biz} {
+      allow read: if true;
+      allow create, update, delete: if false;
+
+      match /admins/{uid} {
+        allow read: if true;
+        allow create, update, delete: if false;
+      }
+
+      match /followers/{uid} {
+        allow read: if true;
+        allow create: if isUser(uid);
+        allow delete: if isUser(uid);
+        allow update: if false;
+      }
+    }
+
+    // ----------------------------------------------------------------
+    // HANDLES (server-only writes)
+    // ----------------------------------------------------------------
+    match /handles/{handle} {
+      allow read: if true;
+      allow create, update, delete: if false;
+    }
+
+    // ----------------------------------------------------------------
+    // POSTS (server-only writes; client reads)
+    // ----------------------------------------------------------------
+    match /posts/{postId} {
+      allow read: if true;
+      allow create, update, delete: if false;
+
+      match /comments/{commentId} {
+        allow read: if true;
+        allow create, update, delete: if false;
+      }
+    }
+
+    // ----------------------------------------------------------------
+    // COMMENTS (legacy top-level collection – keep if still used)
+    // ----------------------------------------------------------------
+    match /comments/{commentId} {
+      allow read: if true;
+      allow create, update, delete: if false;
+    }
+
+    // ----------------------------------------------------------------
+    // (REMOVED) Top-level NOTIFICATIONS
+    //   Replaced by collection-group rule above.
+    // ----------------------------------------------------------------
+
+    // ----------------------------------------------------------------
+    // SQUADS (public read; members can read/write inside)
+    // ----------------------------------------------------------------
+    match /squads/{groupId} {
+      allow read: if true;
+
+      allow create: if isSignedIn()
+                    && request.resource.data.organizerId == currentId();
+
+      allow update: if isSignedIn()
+                    && resource.data.organizerId == currentId()
+                    && request.resource.data.organizerId == resource.data.organizerId;
+
+      allow delete: if isSignedIn()
+                    && resource.data.organizerId == currentId();
+
+      match /members/{memberId} {
+        allow read: if isUser(memberId) || isMemberOfSquad(groupId);
+        allow create, update, delete: if isUser(memberId);
+      }
+
+      match /messages/{messageId} {
+        allow read, write: if isMemberOfSquad(groupId);
+      }
+    }
+
+    // ----------------------------------------------------------------
+    // GROUPS (public read; members can read/write messages)
+    // ----------------------------------------------------------------
+    match /groups/{groupId} {
+      allow read: if true;
+      allow create, update, delete: if false;
+
+      match /members/{memberId} {
+        allow read: if isUser(memberId) || isMemberOfGroup(groupId);
+        allow create, update, delete: if isUser(memberId);
+      }
+
+      match /messages/{messageId} {
+        allow read: if isMemberOfGroup(groupId);
+        allow create: if isMemberOfGroup(groupId)
+                      && request.resource.data.senderId == currentId();
+        allow update, delete: if false;
+      }
+    }
+
+    // ----------------------------------------------------------------
+    // EXPLORE - EVENTS (public read; business-only writes with approved application)
+    // ----------------------------------------------------------------
+    match /events/{eventId} {
+      allow read: if true;
+
+      allow create: if isSignedIn()
+                    && request.resource.data.organizerId == currentId()
+                    && isBusinessPoster()
+                    && (request.resource.data.sponsored != true || canCreateSponsoredPosts());
+
+      allow update: if isSignedIn()
+                    && resource.data.organizerId == currentId()
+                    && request.resource.data.organizerId == resource.data.organizerId
+                    && isBusinessPoster()
+                    && (
+                         (request.resource.data.sponsored == true && canCreateSponsoredPosts()) ||
+                         (request.resource.data.sponsored != true)
+                       );
+
+      allow delete: if isSignedIn()
+                    && resource.data.organizerId == currentId()
+                    && isBusinessPoster();
+
+      match /likes/{uid} {
+        allow read: if true;
+        allow create: if isSignedIn() && uid == currentId();
+        allow delete: if isSignedIn() && uid == currentId();
+        allow update: if false;
+      }
+
+      match /comments/{commentId} {
+        allow read: if true;
+        allow create: if isSignedIn()
+                      && request.resource.data.authorId == currentId();
+        allow update, delete: if false;
+      }
+    }
+
+    // ----------------------------------------------------------------
+    // USERS - Saved Explore Events
+    // ----------------------------------------------------------------
+    match /users/{uid}/savedExploreEvents/{eventId} {
+      allow read: if isUser(uid);
+      allow create: if isUser(uid)
+                    && request.resource.data.savedAt == request.time;
+      allow delete: if isUser(uid);
+      allow update: if false;
+    }
+
+    // ----------------------------------------------------------------
+    // USERS - Following Businesses
+    // ----------------------------------------------------------------
+    match /users/{uid}/followingBusinesses/{biz} {
+      allow read: if isUser(uid);
+      allow create: if isUser(uid);
+      allow delete: if isUser(uid);
+      allow update: if false;
+    }
+  }
+}
