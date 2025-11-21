@@ -9,7 +9,7 @@ export function LoadingCard() {
         <Card>
             <CardHeader>
                 <CardTitle className="flex items-center">
-                    <Loader2 className="mr-2 h-5 w-5 text-muted-foreground animate-spin" />
+                    <Loader2 className="mr-2 size-5 text-muted-foreground animate-spin" />
                     Loading...
                 </CardTitle>
             </CardHeader>

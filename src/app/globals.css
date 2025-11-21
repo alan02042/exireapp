@@ -133,7 +133,7 @@ body { font-family: var(--font-sans), system-ui, -apple-system, Segoe UI, Roboto
   @apply left-4;
 }
 .ais-SearchBox-submitIcon {
-  @apply h-4 w-4 text-muted-foreground;
+  @apply size-4 text-muted-foreground;
 }
 
 /* Right clear (×) button */

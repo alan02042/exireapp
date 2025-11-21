@@ -17,6 +17,7 @@ import { useAuth } from '@/lib/auth';
 import { cn } from '@/lib/utils';
 import type { FireTimestamp, MinimalAuthor } from '@/types/post';
 import { FollowBusinessButton } from '@/components/business/FollowBusinessButton';
+import Image from 'next/image';
 
 interface PostDetailModalProps {
   post: Post;
@@ -29,7 +30,7 @@ interface PostDetailModalProps {
 function CommentsErrorFallback({ error }: { error: Error }) {
   return (
     <div role="alert" className="p-4 text-center text-destructive bg-destructive/10 rounded-md">
-      <MessageSquareWarning className="mx-auto h-8 w-8 mb-2" />
+      <MessageSquareWarning className="mx-auto size-8 mb-2" />
       <p className="font-semibold">Could not load comments</p>
       <p className="text-sm">{error.message}</p>
     </div>
@@ -53,13 +54,11 @@ function toDate(v: unknown): Date | null {
   // {_seconds,_nanoseconds}
   // @ts-expect-error duck-typing
   if (v && typeof v === 'object' && typeof v._seconds === 'number') {
-    // @ts-expect-error
     return new Date(v._seconds * 1000 + Math.floor((v._nanoseconds ?? 0) / 1e6));
   }
   // {seconds,nanoseconds}
   // @ts-expect-error duck-typing
   if (v && typeof v === 'object' && typeof v.seconds === 'number') {
-    // @ts-expect-error
     return new Date(v.seconds * 1000 + Math.floor((v.nanoseconds ?? 0) / 1e6));
   }
   if (v instanceof Date) return v;
@@ -125,7 +124,7 @@ function InlinePost({
         {post.imageUrl ? (
           <div className="mt-3 rounded-lg overflow-hidden border">
             {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img
+            <Image
               src={post.imageUrl}
               alt="Post media"
               className="w-full h-auto object-cover"
@@ -253,7 +252,7 @@ export function PostDetailModal({
     <Dialog open={isOpen} onOpenChange={onOpenChange}>
       <DialogContent
         className={cn(
-          'p-0 fixed inset-0 m-0 w-[100svw] h-[100dvh] max-w-none rounded-none',
+          'p-0 fixed inset-0 m-0 w-svw h-dvh max-w-none rounded-none',
           'grid grid-rows-[auto,1fr,auto]',
           'sm:inset-auto sm:left-1/2 sm:top-1/2 sm:-translate-x-1/2 sm:-translate-y-1/2',
           'sm:rounded-2xl sm:border sm:shadow-lg sm:w-[min(95vw,960px)] sm:h-[min(90vh,820px)]'
@@ -284,7 +283,7 @@ export function PostDetailModal({
                 <Rethrow error={loadError} />
               ) : isLoadingComments ? (
                 <div className="flex items-center justify-center py-8">
-                  <Loader2 className="h-6 w-6 animate-spin" />
+                  <Loader2 className="size-6 animate-spin" />
                 </div>
               ) : (
                 <div className="space-y-4" role="list" aria-live="polite">
@@ -321,7 +320,7 @@ export function PostDetailModal({
                 disabled={pending}
               />
               <Button size="sm" type="submit" disabled={!text.trim() || pending}>
-                {pending ? <Loader2 className="h-4 w-4 animate-spin" /> : <Send className="h-4 w-4" />}
+                {pending ? <Loader2 className="size-4 animate-spin" /> : <Send className="size-4" />}
                 <span className="sr-only">Post comment</span>
               </Button>
             </form>

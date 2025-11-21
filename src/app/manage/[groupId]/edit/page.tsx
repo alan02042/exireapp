@@ -54,7 +54,7 @@ export default function EditGroupPage({ params }: { params: { groupId: string } 
     return (
       <AppLayout>
         <div className="container mx-auto py-8 px-4 text-center">
-          <Loader2 className="h-8 w-8 mx-auto mb-2 animate-spin text-primary" />
+          <Loader2 className="size-8 mx-auto mb-2 animate-spin text-primary" />
           <p>Checking permissions...</p>
         </div>
       </AppLayout>
@@ -65,7 +65,7 @@ export default function EditGroupPage({ params }: { params: { groupId: string } 
     return (
       <AppLayout>
         <div className="container mx-auto py-8 px-4 text-center">
-          <AlertTriangle className="h-8 w-8 mx-auto mb-2 text-destructive" />
+          <AlertTriangle className="size-8 mx-auto mb-2 text-destructive" />
           <h1 className="text-2xl font-bold">Access Denied</h1>
           <p>You are not authorized to edit this group.</p>
           <Button onClick={() => router.back()} className="mt-4">

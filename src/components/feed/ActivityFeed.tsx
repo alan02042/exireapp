@@ -206,7 +206,7 @@ export function ActivityFeed({
       {hasMore && (
         <div ref={loadMoreRef} className="flex justify-center py-6">
           {isLoadingMore ? (
-            <Loader2 className="h-8 w-8 animate-spin text-primary" />
+            <Loader2 className="size-8 animate-spin text-primary" />
           ) : (
             <Button onClick={loadMorePosts} variant="outline">
               Load More
@@ -217,7 +217,7 @@ export function ActivityFeed({
 
       {!hasMore && posts.length > 0 && (
         <div className="text-center text-muted-foreground py-6">
-          <p>You've reached the end of the line!</p>
+          <p>You&aposve reached the end of the line!</p>
         </div>
       )}
     </div>

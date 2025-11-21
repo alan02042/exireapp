@@ -19,7 +19,6 @@ export default function VenturesPage({ initialGroups }: Props) {
   const [wallCategories, setWallCategories] = useState<WallCategory[]>([]);
   const { currentUser } = useAuth();
   const [userProfile, setUserProfile] = useState<UserProfile | null>(null);
-  const [isLoading, setIsLoading] = useState(true);
 
   const searchParams = useSearchParams();
   const cityQuery = searchParams.get('city')?.trim() || undefined; // URL drives filtering
@@ -32,7 +31,6 @@ export default function VenturesPage({ initialGroups }: Props) {
 
   useEffect(() => {
     const fetchData = async () => {
-      setIsLoading(true);
       try {
         const wallCategoriesData = await getWallCategories();
         setWallCategories(
@@ -52,18 +50,17 @@ export default function VenturesPage({ initialGroups }: Props) {
         }
       } catch (error) {
         console.error('Failed to fetch data:', error);
-      } finally {
-        setIsLoading(false);
       }
     };
+
     fetchData();
   }, [myId]);
 
   return (
-    <div className="container mx-auto px-4 py-4 md:py-8">
-      <header className="mb-4 md:mb-8 text-center">
-        <h1 className="hidden md:flex text-3xl md:text-4xl font-bold font-headline mb-2 items-center justify-center">
-          <Backpack className="w-8 h-8 mr-3 text-primary" />
+    <div className="container mx-auto p-4 md:py-8">
+      <header className="mb-4 text-center md:mb-8">
+        <h1 className="mb-2 hidden items-center justify-center text-3xl font-bold font-headline md:flex md:text-4xl">
+          <Backpack className="mr-3 size-8 text-primary" />
           Ventures
         </h1>
         <p className="text-lg text-muted-foreground">Don&apos;t go alone. Join others.</p>
@@ -73,15 +70,14 @@ export default function VenturesPage({ initialGroups }: Props) {
         className="mt-2"
         mode="ventures"
         wallCategories={wallCategories}
-        defaultCity={userProfile?.city ?? undefined}   // UI hint only
+        defaultCity={userProfile?.city ?? undefined}
         country={userProfile?.country ?? undefined}
       />
 
       <GroupList
         filterType="one-time"
-        cityFilter={cityQuery}                 // URL-driven; no profile fallback
-        initialGroups={initialGroups}         // server-authoritative data
-        // disableClientFetch                   // uncomment if your GroupList supports this prop
+        cityFilter={cityQuery}
+        initialGroups={initialGroups}
       />
     </div>
   );

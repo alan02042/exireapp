@@ -53,7 +53,7 @@ interface ExploreEventCardProps {
   event: Event & {
     eventDate?: string;
     eventTime?: string;
-    startAtISO?: string; 
+    startAtISO?: string;
     city?: string;
     state?: string;
     country?: string;
@@ -65,7 +65,7 @@ interface ExploreEventCardProps {
     organizerHandle?: string;
     organizerAvatarUrl?: string;
     organizerUid?: string; // (often present)
-    organizerId?: string;  // (sometimes present)
+    organizerId?: string; // (sometimes present)
     organizerRole?: string;
     organizerBusinessVerified?: boolean;
     likesCount?: number;
@@ -177,11 +177,7 @@ export function ExploreEventCard({ event, className, onSavedChange }: ExploreEve
 
   // ----- Comments (open sheet) -----
   const [commentsOpen, setCommentsOpen] = useState(false);
-  const [commentCount, setCommentCount] = useState<number>(Math.max(0, Number(event.commentsCount || 0)));
-
-  const onCommentPosted = useCallback(() => {
-    setCommentCount((c) => c + 1);
-  }, []);
+  const [commentCount] = useState<number>(Math.max(0, Number(event.commentsCount || 0)));
 
   // ----- Share handler -----
   const onShare = useCallback(async () => {
@@ -214,15 +210,27 @@ export function ExploreEventCard({ event, className, onSavedChange }: ExploreEve
 
   return (
     <>
-      <Card className={cn('overflow-hidden shadow-md hover:shadow-lg transition-shadow duration-300', className)}>
+      <Card
+        className={cn(
+          'overflow-hidden shadow-md transition-shadow duration-300 hover:shadow-lg',
+          className
+        )}
+      >
         {/* Top bar: organizer + sponsored + follow */}
         <div className="flex items-center justify-between px-4 pt-3">
-          <div className="flex items-center gap-2 min-w-0">
-            <div className="relative h-7 w-7 rounded-[15px] overflow-hidden bg-muted shrink-0">
+          <div className="flex min-w-0 items-center gap-2">
+            <div className="relative shrink-0 size-7 overflow-hidden rounded-[15px] bg-muted">
               {organizerAvatar ? (
-                <Image src={organizerAvatar} alt={organizerHandle || 'Organizer'} fill style={{ objectFit: 'cover' }} />
+                <Image
+                  src={organizerAvatar}
+                  alt={organizerHandle || 'Organizer'}
+                  fill
+                  style={{ objectFit: 'cover' }}
+                />
               ) : (
-                <div className="h-full w-full grid place-content-center text-xs text-muted-foreground">🏷️</div>
+                <div className="grid size-full place-content-center text-xs text-muted-foreground">
+                  🏷️
+                </div>
               )}
             </div>
             <div className="truncate text-sm">
@@ -238,8 +246,8 @@ export function ExploreEventCard({ event, className, onSavedChange }: ExploreEve
             {showFollow && <FollowBusinessButton businessUid={String(businessUid)} />}
 
             {event.sponsored && (
-              <span className="ml-2 inline-flex items-center gap-1 rounded-full border bg-amber-50 px-2 py-0.5 text-[11px] font-medium text-amber-700">
-                <Sparkles className="h-3 w-3" /> Sponsored
+              <span className="inline-flex items-center gap-1 rounded-full border bg-amber-50 px-2 py-0.5 text-[11px] font-medium text-amber-700 ml-2">
+                <Sparkles className="size-3" /> Sponsored
               </span>
             )}
           </div>
@@ -248,7 +256,10 @@ export function ExploreEventCard({ event, className, onSavedChange }: ExploreEve
         {/* Image with overlays */}
         <div className="relative mt-2 h-48 w-full">
           <Image
-            src={event.imageUrl || `https://placehold.co/800x600?text=${encodeURIComponent(title || 'Event')}`}
+            src={
+              event.imageUrl ||
+              `https://placehold.co/800x600?text=${encodeURIComponent(title || 'Event')}`
+            }
             alt={title || 'Event image'}
             fill
             sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
@@ -257,7 +268,7 @@ export function ExploreEventCard({ event, className, onSavedChange }: ExploreEve
 
           {/* Price/Free pill (bottom-left) */}
           {price && (
-            <div className="absolute left-3 bottom-3 rounded-full bg-background/90 backdrop-blur px-2.5 py-1 text-[12px] font-semibold shadow">
+            <div className="absolute bottom-3 left-3 rounded-full bg-background/90 px-2.5 py-1 text-[12px] font-semibold shadow backdrop-blur">
               {price}
             </div>
           )}
@@ -268,7 +279,7 @@ export function ExploreEventCard({ event, className, onSavedChange }: ExploreEve
               variant="secondary"
               size="xs"
               className={cn(
-                'h-8 w-8 rounded-full bg-black/55 text-white hover:bg-primary/90',
+                'size-8 rounded-full bg-black/55 text-white hover:bg-primary/90',
                 saved && 'bg-primary text-primary-foreground'
               )}
               aria-label={saved ? 'Unsave event' : 'Save event'}
@@ -276,12 +287,12 @@ export function ExploreEventCard({ event, className, onSavedChange }: ExploreEve
               onClick={onSaveClick}
               disabled={saving}
             >
-              <Bookmark className={cn('h-4 w-4', saved && 'fill-current')} />
+              <Bookmark className={cn('size-4', saved && 'fill-current')} />
             </Button>
 
             <Link
               href="/ventures/create"
-              className="rounded-full bg-primary text-primary-foreground text-[12px] font-semibold px-3 py-1 shadow hover:opacity-90"
+              className="rounded-full bg-primary px-3 py-1 text-[12px] font-semibold text-primary-foreground shadow hover:opacity-90"
             >
               Create a Venture
             </Link>
@@ -290,13 +301,17 @@ export function ExploreEventCard({ event, className, onSavedChange }: ExploreEve
 
         {/* Details */}
         <CardContent className="p-4">
-          <h3 className="text-base md:text-lg font-bold font-headline line-clamp-2">{title}</h3>
-          {desc && <p className="text-sm text-muted-foreground mt-1 line-clamp-2">{desc}</p>}
+          <h3 className="font-headline text-base font-bold md:text-lg line-clamp-2">{title}</h3>
+          {desc && (
+            <p className="mt-1 text-sm text-muted-foreground line-clamp-2">
+              {desc}
+            </p>
+          )}
 
           <div className="mt-3 space-y-1.5 text-sm text-muted-foreground">
             {(dateStr || timeStr) && (
               <div className="flex items-center">
-                <CalendarIcon className="mr-2 h-4 w-4" />
+                <CalendarIcon className="mr-2 size-4" />
                 <span>
                   {dateStr}
                   {timeStr ? ` • ${timeStr}` : ''}
@@ -304,8 +319,13 @@ export function ExploreEventCard({ event, className, onSavedChange }: ExploreEve
               </div>
             )}
             {where && (
-              <Link href={mapUrl} target="_blank" rel="noopener noreferrer" className="flex items-center hover:underline">
-                <MapPin className="mr-2 h-4 w-4" />
+              <Link
+                href={mapUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="flex items-center hover:underline"
+              >
+                <MapPin className="mr-2 size-4" />
                 <span className="truncate">{where}</span>
               </Link>
             )}
@@ -316,7 +336,7 @@ export function ExploreEventCard({ event, className, onSavedChange }: ExploreEve
             <div className="mt-3">
               <Button asChild className="w-full">
                 <Link href={event.ticketUrl} target="_blank" rel="noopener noreferrer">
-                  <BadgeDollarSign className="mr-2 h-4 w-4" />
+                  <BadgeDollarSign className="mr-2 size-4" />
                   Get Tickets
                 </Link>
               </Button>
@@ -325,11 +345,14 @@ export function ExploreEventCard({ event, className, onSavedChange }: ExploreEve
         </CardContent>
 
         {/* Social / Actions row */}
-        <CardFooter className="flex items-center justify-between px-4 pb-4 pt-0">
+        <CardFooter className="flex items-center justify-between px-4 pt-0 pb-4">
           <div className="flex items-center text-sm text-muted-foreground">
-            <Users className="mr-1.5 h-4 w-4 text-primary" />
+            <Users className="mr-1.5 size-4 text-primary" />
             <span className="font-medium">
-              {Array.isArray((event as any).attendees) ? (event as any).attendees.length : 0} going
+              {Array.isArray((event as any).attendees)
+                ? (event as any).attendees.length
+                : 0}{' '}
+              going
             </span>
           </div>
 
@@ -341,7 +364,7 @@ export function ExploreEventCard({ event, className, onSavedChange }: ExploreEve
               disabled={liking}
               className="select-none"
             >
-              <Heart className="h-4 w-4" />
+              <Heart className="size-4" />
               <span className="text-xs">{likeCount || ''}</span>
             </ActionIcon>
 
@@ -350,7 +373,7 @@ export function ExploreEventCard({ event, className, onSavedChange }: ExploreEve
               onClick={() => setCommentsOpen(true)}
               className="select-none"
             >
-              <MessageCircle className="h-4 w-4" />
+              <MessageCircle className="size-4" />
               <span className="text-xs">{commentCount || ''}</span>
             </ActionIcon>
 
@@ -359,7 +382,7 @@ export function ExploreEventCard({ event, className, onSavedChange }: ExploreEve
               onClick={onShare}
               className="select-none"
             >
-              <Share2 className="h-4 w-4" />
+              <Share2 className="size-4" />
               <span className="text-xs">Share</span>
             </ActionIcon>
           </div>
@@ -372,8 +395,6 @@ export function ExploreEventCard({ event, className, onSavedChange }: ExploreEve
         open={commentsOpen}
         onOpenChange={setCommentsOpen}
         title={title}
-        // If you later add this prop to the sheet, wire it here:
-        // onNewComment={onCommentPosted}
       />
     </>
   );

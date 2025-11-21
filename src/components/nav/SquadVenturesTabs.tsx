@@ -36,7 +36,7 @@ export default function SquadVenturesTabs() {
 
       {/* Quick create bar below the tabs */}
       <div className="sm:hidden bg-background">
-        <div className="container mx-auto max-w-7xl px-4 pt-3 pb-3">
+        <div className="container mx-auto max-w-7xl px-4 py-3">
           <GroupComposerBar defaultMode={isSquads ? 'squad' : 'venture'} />
         </div>
       </div>
@@ -72,7 +72,7 @@ function TabLink({
       {active && (
         <motion.span
           layoutId="squad-ventures-underline"
-          className="absolute bottom-0 left-0 right-0 h-[2px] bg-primary"
+          className="absolute bottom-0 inset-x-0 h-[2px] bg-primary"
           transition={
             prefersReducedMotion
               ? { duration: 0 }

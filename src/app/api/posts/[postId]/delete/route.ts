@@ -131,7 +131,7 @@ function bearerFrom(req: NextRequest): string | null {
 export async function DELETE(
   request: NextRequest,
   { params }: { params: { postId: string } }
-): Promise<NextResponse<ApiResponse<{}>>> {
+): Promise<NextResponse<ApiResponse<Record<string, never>>>> {
   const postId = params?.postId;
   if (!postId) {
     return noStore({ success: false, message: 'Post ID is required.' }, 400);

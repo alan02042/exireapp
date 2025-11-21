@@ -36,7 +36,7 @@ export function Header() {
           {/* Add a tiny text node so the font is actually used */}
           <span className="text-sm text-muted-foreground">Exire</span>
           <div className="flex items-center gap-3">
-            <div className="h-8 w-8 rounded-full bg-muted animate-pulse" />
+            <div className="size-8 rounded-full bg-muted animate-pulse" />
           </div>
         </div>
       </header>
@@ -72,7 +72,7 @@ export function Header() {
                   pathname === link.href ? 'text-foreground' : 'text-foreground/60'
                 )}
               >
-                <link.icon className="mr-2 h-4 w-4" />
+                <link.icon className="mr-2 size-4" />
                 {link.label}
               </Link>
             ))}
@@ -102,7 +102,7 @@ export function Header() {
                 aria-label="Manage Squads or Ventures"
                 className="hidden md:inline-flex"
               >
-                <LayoutDashboard className="w-5 h-5 text-muted-foreground hover:text-primary transition-colors" />
+                <LayoutDashboard className="size-5 text-muted-foreground hover:text-primary transition-colors" />
               </Link>
 
               {/* Avatar dropdown */}
@@ -110,7 +110,7 @@ export function Header() {
                 <DropdownMenuTrigger asChild>
                   <Button
                     variant="ghost"
-                    className="relative h-8 w-8 p-0 rounded-full focus:outline-none focus:ring-0"
+                    className="relative size-8 p-0 rounded-full focus:outline-none focus:ring-0"
                   >
                     <UserAvatar user={avatarUser as any} size="sm" className="shrink-0" />
                   </Button>
@@ -131,19 +131,19 @@ export function Header() {
                   <DropdownMenuSeparator />
                   <DropdownMenuItem asChild>
                     <Link href={`/profile/${(currentUser?.id ?? firebaseUser?.uid) || ''}`}>
-                      <User className="mr-2 h-4 w-4" />
+                      <User className="mr-2 size-4" />
                       <span>Profile</span>
                     </Link>
                   </DropdownMenuItem>
                   <DropdownMenuItem asChild>
                     <Link href="/settings">
-                      <Settings className="mr-2 h-4 w-4" />
+                      <Settings className="mr-2 size-4" />
                       <span>Settings</span>
                     </Link>
                   </DropdownMenuItem>
                   <DropdownMenuSeparator />
                   <DropdownMenuItem onClick={() => signOut()}>
-                    <LogOut className="mr-2 h-4 w-4" />
+                    <LogOut className="mr-2 size-4" />
                     <span>Log out</span>
                   </DropdownMenuItem>
                 </DropdownMenuContent>

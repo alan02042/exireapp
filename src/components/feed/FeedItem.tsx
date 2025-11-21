@@ -13,7 +13,11 @@ import { UserAvatar } from '@/components/ui/UserAvatar';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardFooter, CardHeader } from '@/components/ui/card';
 import {
-  DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger, DropdownMenuSeparator,
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuItem,
+  DropdownMenuTrigger,
+  DropdownMenuSeparator,
 } from '@/components/ui/dropdown-menu';
 import {
   MessageCircle,
@@ -71,7 +75,9 @@ export function FeedItem({ post, onUpdatePostInFeed, onDeletePostInFeed }: FeedI
   const closeComments = () => {
     const params = new URLSearchParams(searchString);
     params.delete('comments');
-    router.replace(params.size ? `${pathname}?${params.toString()}` : pathname, { scroll: false });
+    router.replace(params.size ? `${pathname}?${params.toString()}` : pathname, {
+      scroll: false,
+    });
   };
 
   // —— Safe derived fields (tolerate legacy + denormalized) ——
@@ -80,8 +86,7 @@ export function FeedItem({ post, onUpdatePostInFeed, onDeletePostInFeed }: FeedI
   const authorAvatar =
     post.author?.avatarUrl ?? post.author?.photoURL ?? (post as any).authorAvatarUrl ?? null;
 
-  const businessUid =
-    (post.author as any)?.uid ?? (post as any)?.authorId ?? null;
+  const businessUid = (post.author as any)?.uid ?? (post as any)?.authorId ?? null;
 
   const isBusinessAuthor =
     ['business', 'business-admin'].includes((post.author as any)?.role) ||
@@ -89,10 +94,7 @@ export function FeedItem({ post, onUpdatePostInFeed, onDeletePostInFeed }: FeedI
     (post as any)?.authorType === 'business';
 
   const showFollow =
-    isBusinessAuthor &&
-    !!businessUid &&
-    !!currentUserId &&
-    currentUserId !== String(businessUid);
+    isBusinessAuthor && !!businessUid && !!currentUserId && currentUserId !== String(businessUid);
 
   const ago = timeAgoHelper(post.createdAt);
   const commentsCount =
@@ -164,7 +166,9 @@ export function FeedItem({ post, onUpdatePostInFeed, onDeletePostInFeed }: FeedI
   // ✅ Stable share URL memo (uses searchString, not the object)
   const shareUrl = useMemo(() => {
     if (typeof window === 'undefined') return '';
-    const base = `${window.location.origin}${pathname}${searchString ? `?${searchString}` : ''}`;
+    const base = `${window.location.origin}${pathname}${
+      searchString ? `?${searchString}` : ''
+    }`;
     return `${base}#post-${post.id}`;
   }, [pathname, searchString, post.id]);
 
@@ -210,7 +214,10 @@ export function FeedItem({ post, onUpdatePostInFeed, onDeletePostInFeed }: FeedI
 
   return (
     <>
-      <Card id={`post-${post.id}`} className="mb-4 rounded-2xl shadow-sm overflow-hidden w/full">
+      <Card
+        id={`post-${post.id}`}
+        className="mb-4 w-full overflow-hidden rounded-2xl shadow-sm"
+      >
         <CardHeader className="flex flex-row items-center gap-3 px-4 py-3">
           {/* ✅ supply photoURL to satisfy UserAvatar type */}
           <UserAvatar
@@ -220,10 +227,10 @@ export function FeedItem({ post, onUpdatePostInFeed, onDeletePostInFeed }: FeedI
               photoURL: authorAvatar,
             }}
           />
-          <div className="flex-1 min-w-0">
+          <div className="min-w-0 flex-1">
             <Link
               href={authorUid ? `/profile/${authorUid}` : '#'}
-              className="font-semibold hover:underline block truncate"
+              className="block truncate font-semibold hover:underline"
               prefetch={false}
               aria-disabled={!authorUid}
               onMouseEnter={() => {
@@ -245,38 +252,38 @@ export function FeedItem({ post, onUpdatePostInFeed, onDeletePostInFeed }: FeedI
           <DropdownMenu>
             <DropdownMenuTrigger asChild>
               <Button variant="ghost" size="xs" aria-label="Post menu">
-                <MoreVertical className="h-5 w-5" />
+                <MoreVertical className="size-5" />
               </Button>
             </DropdownMenuTrigger>
             <DropdownMenuContent align="end">
               {authorUid === currentUserId && (
                 <>
                   <DropdownMenuItem onSelect={() => setIsEditing(true)}>
-                    <Edit className="mr-2 h-4 w-4" />
+                    <Edit className="mr-2 size-4" />
                     Edit Post
                   </DropdownMenuItem>
                   <DropdownMenuItem onSelect={handleDelete}>
-                    <Trash2 className="mr-2 h-4 w-4" />
+                    <Trash2 className="mr-2 size-4" />
                     Delete Post
                   </DropdownMenuItem>
                   <DropdownMenuSeparator />
                 </>
               )}
               <DropdownMenuItem onSelect={() => toast({ title: 'Report submitted' })}>
-                <Flag className="mr-2 h-4 w-4" />
+                <Flag className="mr-2 size-4" />
                 Report Post
               </DropdownMenuItem>
               <DropdownMenuSeparator />
               <DropdownMenuItem onSelect={nativeShare}>
-                <Share2 className="mr-2 h-4 w-4" />
+                <Share2 className="mr-2 size-4" />
                 Share…
               </DropdownMenuItem>
               <DropdownMenuItem onSelect={copyLink}>
-                <LinkIcon className="mr-2 h-4 w-4" />
+                <LinkIcon className="mr-2 size-4" />
                 Copy link
               </DropdownMenuItem>
               <DropdownMenuItem onSelect={copyLink}>
-                <Send className="mr-2 h-4 w-4" />
+                <Send className="mr-2 size-4" />
                 Send
               </DropdownMenuItem>
             </DropdownMenuContent>
@@ -291,18 +298,21 @@ export function FeedItem({ post, onUpdatePostInFeed, onDeletePostInFeed }: FeedI
             open={isOpen}
             onOpenChange={(v) => (v ? openComments() : closeComments())}
             onCommentAdded={() => {
-              const next = (typeof post.commentsCount === 'number'
-                ? post.commentsCount
-                : post.comments?.length ?? 0) + 1;
+              const next =
+                (typeof post.commentsCount === 'number'
+                  ? post.commentsCount
+                  : post.comments?.length ?? 0) + 1;
 
               onUpdatePostInFeed({ ...post, commentsCount: next });
             }}
           />
 
           {post.imageUrl && (
-            <div
-              className="relative aspect-video w-full overflow-hidden rounded-lg cursor-pointer"
+            <button
+              type="button"
+              className="relative w-full overflow-hidden rounded-lg aspect-video cursor-pointer focus:outline-none focus:ring-2 focus:ring-primary focus:ring-offset-2"
               onClick={() => setLightboxImageUrl(post.imageUrl || null)}
+              aria-label="Open image in full view"
             >
               <Image
                 src={getOptimizedImageUrl(post.imageUrl, '1024x1024')}
@@ -311,7 +321,7 @@ export function FeedItem({ post, onUpdatePostInFeed, onDeletePostInFeed }: FeedI
                 sizes="(max-width: 672px) 100vw, 672px"
                 style={{ objectFit: 'cover' }}
               />
-            </div>
+            </button>
           )}
 
           {post.linkUrl && (
@@ -320,7 +330,7 @@ export function FeedItem({ post, onUpdatePostInFeed, onDeletePostInFeed }: FeedI
                 href={post.linkUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="text-sm text-primary hover:underline break-all"
+                className="break-all text-sm text-primary hover:underline"
               >
                 {post.linkUrl}
               </a>
@@ -329,7 +339,7 @@ export function FeedItem({ post, onUpdatePostInFeed, onDeletePostInFeed }: FeedI
         </CardContent>
 
         <CardFooter className="border-t p-2 sm:p-3">
-          <div className="grid grid-cols-3 w-full">
+          <div className="grid w-full grid-cols-3">
             <ActionIcon
               onClick={handleLike}
               disabled={likeBusy}
@@ -337,11 +347,11 @@ export function FeedItem({ post, onUpdatePostInFeed, onDeletePostInFeed }: FeedI
               className="h-9 w-full justify-center"
             >
               <Heart
-                className={`h-4 w-4 ${viewerHasLiked ? 'text-red-500' : ''}`}
+                className={`size-4 ${viewerHasLiked ? 'text-red-500' : ''}`}
                 fill={viewerHasLiked ? 'currentColor' : 'none'}
               />
               <span className="tabular-nums text-xs sm:text-sm">{likesCount}</span>
-              <span className="text-[11px] sm:text-sm text-foreground/80">
+              <span className="text-[11px] text-foreground/80 sm:text-sm">
                 {likesCount === 1 ? 'Like' : 'Likes'}
               </span>
             </ActionIcon>
@@ -353,9 +363,9 @@ export function FeedItem({ post, onUpdatePostInFeed, onDeletePostInFeed }: FeedI
               aria-label={`${commentsCount} ${commentsCount === 1 ? 'comment' : 'comments'}`}
               className="h-9 w-full justify-center"
             >
-              <MessageCircle className="h-4 w-4" />
+              <MessageCircle className="size-4" />
               <span className="tabular-nums text-xs sm:text-sm">{commentsCount}</span>
-              <span className="text-[11px] sm:text-sm text-foreground/80">
+              <span className="text-[11px] text-foreground/80 sm:text-sm">
                 {commentsCount === 1 ? 'Comment' : 'Comments'}
               </span>
             </ActionIcon>
@@ -365,8 +375,8 @@ export function FeedItem({ post, onUpdatePostInFeed, onDeletePostInFeed }: FeedI
               aria-label="Share post"
               className="h-9 w-full justify-center"
             >
-              <Share2 className="h-4 w-4" />
-              <span className="text-[11px] sm:text-sm text-foreground/80">Share</span>
+              <Share2 className="size-4" />
+              <span className="text-[11px] text-foreground/80 sm:text-sm">Share</span>
             </ActionIcon>
           </div>
         </CardFooter>

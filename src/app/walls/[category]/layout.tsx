@@ -37,7 +37,7 @@ export default function CategoryLayout({ children, params }: Props) {
       {/* Composer for slug pages only (mobile by default) */}
       {showComposer && (
         <div className="sm:hidden bg-background">
-          <div className="mx-auto w-full max-w-3xl px-4 pt-3 pb-3">
+          <div className="mx-auto w-full max-w-3xl px-4 py-3">
             <PostComposerBar associatedWallSlug={wallSlug} />
           </div>
         </div>

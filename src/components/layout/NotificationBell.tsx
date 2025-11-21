@@ -98,15 +98,15 @@ export function NotificationBell() {
           aria-expanded={open}
           aria-controls={contentId}
           className={cn(
-            'relative h-8 w-8 rounded-full flex items-center justify-center transition-colors',
+            'relative size-8 rounded-full flex items-center justify-center transition-colors',
             open ? 'text-primary' : 'text-black dark:text-white'
           )}
         >
           <Bell size={ICON_SIZE} strokeWidth={STROKE} />
           {unreadCount > 0 && (
-            <span className="absolute -top-0.5 -right-0.5 h-2.5 w-2.5">
-              <span className="absolute inline-flex h-full w-full rounded-full opacity-75 animate-ping bg-primary" />
-              <span className="relative inline-flex h-2.5 w-2.5 rounded-full bg-primary ring-2 ring-background" />
+            <span className="absolute -top-0.5 -right-0.5 size-2.5">
+              <span className="absolute inline-flex size-full rounded-full opacity-75 animate-ping bg-primary" />
+              <span className="relative inline-flex size-2.5 rounded-full bg-primary ring-2 ring-background" />
             </span>
           )}
         </button>

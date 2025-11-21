@@ -43,8 +43,8 @@ function SignupPageContent() {
   return (
     <Card className="w-full max-w-sm rounded-[12px]">
       <CardHeader className="text-center">
-        <TitleIcon className="mx-auto h-12 w-12 text-primary mb-2" />
-        <CardTitle className="text-2xl font-headline">{title}</CardTitle>
+      <TitleIcon className="mx-auto mb-2 size-12 text-primary" />
+      <CardTitle className="font-headline text-2xl">{title}</CardTitle>
         <CardDescription>{description}</CardDescription>
       </CardHeader>
 
@@ -70,7 +70,7 @@ function SignupPageContent() {
 
 export default function SignupPage() {
   return (
-    <div className="min-h-screen flex items-center justify-center p-4">
+    <div className="flex min-h-screen items-center justify-center p-4">
       <Suspense fallback={<div>Loading…</div>}>
         <SignupPageContent />
       </Suspense>

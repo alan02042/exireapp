@@ -136,7 +136,7 @@ export function NotificationsPanel({
           {notifications.length === 0 ? (
             <p className="py-16 text-center text-muted-foreground">No notifications yet.</p>
           ) : (
-            <ul className="divide-y" role="list" aria-live="polite">
+            <ul className="divide-y" aria-live="polite">
               {notifications.map((n) => {
                 const created = toJSDate((n as any).createdAt);
                 const unread = !isRowRead(n);
@@ -204,7 +204,7 @@ export function NotificationsPanel({
                 } as const;
 
                 return (
-                  <li role="listitem" key={n.id} className="p-0">
+                  <li key={n.id} className="p-0">
                     {href ? (
                       <Link
                         href={href}

@@ -10,7 +10,7 @@ export function SavedExploreEventsPopover() {
     <Popover>
       <PopoverTrigger asChild>
         <Button type="button" className="inline-flex items-center rounded-md border px-3 py-2 text-sm hover:bg-accent" variant="outline">
-          <Bookmark className="w-4 h-4 mr-2" />
+          <Bookmark className="size-4 mr-2" />
           Saved
         </Button>
       </PopoverTrigger>

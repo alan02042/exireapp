@@ -1,6 +1,6 @@
 // src/app/api/posts/[postId]/comments/route.ts
 import { safeJson } from '@/lib/safe-json';
-import { NextResponse, type NextRequest } from 'next/server';
+import { type NextRequest } from 'next/server';
 import { z } from 'zod';
 import { ensureAdminReady, getFirebaseAdmin } from '@/lib/firebase-admin';
 import { FieldValue } from 'firebase-admin/firestore';

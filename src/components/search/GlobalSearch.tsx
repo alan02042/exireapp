@@ -17,6 +17,7 @@ import { Search as SearchIcon } from "lucide-react";
 import { getAuth } from "firebase/auth";
 import { app } from "@/lib/firebase";
 import type { SearchClient } from "instantsearch.js";
+import Image from 'next/image';
 
 type Hit = AlgoliaHit<Record<string, any>>;
 
@@ -43,7 +44,7 @@ const SearchInput = ({
 
   return (
     <div className="relative">
-      <SearchIcon className="pointer-events-none absolute left-4 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" />
+      <SearchIcon className="pointer-events-none absolute left-4 top-1/2 size-4 -translate-y-1/2 text-muted-foreground" />
       <input
         ref={inputRef}
         type="search"
@@ -67,7 +68,7 @@ function UserHit({ hit }: { hit: Hit }) {
       : "/avatar-fallback.png";
   return (
     <div className="flex items-center gap-3 py-2">
-      <img src={avatar} alt="" className="w-8 h-8 rounded-full object-cover" loading="lazy" />
+      <Image src={avatar} alt="" className="size-8 rounded-full object-cover" loading="lazy" />
       <div className="text-sm">
         <div className="font-medium">
           <Highlight attribute="handle" hit={hit} />
@@ -150,7 +151,7 @@ export default function GlobalSearch({ headerRight, headerRightClassName }: Glob
         <div className="flex items-center gap-2">
           <div className="flex-1 min-w-0">
             <div className="relative">
-              <SearchIcon className="pointer-events-none absolute left-4 top-1/2 h-5 w-5 -translate-y-1/2 text-muted-foreground" />
+              <SearchIcon className="pointer-events-none absolute left-4 top-1/2 size-5 -translate-y-1/2 text-muted-foreground" />
               <input
                 type="search"
                 placeholder="Search"

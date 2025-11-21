@@ -141,7 +141,7 @@ export function LocationAutocomplete({
   if (error) {
     return (
       <div className={cn('relative', className)}>
-        <MapPin className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground z-10" />
+        <MapPin className="absolute left-3 top-1/2 -translate-y-1/2 size-4 text-muted-foreground z-10" />
         <Input
           type="text"
           placeholder="Location search disabled"
@@ -149,7 +149,7 @@ export function LocationAutocomplete({
           disabled
         />
         <Alert variant="destructive" className="text-xs mt-2">
-          <ShieldAlert className="h-4 w-4" />
+          <ShieldAlert className="size-4" />
           <AlertTitle>Location Search Error</AlertTitle>
           <AlertDescription>{error}</AlertDescription>
         </Alert>
@@ -159,9 +159,9 @@ export function LocationAutocomplete({
 
   return (
     <div className={cn('relative', className)}>
-      <MapPin className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground z-10" />
+      <MapPin className="absolute left-3 top-1/2 -translate-y-1/2 size-4 text-muted-foreground z-10" />
       {!ready && (
-        <Loader2 className="absolute right-3 top-1/2 -translate-y-1/2 h-4 w-4 animate-spin text-muted-foreground" />
+        <Loader2 className="absolute right-3 top-1/2 -translate-y-1/2 size-4 animate-spin text-muted-foreground" />
       )}
       <Input
         id={inputId}

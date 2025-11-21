@@ -1,5 +1,5 @@
 // src/lib/prefetch-safe.ts
-let prefetched = new Set<string>();
+const prefetched = new Set<string>();
 
 function canPrefetch() {
   // Don’t prefetch on Data Saver or slow connections
@@ -21,9 +21,7 @@ export function prefetchSafe(router: { prefetch: (p: string) => any }, path: str
   };
 
   // Prefer idle; fall back to a small delay
-  // @ts-ignore
   if (typeof window !== 'undefined' && 'requestIdleCallback' in window) {
-    // @ts-ignore
     requestIdleCallback(run, { timeout: delayMs });
   } else {
     setTimeout(run, delayMs);

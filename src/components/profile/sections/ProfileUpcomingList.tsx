@@ -67,7 +67,7 @@ export function ProfileUpcomingList({ profileType, items, className }: ProfileUp
                   </span>
                   {(e.locationLabel || profileType === 'business') && (
                     <span className="inline-flex items-center gap-1 min-w-0">
-                      <MapPin className="h-3.5 w-3.5 shrink-0" />
+                      <MapPin className="size-3.5 shrink-0" />
                       <span className="truncate">{e.locationLabel ?? 'Calgary, AB'}</span>
                     </span>
                   )}

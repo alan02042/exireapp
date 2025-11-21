@@ -1,6 +1,77 @@
 {
+  "root": true,
+  "env": {
+    "browser": true,
+    "es2021": true,
+    "node": true
+  },
   "extends": [
     "next/core-web-vitals",
-    "next/typescript"
+
+    "plugin:@typescript-eslint/recommended",
+    "plugin:jsx-a11y/recommended",
+
+    "plugin:tailwindcss/recommended"
+  ],
+  "parserOptions": {
+    "ecmaVersion": 2021,
+    "sourceType": "module"
+  },
+  "settings": {
+    "react": {
+      "version": "detect"
+    },
+    "next": {
+      "rootDir": ["src/"]
+    },
+    "tailwindcss": {
+      "callees": ["cn", "clsx", "cva"],
+      "config": "tailwind.config.ts"
+    }
+  },
+  "rules": {
+    /* General cleanliness */
+    "no-unused-vars": "off",
+    "@typescript-eslint/no-unused-vars": [
+      "warn",
+      {
+        "argsIgnorePattern": "^_",
+        "varsIgnorePattern": "^_",
+        "ignoreRestSiblings": true
+      }
+    ],
+    "@typescript-eslint/explicit-module-boundary-types": "off",
+    "@typescript-eslint/no-explicit-any": "off",
+
+    /* React / Next */
+    "react/react-in-jsx-scope": "off",
+    "react/jsx-key": ["warn", { "checkFragmentShorthand": true }],
+    "react-hooks/rules-of-hooks": "error",
+    "react-hooks/exhaustive-deps": "warn",
+
+    /* Import rules temporarily disabled (plugin was too noisy) */
+    "import/no-unresolved": "off",
+    "import/order": "off",
+    "import/namespace": "off",
+    "import/no-duplicates": "off",
+
+    /* Tailwind – helps catch typos in class names */
+    "tailwindcss/classnames-order": "warn",
+    "tailwindcss/no-custom-classname": "off",
+    "tailwindcss/enforces-shorthand": "warn"
+  },
+  "overrides": [
+    {
+      "files": ["**/*.config.{js,cjs,mjs,ts}"],
+      "rules": {
+        "import/no-default-export": "off"
+      }
+    },
+    {
+      "files": ["**/*.test.{ts,tsx}", "**/__tests__/**/*.{ts,tsx}"],
+      "env": {
+        "jest": true
+      }
+    }
   ]
 }

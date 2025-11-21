@@ -67,7 +67,7 @@ export function ExploreFilters() {
           <PopoverTrigger asChild>
             <Button variant="link" className="px-0 h-auto text-primary font-medium">
               <Badge className="px-3 py-1 text-primary bg-primary/10 hover:bg-primary/15">
-                <DollarSign className="h-4 w-4 mr-1" />
+                <DollarSign className="size-4 mr-1" />
                 {priceLabel}
               </Badge>
             </Button>
@@ -107,7 +107,7 @@ export function ExploreFilters() {
           <PopoverTrigger asChild>
             <Button variant="link" className="px-0 h-auto text-primary font-medium">
               <Badge className="px-3 py-1 text-primary bg-primary/10 hover:bg-primary/15">
-                <MapPin className="h-4 w-4 mr-1" />
+                <MapPin className="size-4 mr-1" />
                 {state || 'All States/Provinces'}
               </Badge>
             </Button>
@@ -128,7 +128,7 @@ export function ExploreFilters() {
           <PopoverTrigger asChild>
             <Button variant="link" className="px-0 h-auto text-primary font-medium">
               <Badge className="px-3 py-1 text-primary bg-primary/10 hover:bg-primary/15">
-                <CalendarLucideIcon className="h-4 w-4 mr-1" />
+                <CalendarLucideIcon className="size-4 mr-1" />
                 {selectedDate ? format(selectedDate, 'MMM d, yyyy') : 'Any Date'}
               </Badge>
             </Button>
@@ -149,7 +149,7 @@ export function ExploreFilters() {
                   aria-label="Clear date filter"
                   className="self-start mt-2"
                 >
-                  <XCircle className="h-4 w-4" />
+                  <XCircle className="size-4" />
                 </Button>
               )}
             </div>

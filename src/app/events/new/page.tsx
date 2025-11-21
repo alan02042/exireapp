@@ -19,7 +19,7 @@ const EventComposer = dynamic(() => import("@/components/events/EventComposer"),
   ssr: false,
   loading: () => (
     <div className="flex items-center justify-center h-40 text-muted-foreground">
-      <Loader2 className="mr-2 h-4 w-4 animate-spin" />
+      <Loader2 className="mr-2 size-4 animate-spin" />
       Loading composer…
     </div>
   ),
@@ -56,7 +56,7 @@ export default function NewEventPage() {
   if (loading) {
     return (
       <div className="flex items-center justify-center h-64 text-muted-foreground">
-        <Loader2 className="mr-2 h-4 w-4 animate-spin" />
+        <Loader2 className="mr-2 size-4 animate-spin" />
         Checking your posting privileges…
       </div>
     );
@@ -77,7 +77,7 @@ export default function NewEventPage() {
       <Suspense
         fallback={
           <div className="flex items-center justify-center h-40 text-muted-foreground">
-            <Loader2 className="mr-2 h-4 w-4 animate-spin" />
+            <Loader2 className="mr-2 size-4 animate-spin" />
             Loading composer…
           </div>
         }

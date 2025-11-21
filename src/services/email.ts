@@ -12,11 +12,11 @@ const APP_BASE_URL = process.env.APP_BASE_URL || 'https://example.com';
 export const EMAIL_ENABLED = !!RESEND_API_KEY;
 
 // Lazy-load Resend to avoid importing in edge runtimes accidentally
-let resend: InstanceType<typeof import('resend').Resend> | null = null;
-function getResend(): InstanceType<typeof import('resend').Resend> | null {
+let resend: ResendType | null = null;
+async function getResend(): Promise<ResendType | null> {
   if (!EMAIL_ENABLED) return null;
   if (!resend) {
-    const { Resend } = require('resend') as typeof import('resend');
+    const { Resend } = await import('resend');
     resend = new Resend(RESEND_API_KEY!);
   }
   return resend;
@@ -43,7 +43,7 @@ export async function sendEmail({ to, subject, html, text, replyTo }: EmailArgs)
     return;
   }
 
-  const client = getResend();
+  const client = await getResend();
   if (!client) return;
 
   try {
@@ -117,7 +117,7 @@ export function tplRejected({ name, notes }: { name: string; notes?: string }) {
 
 // 4) Needs more info
 export function tplNeedsInfo({ name, fields, notes }: { name: string; fields: string[]; notes?: string }) {
-  const items = (fields ?? []).map(f => `<li>${escapeHtml(f)}</li>`).join('');
+  const items = (fields ?? []).map((f) => `<li>${escapeHtml(f)}</li>`).join('');
   return /* html */ `
   <div style="${baseStyles};max-width:560px;margin:0 auto;padding:24px">
     <h2 style="margin:0 0 12px 0;">We need a bit more info</h2>
@@ -129,7 +129,7 @@ export function tplNeedsInfo({ name, fields, notes }: { name: string; fields: st
 }
 
 // ─────────────────────────────────────────────────────────────
-/* Helpers */
+// Helpers
 // ─────────────────────────────────────────────────────────────
 function escapeHtml(s: string) {
   return String(s)
@@ -139,11 +139,11 @@ function escapeHtml(s: string) {
 }
 
 function htmlToText(html: string) {
-    return html
-      .replace(/<style[\s\S]*?<\/style>/gi, '') // remove <style> blocks
-      .replace(/<[^>]+>/g, ' ')                 // strip all tags
-      .replace(/\s+/g, ' ')                     // collapse whitespace
-      .trim();
-  }
+  return html
+    .replace(/<style[\s\S]*?<\/style>/gi, '') // remove <style> blocks
+    .replace(/<[^>]+>/g, ' ')                 // strip all tags
+    .replace(/\s+/g, ' ')                     // collapse whitespace
+    .trim();
+}
 
 export { APP_BASE_URL };

@@ -158,7 +158,7 @@ export function HorizontalEventCard({ event, onToggleSave }: HorizontalEventCard
 
   return (
     <Link href={`/events/${event.id}`} className="block group">
-      <div className="w-60 sm:w-64 md:w-72 flex-shrink-0 space-y-2 bg-card p-2 rounded-lg shadow-sm hover:shadow-md transition-shadow">
+      <div className="w-60 sm:w-64 md:w-72 shrink-0 space-y-2 bg-card p-2 rounded-lg shadow-sm hover:shadow-md transition-shadow">
         <div className="relative aspect-[16/10] rounded-md overflow-hidden bg-muted">
           <Image
             src={
@@ -176,7 +176,7 @@ export function HorizontalEventCard({ event, onToggleSave }: HorizontalEventCard
           <div className="absolute left-2 top-2 flex items-center gap-1.5">
             {event.sponsored && (
               <Badge className="bg-amber-50 text-amber-700 border-amber-200 text-[11px] px-2 py-0.5 inline-flex items-center gap-1">
-                <Sparkles className="h-3 w-3" /> Sponsored
+                <Sparkles className="size-3" /> Sponsored
               </Badge>
             )}
             {event.activityType && (
@@ -196,7 +196,7 @@ export function HorizontalEventCard({ event, onToggleSave }: HorizontalEventCard
               variant="ghost"
               size="xs"
               className={cn(
-                'p-1.5 rounded-full h-7 w-7 text-white bg-black/40 hover:bg-primary/80 focus:outline-none focus:ring-2 focus:ring-primary',
+                'p-1.5 rounded-full size-7 text-white bg-black/40 hover:bg-primary/80 focus:outline-none focus:ring-2 focus:ring-primary',
                 saved && 'bg-primary'
               )}
               onClick={handleSaveClick}
@@ -204,17 +204,17 @@ export function HorizontalEventCard({ event, onToggleSave }: HorizontalEventCard
               title={saved ? 'Unsave' : 'Save'}
               disabled={saving}
             >
-              <Bookmark className={cn('w-4 h-4', saved && 'fill-current')} />
+              <Bookmark className={cn('size-4', saved && 'fill-current')} />
             </Button>
             <Button
               variant="ghost"
               size="xs"
-              className="p-1.5 bg-black/40 text-white rounded-full hover:bg-primary/80 focus:outline-none focus:ring-2 focus:ring-primary h-7 w-7"
+              className="p-1.5 bg-black/40 text-white rounded-full hover:bg-primary/80 focus:outline-none focus:ring-2 focus:ring-primary size-7"
               onClick={handleCreateVentureClick}
               aria-label={`Create a Venture for ${title}`}
               title="Create a Venture"
             >
-              <PlusCircle className="w-4 h-4" />
+              <PlusCircle className="size-4" />
             </Button>
           </div>
         </div>

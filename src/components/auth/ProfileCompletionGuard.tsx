@@ -12,11 +12,11 @@ import { useOneShotNav } from '@/hooks/useOneShotNav';
 function LoadingScreen() {
   return (
     <div
-      className="flex min-h-[100dvh] flex-col items-center justify-center bg-background p-4 text-center"
+      className="flex min-h-dvh flex-col items-center justify-center p-4 text-center bg-background"
       role="status"
       aria-busy="true"
     >
-      <Loader2 className="h-8 w-8 text-primary animate-spin" />
+      <Loader2 className="size-8 animate-spin text-primary" />
       <h2 className="mt-4 text-xl font-semibold">Loading...</h2>
     </div>
   );
@@ -67,18 +67,18 @@ export function ProfileCompletionGuard({
   const searchParams = useSearchParams();
   const navOnce = useOneShotNav();
 
-  // While auth state is unknown, gate rendering (no redirects)
-  if (!authReady || loading) return <LoadingScreen />;
-
   const searchString = searchParams?.toString() ?? '';
   const email = user?.email ?? '';
   const verified = !!user?.emailVerified;
 
+  const isAuthPending = !authReady || loading;
+
   // Compute "complete" once from currentUser; if you have a boolean field prefer it
   const complete = useMemo<boolean>(() => {
-    if (currentUser?.isProfileComplete === true) return true;
+    if (!currentUser) return false;
+    if (currentUser.isProfileComplete === true) return true;
     return isProfileComplete(currentUser);
-  }, [currentUser?.isProfileComplete, currentUser]);
+  }, [currentUser]);
 
   // Build the raw "next" from current path + query, then unwrap nested create-profile loops
   const intendedNext = useMemo(() => {
@@ -88,6 +88,9 @@ export function ProfileCompletionGuard({
 
   // Derive a single redirect target from stable primitives
   const redirectTo = useMemo<string | null>(() => {
+    // While auth is still resolving, don't decide redirects yet
+    if (isAuthPending) return null;
+
     // If this guard ever wraps /auth/create-profile (usually it won't), don't interfere.
     if (pathname === '/auth/create-profile') return null;
 
@@ -118,21 +121,26 @@ export function ProfileCompletionGuard({
 
     return null;
   }, [
+    isAuthPending,
     pathname,
     requireAuth,
     requireCompleteProfile,
     verified,
     complete,
     email,
-    user ? 1 : 0,
+    user,
     intendedNext,
   ]);
 
   // 🔑 Perform navigation in an effect (no side-effects during render)
   useEffect(() => {
+    if (isAuthPending) return;
     if (!redirectTo) return;
     navOnce(() => router.replace(redirectTo));
-  }, [redirectTo, navOnce, router]);
+  }, [isAuthPending, redirectTo, navOnce, router]);
+
+  // While auth state is unknown, gate rendering (no redirects UI-wise)
+  if (isAuthPending) return <LoadingScreen />;
 
   // Keep render pure while a redirect is pending
   if (redirectTo) return null;

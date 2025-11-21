@@ -44,9 +44,7 @@ async function countComments(postId: string): Promise<number> {
   // Optional: server-side count aggregator (efficient)
   // Requires Firestore Node SDK with .count() available
   const q = db.collection('comments').where('postId', '==', postId);
-  // @ts-ignore - count() exists in recent SDKs
   const agg = await q.count().get();
-  // @ts-ignore
   return agg.data().count as number;
 }
 

@@ -21,7 +21,7 @@ const PostDetailModal = dynamic(
       <div className="fixed inset-0 bg-black/50 flex items-center justify-center z-50">
         {/* Keep the loader minimal; ActionIcon handles button styling elsewhere */}
         <svg
-          className="h-10 w-10 text-white animate-spin"
+          className="size-10 text-white animate-spin"
           viewBox="0 0 24 24"
           aria-hidden="true"
         >
@@ -95,7 +95,7 @@ export function PostViewer({ post, children }: PostViewerProps) {
     // Default trigger uses shared ActionIcon (no hover bg; blue ring on focus/active)
     trigger = (
       <ActionIcon size="md" onClick={openModal} aria-label={`Open post details — ${label}`}>
-        <MessageCircle className="h-4 w-4" />
+        <MessageCircle className="size-4" />
         <span className="text-xs sm:text-sm">{compactCount}</span>
       </ActionIcon>
     );

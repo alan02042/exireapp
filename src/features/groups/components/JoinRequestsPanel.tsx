@@ -49,7 +49,7 @@ export function JoinRequestsPanel({ group }: JoinRequestsPanelProps) {
     };
 
     fetchRequests();
-  }, [group.id, toast]);
+  }, [group.id, group.isRecurring, toast]);
 
   const handleResponse = async (requestId: string, userId: string, action: 'accept' | 'decline') => {
     setIsSubmitting(prev => ({ ...prev, [requestId]: true }));
@@ -78,8 +78,8 @@ export function JoinRequestsPanel({ group }: JoinRequestsPanelProps) {
           <CardTitle>Join Requests</CardTitle>
         </CardHeader>
         <CardContent>
-          <div className="flex justify-center items-center p-4">
-            <Loader2 className="h-8 w-8 animate-spin text-primary" />
+          <div className="flex items-center justify-center p-4">
+            <Loader2 className="size-8 animate-spin text-primary" />
           </div>
         </CardContent>
       </Card>
@@ -112,7 +112,7 @@ export function JoinRequestsPanel({ group }: JoinRequestsPanelProps) {
                     onClick={() => handleResponse(request.id, request.userId, 'accept')}
                     disabled={isSubmitting[request.id]}
                   >
-                    {isSubmitting[request.id] ? <Loader2 className="h-4 w-4 animate-spin" /> : <Check className="h-4 w-4 text-green-500" />}
+                    {isSubmitting[request.id] ? <Loader2 className="size-4 animate-spin" /> : <Check className="size-4 text-green-500" />}
                   </Button>
                   <Button
                     size="xs"
@@ -120,7 +120,7 @@ export function JoinRequestsPanel({ group }: JoinRequestsPanelProps) {
                     onClick={() => handleResponse(request.id, request.userId, 'decline')}
                     disabled={isSubmitting[request.id]}
                   >
-                    {isSubmitting[request.id] ? <Loader2 className="h-4 w-4 animate-spin" /> : <X className="h-4 w-4 text-red-500" />}
+                    {isSubmitting[request.id] ? <Loader2 className="size-4 animate-spin" /> : <X className="size-4 text-red-500" />}
                   </Button>
                 </div>
               </li>

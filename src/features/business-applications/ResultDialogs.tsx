@@ -120,7 +120,7 @@ export default function ResultDialogs({
         {isSuccess && (
           <>
             <DialogHeader>
-              <CheckCircle2 className="h-10 w-10 text-green-600 mx-auto mb-2" />
+              <CheckCircle2 className="size-10 text-green-600 mx-auto mb-2" />
               <DialogTitle className="text-center">{s.successTitle}</DialogTitle>
               <DialogDescription className="text-center">
                 {s.successDesc}
@@ -131,7 +131,7 @@ export default function ResultDialogs({
                 className="rounded-[12px]"
                 onClick={onCreateEvent ?? (() => (window.location.href = "/events/new"))}
               >
-                <ExternalLink className="h-4 w-4 mr-2" />
+                <ExternalLink className="size-4 mr-2" />
                 {s.createEvent}
               </Button>
             </DialogFooter>
@@ -141,7 +141,7 @@ export default function ResultDialogs({
         {isReview && (
           <>
             <DialogHeader>
-              <Info className="h-10 w-10 text-primary mx-auto mb-2" />
+              <Info className="size-10 text-primary mx-auto mb-2" />
               <DialogTitle className="text-center">{s.reviewTitle}</DialogTitle>
               <DialogDescription className="text-center">
                 {reason || s.reviewDesc}
@@ -162,7 +162,7 @@ export default function ResultDialogs({
         {isRejected && (
           <>
             <DialogHeader>
-              <XCircle className="h-10 w-10 text-destructive mx-auto mb-2" />
+              <XCircle className="size-10 text-destructive mx-auto mb-2" />
               <DialogTitle className="text-center">{s.rejectTitle}</DialogTitle>
               <DialogDescription className="text-center">
                 {reason || s.rejectDescFallback}
@@ -183,7 +183,7 @@ export default function ResultDialogs({
                 className="rounded-[12px]"
                 onClick={handleEmail}
               >
-                <Mail className="h-4 w-4 mr-2" />
+                <Mail className="size-4 mr-2" />
                 {s.emailNow}
               </Button>
               <Button

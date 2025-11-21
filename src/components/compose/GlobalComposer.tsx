@@ -43,7 +43,7 @@ export function GlobalComposer() {
         aria-labelledby={titleId}
         className={[
           // mobile: full-screen sheet
-          'p-0 fixed inset-0 m-0 w-[100svw] h-[100dvh] max-w-none rounded-none',
+          'p-0 fixed inset-0 m-0 w-svw h-dvh max-w-none rounded-none',
           'grid grid-rows-[auto,1fr]',
           // desktop: centered modal
           'sm:inset-auto sm:left-1/2 sm:top-1/2 sm:-translate-x-1/2 sm:-translate-y-1/2',
@@ -58,7 +58,7 @@ export function GlobalComposer() {
         {/* Header row */}
         <div className="sticky top-0 z-10 flex h-12 items-center justify-between border-b bg-background px-2">
           <Button variant="ghost" size="xs" onClick={close} className="-ml-1">
-            <ChevronLeft className="h-5 w-5" />
+            <ChevronLeft className="size-5" />
             <span className="sr-only">Close composer</span>
           </Button>
           <div className="text-sm font-semibold">Create post</div>
@@ -73,7 +73,6 @@ export function GlobalComposer() {
             <CreatePostForm
               currentUser={currentUser}
               variant="modal"
-              autoFocus
               onCreated={close}
               // If your form supports it, prefill the wall/category
               associatedWall={associatedWallSlug}

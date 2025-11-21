@@ -6,8 +6,8 @@ import { deleteExpiredVentures } from './scheduled-functions';
 import { createUserProfile } from './authTriggers';
 
 // v2 Firestore triggers (auto-scoring + claims plumbing)
-export { scoreBusinessApplication } from './scoreBusinessApplication';
-export { onBusinessApplicationApproved } from './onBusinessApplicationApproved';
+//export { scoreBusinessApplication } from './scoreBusinessApplication';
+//export { onBusinessApplicationApproved } from './onBusinessApplicationApproved';
 
 // Initialize Firebase Admin SDK only once
 if (admin.apps.length === 0) {

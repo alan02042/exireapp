@@ -40,7 +40,7 @@ export function MessageButton({
         })
       }
     >
-      <MessageCircleHeart className="h-4 w-4 mr-0.5" />
+      <MessageCircleHeart className="size-4 mr-0.5" />
       Message
     </Button>
   );

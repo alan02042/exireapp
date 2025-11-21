@@ -46,7 +46,7 @@ export default function SearchLauncher() {
       aria-label="Open search"
       aria-expanded={open}
       className={clsx(
-        'relative h-8 w-8 rounded-full flex items-center justify-center',
+        'relative size-8 rounded-full flex items-center justify-center',
         'transition-colors transition-transform',
         colorClass,
         open && "scale-[1.06]"

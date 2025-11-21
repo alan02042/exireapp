@@ -54,7 +54,7 @@ export function MobileBottomNav() {
 
   return (
     <>
-      <nav className="fixed bottom-0 left-0 right-0 z-40 border-t bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60 md:hidden">
+      <nav className="fixed bottom-0 inset-x-0 z-40 border-t bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60 md:hidden">
         <div className="mx-auto grid max-w-7xl grid-cols-5 px-6 h-14 pb-[env(safe-area-inset-bottom)]">
           {/* Home */}
           <Link
@@ -119,9 +119,9 @@ export function MobileBottomNav() {
         <DialogContent
           aria-describedby={undefined}
           className={cn(
-            'p-0 fixed inset-0 m-0 bg-background w-[100svw] h-[100svh] max-w-none rounded-none',
+            'p-0 fixed inset-0 m-0 bg-background w-svw h-svh max-w-none rounded-none',
             'translate-x-0 translate-y-0 grid grid-rows-[auto,1fr]',
-            'sm:static sm:inset-auto sm:w-auto sm:h-auto sm:max-w-lg sm:rounded-xl sm:shadow-lg',
+            'sm:static sm:inset-auto sm:size-auto sm:max-w-lg sm:rounded-xl sm:shadow-lg',
             'sm:top-1/2 sm:left-1/2 sm:-translate-x-1/2 sm:-translate-y-1/2'
           )}
           style={{ height: '100dvh' }}
@@ -130,7 +130,7 @@ export function MobileBottomNav() {
             <DialogTitle>Create post</DialogTitle>
           </VisuallyHidden>
 
-          <DialogHeader className="sticky top-0 z-10 bg-background px-4 py-4 sm:px-6 sm:pt-6 border-b">
+          <DialogHeader className="sticky top-0 z-10 bg-background p-4 sm:px-6 border-b">
             <div className="flex items-center gap-2">
               <DialogClose asChild>
                 <button
@@ -138,7 +138,7 @@ export function MobileBottomNav() {
                   className="sm:hidden -ml-2 p-2 rounded-md hover:bg-muted"
                   aria-label="Back"
                 >
-                  <ChevronLeft className="h-5 w-5" />
+                  <ChevronLeft className="size-5" />
                 </button>
               </DialogClose>
               <span className="flex items-center gap-2 sm:mx-auto font-medium">
@@ -152,7 +152,6 @@ export function MobileBottomNav() {
               <CreatePostForm
                 currentUser={currentUser}
                 variant="modal"
-                autoFocus
                 associatedWall={search.get('wall') ?? undefined}
                 onCreated={() => handleOpenChange(false)}
               />

@@ -1,5 +1,6 @@
 // src/components/ModerationExample.tsx
-"use client"
+"use client";
+
 import { useState, useTransition } from "react";
 import { moderateText } from "@/services/content-service";
 import { Button } from "@/components/ui/button";
@@ -26,27 +27,28 @@ export function ModerationExample() {
       });
       return;
     }
-    
+
     startTransition(async () => {
-        try {
-            const isAppropriate = await moderateText(text);
-            setResult(isAppropriate ? "safe" : "unsafe");
-        } catch (error: any) {
-            console.error("Moderation check failed:", error);
-            toast({
-                variant: "destructive",
-                title: "An Error Occurred",
-                description: error.message || "Failed to moderate text. Please try again.",
-            });
-            setResult(null);
-        }
+      try {
+        const isAppropriate = await moderateText(text);
+        setResult(isAppropriate ? "safe" : "unsafe");
+      } catch (error: any) {
+        console.error("Moderation check failed:", error);
+        toast({
+          variant: "destructive",
+          title: "An Error Occurred",
+          description:
+            error.message || "Failed to moderate text. Please try again.",
+        });
+        setResult(null);
+      }
     });
   };
 
   return (
     <div className="space-y-4">
       <p className="text-sm text-muted-foreground">
-        Test the AI's ability to detect inappropriate content.
+        Test how the AI detects inappropriate content.
       </p>
       <form onSubmit={handleSubmit} className="space-y-3">
         <Textarea
@@ -56,33 +58,40 @@ export function ModerationExample() {
           className="resize-none"
           disabled={isPending}
         />
-        <Button type="submit" disabled={isPending || !text.trim()} className="w-full">
+        <Button
+          type="submit"
+          disabled={isPending || !text.trim()}
+          className="w-full"
+        >
           {isPending ? (
             <>
-              <Loader2 className="mr-2 h-4 w-4 animate-spin" />
+              <Loader2 className="mr-2 size-4 animate-spin" />
               Checking...
             </>
           ) : (
             <>
-              <ShieldQuestion className="mr-2 h-4 w-4" />
+              <ShieldQuestion className="mr-2 size-4" />
               Check Content
             </>
           )}
         </Button>
       </form>
       {result && (
-         <div className="flex items-center justify-center p-3 rounded-md bg-muted">
-            {result === "safe" ? (
-                <Badge variant="default" className="bg-green-600 hover:bg-green-700">
-                    <CheckCircle2 className="mr-2 h-4 w-4" />
-                    Content is Appropriate
-                </Badge>
-            ) : (
-                <Badge variant="destructive">
-                    <XCircle className="mr-2 h-4 w-4" />
-                    Content is Inappropriate
-                </Badge>
-            )}
+        <div className="flex items-center justify-center rounded-md bg-muted p-3">
+          {result === "safe" ? (
+            <Badge
+              variant="default"
+              className="bg-green-600 hover:bg-green-700"
+            >
+              <CheckCircle2 className="mr-2 size-4" />
+              Content is Appropriate
+            </Badge>
+          ) : (
+            <Badge variant="destructive">
+              <XCircle className="mr-2 size-4" />
+              Content is Inappropriate
+            </Badge>
+          )}
         </div>
       )}
     </div>

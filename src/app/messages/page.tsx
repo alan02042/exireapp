@@ -4,7 +4,7 @@
 import { useEffect, useMemo, useState } from 'react';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
-import { MessageSquare, Plus, Search, Loader2 } from 'lucide-react';
+import { MessageSquare, Plus, Search } from 'lucide-react';
 
 import { useAuth } from '@/lib/auth';
 import { getDirectChatsForUser } from '@/services/chat-service';
@@ -158,19 +158,19 @@ export default function MessagesPage() {
       <div className="sticky top-16 z-40 bg-background/80 backdrop-blur supports-[backdrop-filter]:bg-background/60">
         <div className="flex items-center justify-between py-3">
           <h1 className="text-2xl font-headline font-bold flex items-center gap-2">
-            <MessageSquare className="h-6 w-6" />
+            <MessageSquare className="size-6" />
             Chats
           </h1>
           <Link href="/messages/new" aria-label="Start a new message">
             <Button size="xs" className="rounded-2xl">
-              <Plus className="h-5 w-5" />
+              <Plus className="size-5" />
             </Button>
           </Link>
         </div>
 
         {/* Search */}
         <div className="relative pb-3">
-          <Search className="absolute left-3 top-1/3 h-4 w-4 -translate-y-1/2 opacity-60" />
+          <Search className="absolute left-3 top-1/3 size-4 -translate-y-1/2 opacity-60" />
           <Input
             value={query}
             onChange={(e: React.ChangeEvent<HTMLInputElement>) => setQuery(e.target.value)}
@@ -213,10 +213,10 @@ export default function MessagesPage() {
           <div className="space-y-3 pt-4">
             {Array.from({ length: 7 }).map((_, i) => (
               <div key={i} className="flex items-center gap-3">
-                <Skeleton className="h-12 w-12 rounded-full" />
+                <Skeleton className="size-12 rounded-full" />
                 <div className="flex-1 space-y-2">
                   <Skeleton className="h-4 w-2/5" />
-                  <Skeleton className="h-3 w-3/5" />
+                  <Skeleton className="size-3/5" />
                 </div>
                 <Skeleton className="h-4 w-10" />
               </div>
@@ -233,13 +233,13 @@ export default function MessagesPage() {
                   >
                     <UserAvatar
                       user={{ name: row.name, avatarUrl: row.avatarUrl, photoURL: row.avatarUrl }}
-                      className="h-12 w-12 rounded-2xl"
+                      className="size-12 rounded-2xl"
                     />
                     <div className="min-w-0 flex-1">
                       <div className="flex items-center gap-2">
                         <span className="font-semibold truncate">{row.name}</span>
                         {row.unread && (
-                          <span className="ml-1 inline-block h-2 w-2 rounded-full bg-primary" />
+                          <span className="ml-1 inline-block size-2 rounded-full bg-primary" />
                         )}
                       </div>
                       <p className="text-sm text-muted-foreground line-clamp-1">
@@ -262,10 +262,10 @@ export default function MessagesPage() {
       {/* Floating Action Button (mobile-first) */}
       <Link
         href="/messages/new"
-        className="fixed bottom-20 right-5 md:right-8 md:bottom-8 inline-flex h-14 w-14 items-center justify-center rounded-2xl shadow-lg bg-primary text-primary-foreground hover:opacity-95 focus-visible:ring-2"
+        className="fixed bottom-20 right-5 md:right-8 md:bottom-8 inline-flex size-14 items-center justify-center rounded-2xl shadow-lg bg-primary text-primary-foreground hover:opacity-95 focus-visible:ring-2"
         aria-label="Compose new message"
       >
-        <Plus className="h-5 w-5" />
+        <Plus className="size-5" />
       </Link>
     </div>
   );
@@ -278,7 +278,7 @@ function EmptyState({ onStart }: { onStart: () => void }) {
   return (
     <div className="flex flex-col items-center justify-center gap-4 py-16 text-center">
       <div className="rounded-2xl bg-muted p-5">
-        <MessageSquare className="h-8 w-8 opacity-70" />
+        <MessageSquare className="size-8 opacity-70" />
       </div>
       <div className="space-y-1">
         <h2 className="text-lg font-semibold">No conversations yet</h2>
@@ -287,7 +287,7 @@ function EmptyState({ onStart }: { onStart: () => void }) {
         </p>
       </div>
       <Button onClick={onStart} className="rounded-2xl">
-        <Plus className="mr-2 h-4 w-4" />
+        <Plus className="mr-2 size-4" />
         New message
       </Button>
     </div>

@@ -260,7 +260,7 @@ export const CreatePostForm = forwardRef<CreatePostFormHandles, CreatePostFormPr
           {variant === 'card' && (
             <CardHeader>
               <CardTitle className="font-headline text-xl flex items-center">
-                <Feather className="w-5 h-5 mr-2 text-primary" />
+                <Feather className="size-5 mr-2 text-primary" />
                 <span>Share Your Adventure</span>
               </CardTitle>
             </CardHeader>
@@ -318,7 +318,7 @@ export const CreatePostForm = forwardRef<CreatePostFormHandles, CreatePostFormPr
                     disabled={trulyDisabled}
                     aria-label="Add image"
                   >
-                    <ImageIcon className="h-5 w-5" />
+                    <ImageIcon className="size-5" />
                   </Button>
                   <Input
                     type="file"
@@ -337,7 +337,7 @@ export const CreatePostForm = forwardRef<CreatePostFormHandles, CreatePostFormPr
                     disabled={trulyDisabled}
                     aria-label="Add tags"
                   >
-                    <Tags className="h-5 w-5" />
+                    <Tags className="size-5" />
                   </Button>
                   <Button
                     type="button"
@@ -347,12 +347,12 @@ export const CreatePostForm = forwardRef<CreatePostFormHandles, CreatePostFormPr
                     disabled={trulyDisabled}
                     aria-label="Add location"
                   >
-                    <MapPin className="h-5 w-5" />
+                    <MapPin className="size-5" />
                   </Button>
                 </div>
 
                 <Button type="submit" disabled={trulyDisabled || !content?.trim()}>
-                  {isPending ? <Loader2 className="mr-2 h-4 w-4 animate-spin" /> : 'Post'}
+                  {isPending ? <Loader2 className="mr-2 size-4 animate-spin" /> : 'Post'}
                 </Button>
               </div>
 

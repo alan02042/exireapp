@@ -74,7 +74,12 @@ export async function GET(request: NextRequest) {
   } catch (e: any) {
     console.error("[/api/users/handle] error:", e?.stack || e);
     return NextResponse.json(
-      { ok: false, message: e?.message || "Internal error" },
+      {
+        ok: false,
+        message: e?.message || "Internal error",
+        code: e?.code || "unknown",
+        raw: String(e),
+      },
       { status: 500, headers: NO_STORE }
     );
   }

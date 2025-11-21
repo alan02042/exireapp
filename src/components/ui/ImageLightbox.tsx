@@ -21,7 +21,7 @@ export function ImageLightbox({ imageUrl, onClose }: ImageLightboxProps) {
 
   return (
     <div 
-      className="fixed inset-0 bg-black bg-opacity-80 flex items-center justify-center z-50 p-4"
+      className="fixed inset-0 bg-black/80 flex items-center justify-center z-50 p-4"
       onClick={handleBackdropClick}
     >
       <div className="relative max-w-4xl max-h-[90vh]">
@@ -38,9 +38,9 @@ export function ImageLightbox({ imageUrl, onClose }: ImageLightboxProps) {
         variant="ghost"
         size="xs"
         onClick={onClose}
-        className="absolute top-4 right-4 text-white hover:text-white hover:bg-white/10 rounded-full h-10 w-10"
+        className="absolute top-4 right-4 text-white hover:text-white hover:bg-white/10 rounded-full size-10"
       >
-        <X className="h-6 w-6" />
+        <X className="size-6" />
         <span className="sr-only">Close</span>
       </Button>
     </div>

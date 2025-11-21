@@ -131,7 +131,7 @@ export default function AdminBusinessApplicationsClient({ initialRows }: { initi
                             disabled={busyId === r.id}
                             className="rounded-[10px]"
                           >
-                            {busyId === r.id ? <Loader2 className="h-4 w-4 mr-2 animate-spin" /> : <Hourglass className="h-4 w-4 mr-2" />}
+                            {busyId === r.id ? <Loader2 className="size-4 mr-2 animate-spin" /> : <Hourglass className="size-4 mr-2" />}
                             Under Review
                           </Button>
                           <Button
@@ -140,7 +140,7 @@ export default function AdminBusinessApplicationsClient({ initialRows }: { initi
                             disabled={busyId === r.id}
                             className="rounded-[10px]"
                           >
-                            {busyId === r.id ? <Loader2 className="h-4 w-4 mr-2 animate-spin" /> : <CheckCircle2 className="h-4 w-4 mr-2" />}
+                            {busyId === r.id ? <Loader2 className="size-4 mr-2 animate-spin" /> : <CheckCircle2 className="size-4 mr-2" />}
                             Approve
                           </Button>
                         </div>
@@ -157,7 +157,7 @@ export default function AdminBusinessApplicationsClient({ initialRows }: { initi
                   onClick={() => location.reload()}
                   className="rounded-[10px]"
                 >
-                  <RefreshCw className="h-4 w-4 mr-2" />
+                  <RefreshCw className="size-4 mr-2" />
                   Refresh
                 </Button>
               </div>

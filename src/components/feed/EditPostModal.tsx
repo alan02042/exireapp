@@ -18,6 +18,7 @@ import { editPostSchema, type EditPostFormValues } from '@/features/posts/schema
 import { uploadImage } from '@/services/storage-service';
 import { moderateText } from '@/services/content-service';
 import type { Post } from '@/types/post';
+import Image from 'next/image';
 
 interface EditPostModalProps {
   isOpen: boolean;
@@ -184,7 +185,7 @@ export function EditPostModal({ isOpen, onOpenChange, post, onPostUpdated }: Edi
       <DialogContent aria-describedby={undefined} aria-labelledby={titleId}>
         <DialogHeader>
           <DialogTitle id={titleId} className="flex items-center">
-            <Edit className="mr-2 h-5 w-5 text-primary" />
+            <Edit className="mr-2 size-5 text-primary" />
             Edit Your Adventure
           </DialogTitle>
         </DialogHeader>
@@ -228,7 +229,7 @@ export function EditPostModal({ isOpen, onOpenChange, post, onPostUpdated }: Edi
             {currentImageUrl && (
               <div className="relative w-full max-h-60 overflow-hidden rounded-md border">
                 {/* Use plain img for blob previews to avoid Next/Image domain issues */}
-                <img src={currentImageUrl} alt="Post" className="object-cover w-full" />
+                <Image src={currentImageUrl} alt="Post" className="object-cover w-full" />
                 <Button
                   type="button"
                   variant="secondary"
@@ -238,7 +239,7 @@ export function EditPostModal({ isOpen, onOpenChange, post, onPostUpdated }: Edi
                   disabled={isSubmitting}
                   title="Remove image"
                 >
-                  <X className="h-4 w-4 mr-1" />
+                  <X className="size-4 mr-1" />
                   Remove
                 </Button>
               </div>
@@ -258,7 +259,7 @@ export function EditPostModal({ isOpen, onOpenChange, post, onPostUpdated }: Edi
                 onClick={() => imageInputRef.current?.click()}
                 disabled={isSubmitting}
               >
-                <ImageIcon className="h-4 w-4 mr-2" />
+                <ImageIcon className="size-4 mr-2" />
                 {currentImageUrl ? 'Replace Image' : 'Add Image'}
               </Button>
             </div>
@@ -270,7 +271,7 @@ export function EditPostModal({ isOpen, onOpenChange, post, onPostUpdated }: Edi
                 </Button>
               </DialogClose>
               <Button type="submit" disabled={disableSave}>
-                <Save className="h-4 w-4 mr-2" />
+                <Save className="size-4 mr-2" />
                 Save Changes
               </Button>
             </DialogFooter>

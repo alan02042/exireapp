@@ -280,7 +280,7 @@ export default function EventComposer() {
       <Button type="submit" className="rounded-[12px]" disabled={busy}>
         {busy ? (
           <>
-            <Loader2 className="mr-2 h-4 w-4 animate-spin" />
+            <Loader2 className="mr-2 size-4 animate-spin" />
             Publishing…
           </>
         ) : (

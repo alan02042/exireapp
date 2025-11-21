@@ -586,7 +586,6 @@ export async function getProfileMemoriesCount(userId: string): Promise<number> {
     // NOTE: This requires an index on (authorId, imageUrl) for the range filter.
     // We use ' >= " " ' (space) to capture non-empty string values.
     // If your data uses strictly null-or-string for imageUrl, this works well.
-    // @ts-ignore - count() is available on recent Admin SDKs.
     const agg = await adminDb
       .collection(POSTS_COLLECTION)
       .where('authorId', '==', userId)
@@ -594,7 +593,6 @@ export async function getProfileMemoriesCount(userId: string): Promise<number> {
       .count()
       .get();
 
-    // @ts-ignore - follow the aggregation response shape
     const total = (agg.data?.().count ?? agg.data?.count ?? 0) as number;
     return typeof total === 'number' ? total : 0;
   } catch (err) {

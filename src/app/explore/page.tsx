@@ -79,7 +79,7 @@ export default async function ExplorePage({ searchParams }: { searchParams: Sear
   // 1) Try to get session facts; allow null (guest)
   const facts = await getAuthFacts();
   const uid = facts?.uid ?? null;
-  const emailVerified = facts?.emailVerified ?? false;
+  const _emailVerified = facts?.emailVerified ?? false; // currently unused, keep underscored
 
   // 2) Try to load profile if signed in; otherwise use guest
   const profile =
@@ -92,68 +92,70 @@ export default async function ExplorePage({ searchParams }: { searchParams: Sear
   return (
     <AppLayout>
       <div className="sr-only">Explore</div>
-        <div className="py-8">
-          <div className="max-w-2xl mx-auto space-y-6 px-4 pt-2 md:pt-8 pb-8">
-            {/* Header */}
-            <header className="text-center">
-              <h1 className="hidden md:flex text-3xl md:text-4xl font-bold font-headline mb-2 items-center justify-center">
-                <Compass className="w-8 h-8 mr-3 text-primary" />
-                Explore
-              </h1>
-              <p className="text-lg text-muted-foreground">
-                See what&apos;s happening around your city.
-              </p>
+      <div className="py-8">
+        <div className="mx-auto max-w-2xl space-y-6 px-4 pt-2 pb-8 md:pt-8">
+          {/* Header */}
+          <header className="text-center">
+            <h1 className="hidden md:flex items-center justify-center mb-2 text-3xl md:text-4xl font-bold font-headline">
+              <Compass className="mr-3 size-8 text-primary" />
+              Explore
+            </h1>
+            <p className="text-lg text-muted-foreground">
+              See what&apos;s happening around your city.
+            </p>
 
-              {/* Actions */}
-              <div className="mt-4 flex items-center justify-center gap-3">
-                {/* Desktop+ (md and up): /explore/saved page */}
-                <Link
-                  href="/explore/saved"
-                  className="hidden md:inline-flex items-center rounded-md border px-3 py-2 text-sm hover:bg-accent"
-                >
-                  <span className="sr-only">Open saved</span>
-                  <Bookmark className="w-4 h-4 mr-2" />
-                  Saved
-                </Link>
+            {/* Actions */}
+            <div className="mt-4 flex items-center justify-center gap-3">
+              {/* Desktop+ (md and up): /explore/saved page */}
+              <Link
+                href="/explore/saved"
+                className="hidden md:inline-flex items-center px-3 py-2 rounded-md border text-sm hover:bg-accent"
+              >
+                <span className="sr-only">Open saved</span>
+                <Bookmark className="mr-2 size-4" />
+                Saved
+              </Link>
 
-                {/* Mobile-only (below md): inline popover */}
-                <div className="md:hidden">
-                  <SavedExploreEventsPopover />
-                </div>
-
-                {/* Always show */}
-                <PostEventButton />
+              {/* Mobile-only (below md): inline popover */}
+              <div className="md:hidden">
+                <SavedExploreEventsPopover />
               </div>
 
-              {/* Gentle notice (server-side conditional; no client state) */}
-              {reason && (
-                <div className="mt-4 rounded-md border p-3 bg-muted/40 text-sm flex items-start gap-2">
-                  <Info className="h-4 w-4 mt-0.5 text-primary" />
-                  <div className="flex-1">
-                    {reason === 'needs_verification' ? (
-                      <>
-                        You’ll need a verified business account before posting. Use{' '}
-                        <span className="font-medium">Post an event</span> to start verification or create a business account.
-                      </>
-                    ) : (
-                      <>
-                        Use the <span className="font-medium">Post an event</span> button to get started.
-                      </>
-                    )}
-                  </div>
-                </div>
-              )}
-            </header>
+              {/* Always show */}
+              <PostEventButton />
+            </div>
 
-            {/* Content */}
-            <ExploreClientPage
-              initialEvents={[]}
-              initialGroups={[]}
-              initialStateFilter={stateFilter}
-              initialUserProfile={profile}
-              initialCtaIntent={cta}
-              initialReason={reason}
-            />
+            {/* Gentle notice (server-side conditional; no client state) */}
+            {reason && (
+              <div className="flex items-start mt-4 gap-2 rounded-md border p-3 bg-muted/40 text-sm">
+                <Info className="mt-0.5 size-4 text-primary" />
+                <div className="flex-1">
+                  {reason === 'needs_verification' ? (
+                    <>
+                      You’ll need a verified business account before posting. Use{' '}
+                      <span className="font-medium">Post an event</span> to start
+                      verification or create a business account.
+                    </>
+                  ) : (
+                    <>
+                      Use the <span className="font-medium">Post an event</span> button
+                      to get started.
+                    </>
+                  )}
+                </div>
+              </div>
+            )}
+          </header>
+
+          {/* Content */}
+          <ExploreClientPage
+            initialEvents={[]}
+            initialGroups={[]}
+            initialStateFilter={stateFilter}
+            initialUserProfile={profile}
+            initialCtaIntent={cta}
+            initialReason={reason}
+          />
         </div>
       </div>
     </AppLayout>

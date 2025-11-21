@@ -301,8 +301,8 @@ function VerifyEmailContent() {
     return (
       <Card className="w-full max-w-md text-center">
         <CardHeader>
-          <Loader2 className="mx-auto h-12 w-12 animate-spin text-primary" />
-          <CardTitle className="text-2xl font-headline mt-4">Loading...</CardTitle>
+          <Loader2 className="mx-auto size-12 animate-spin text-primary" />
+          <CardTitle className="mt-4 font-headline text-2xl">Loading...</CardTitle>
         </CardHeader>
       </Card>
     );
@@ -311,8 +311,8 @@ function VerifyEmailContent() {
     return (
       <Card className="w-full max-w-md text-center">
         <CardHeader>
-          <Loader2 className="mx-auto h-12 w-12 animate-spin text-primary" />
-          <CardTitle className="text-2xl font-headline mt-4">Verifying...</CardTitle>
+          <Loader2 className="mx-auto size-12 animate-spin text-primary" />
+          <CardTitle className="mt-4 font-headline text-2xl">Verifying...</CardTitle>
         </CardHeader>
       </Card>
     );
@@ -321,12 +321,12 @@ function VerifyEmailContent() {
     return (
       <Card className="w-full max-w-md text-center">
         <CardHeader>
-          <CheckCircle className="mx-auto h-12 w-12 text-green-600" />
-          <CardTitle className="text-2xl font-headline">Email Verified!</CardTitle>
+          <CheckCircle className="mx-auto size-12 text-green-600" />
+          <CardTitle className="font-headline text-2xl">Email Verified!</CardTitle>
           <CardDescription>Redirecting to complete your profile…</CardDescription>
         </CardHeader>
         <CardContent>
-          <Loader2 className="mx-auto h-6 w-6 animate-spin text-primary" />
+          <Loader2 className="mx-auto size-6 animate-spin text-primary" />
         </CardContent>
       </Card>
     );
@@ -335,13 +335,13 @@ function VerifyEmailContent() {
     return (
       <Card className="w-full max-w-md text-center">
         <CardHeader>
-          <AlertTriangle className="mx-auto h-12 w-12 text-destructive" />
-          <CardTitle className="text-2xl font-headline">Verification Failed</CardTitle>
+          <AlertTriangle className="mx-auto size-12 text-destructive" />
+          <CardTitle className="font-headline text-2xl">Verification Failed</CardTitle>
           <CardDescription>{errorMessage}</CardDescription>
         </CardHeader>
         <CardContent>
           <Button onClick={() => router.replace('/auth/login')} className="w-full">
-            <LogIn className="mr-2 h-4 w-4" /> Back to Login
+            <LogIn className="mr-2 size-4" /> Back to Login
           </Button>
         </CardContent>
       </Card>
@@ -351,18 +351,18 @@ function VerifyEmailContent() {
   return (
     <Card className="w-full max-w-md text-center">
       <CardHeader>
-        <MailCheck className="mx-auto h-12 w-12 text-primary" />
-        <CardTitle className="mt-4 text-2xl font-headline">Verify Your Email</CardTitle>
+        <MailCheck className="mx-auto size-12 text-primary" />
+        <CardTitle className="mt-4 font-headline text-2xl">Verify Your Email</CardTitle>
         <CardDescription>
           {`We sent a verification link to ${targetEmail}. Click it, then return here.`}
         </CardDescription>
       </CardHeader>
-      <CardContent className="flex flex-col gap-3 items-center">
+      <CardContent className="flex flex-col items-center gap-3">
         <Button onClick={handleCheckVerification} disabled={isChecking}>
           {isChecking ? (
-            <Loader2 className="mr-2 h-4 w-4 animate-spin" />
+            <Loader2 className="mr-2 size-4 animate-spin" />
           ) : (
-            <CheckCircle className="mr-2 h-4 w-4" />
+            <CheckCircle className="mr-2 size-4" />
           )}
           I’ve Verified — Check Again
         </Button>
@@ -372,9 +372,9 @@ function VerifyEmailContent() {
           disabled={isResending || cooldown > 0 || !user}
         >
           {isResending ? (
-            <Loader2 className="mr-2 h-4 w-4 animate-spin" />
+            <Loader2 className="mr-2 size-4 animate-spin" />
           ) : (
-            <MailCheck className="mr-2 h-4 w-4" />
+            <MailCheck className="mr-2 size-4" />
           )}
           {cooldown > 0 ? `Resend in ${cooldown}s` : 'Resend Email'}
         </Button>
@@ -386,13 +386,13 @@ function VerifyEmailContent() {
 /* ---------------- outer wrapper ---------------- */
 export default function VerifyEmailPage() {
   return (
-    <div className="min-h-screen flex items-center justify-center">
+    <div className="flex min-h-screen items-center justify-center">
       <Suspense
         fallback={
           <Card className="w-full max-w-md text-center">
             <CardHeader>
-              <Loader2 className="mx-auto h-12 w-12 animate-spin text-primary" />
-              <CardTitle className="text-2xl font-headline mt-4">Loading...</CardTitle>
+              <Loader2 className="mx-auto size-12 animate-spin text-primary" />
+              <CardTitle className="mt-4 font-headline text-2xl">Loading...</CardTitle>
             </CardHeader>
           </Card>
         }

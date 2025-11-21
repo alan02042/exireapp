@@ -15,7 +15,8 @@ function cacheOff() {
   return { 'Cache-Control': 'no-store' as const, Vary: 'Cookie' as const };
 }
 
-function useDomain(): string | undefined {
+/** Use Domain only in production. Dev omits Domain so we can use __Host- semantics. */
+function getCookieDomain(): string | undefined {
   if (process.env.NODE_ENV !== 'production') return undefined;
   const d = process.env.COOKIE_DOMAIN?.trim();
   return d || undefined;
@@ -27,7 +28,7 @@ function defaultCookieName(domain?: string) {
 
 function getCookieNameToSet(): string {
   const explicit = process.env.SESSION_COOKIE_NAME?.trim();
-  const domain = useDomain();
+  const domain = getCookieDomain();
   return explicit || defaultCookieName(domain);
 }
 
@@ -40,8 +41,9 @@ function allCookieCandidates(): Set<string> {
 
 function clearCookieEverywhere(name: string) {
   const jar = cookies();
-  const domain = useDomain();
+  const domain = getCookieDomain();
 
+  // Host-only / __Host-variant
   jar.set({
     name,
     value: '',
@@ -52,6 +54,7 @@ function clearCookieEverywhere(name: string) {
     path: '/',
   });
 
+  // Domain variant (prod, non-__Host)
   if (domain && name !== '__Host-session') {
     jar.set({
       name,
@@ -67,7 +70,10 @@ function clearCookieEverywhere(name: string) {
 }
 
 function getExpiresInMs() {
-  const days = Math.min(Math.max(parseInt(process.env.SESSION_TTL_DAYS || '5', 10) || 5, 1), 14);
+  const days = Math.min(
+    Math.max(parseInt(process.env.SESSION_TTL_DAYS || '5', 10) || 5, 1),
+    14
+  );
   return days * 24 * 60 * 60 * 1000;
 }
 
@@ -176,7 +182,7 @@ export async function POST(req: NextRequest) {
       if (n !== targetName) clearCookieEverywhere(n);
     }
 
-    const domain = useDomain();
+    const domain = getCookieDomain();
     const jar = cookies();
     const baseCookie = {
       name: targetName,

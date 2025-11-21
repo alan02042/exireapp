@@ -1,3 +1,4 @@
+//src/features/groups/components/SurrenderHostDialog.tsx
 'use client';
 
 import { useState } from 'react';
@@ -78,7 +79,7 @@ export function SurrenderHostDialog({
     onOpenChange(false);
   };
 
-  const potentialNewHosts = members.filter(m => m.id !== group.organizerId);
+  const potentialNewHosts = members.filter((m) => m.id !== group.organizerId);
   const noEligibleRecipients = potentialNewHosts.length === 0;
 
   return (
@@ -87,15 +88,16 @@ export function SurrenderHostDialog({
         <DialogHeader>
           <DialogTitle>Transfer Group Ownership</DialogTitle>
           <DialogDescription>
-            Select a new host for "{group.name}". This action cannot be undone.
+            Select a new host for &quot;{group.name}&quot;. This action cannot be undone.
           </DialogDescription>
         </DialogHeader>
 
         <Alert variant="destructive">
-          <ShieldAlert className="h-4 w-4" />
+          <ShieldAlert className="size-4" />
           <AlertTitle>Warning</AlertTitle>
           <AlertDescription>
-            You will lose all administrative privileges for this group. You will remain a member unless you choose to leave.
+            You will lose all administrative privileges for this group. You will remain a member
+            unless you choose to leave.
           </AlertDescription>
         </Alert>
 
@@ -114,7 +116,7 @@ export function SurrenderHostDialog({
                   No other members to transfer to.
                 </div>
               ) : (
-                potentialNewHosts.map(member => (
+                potentialNewHosts.map((member) => (
                   <SelectItem key={member.id} value={member.id}>
                     {member.name}
                   </SelectItem>
@@ -126,14 +128,16 @@ export function SurrenderHostDialog({
 
         <DialogFooter>
           <DialogClose asChild>
-            <Button variant="ghost" disabled={isSubmitting}>Cancel</Button>
+            <Button variant="ghost" disabled={isSubmitting}>
+              Cancel
+            </Button>
           </DialogClose>
           <Button
             onClick={handleSurrender}
             disabled={noEligibleRecipients || !selectedNewHostId || isSubmitting}
             variant="destructive"
           >
-            {isSubmitting && <Loader2 className="mr-2 h-4 w-4 animate-spin" />}
+            {isSubmitting && <Loader2 className="mr-2 size-4 animate-spin" />}
             Transfer Ownership
           </Button>
         </DialogFooter>

@@ -18,7 +18,7 @@ function AuthSplash() {
       aria-busy="true"
     >
       <div className="flex items-center gap-3">
-        <Loader2 className="h-6 w-6 animate-spin" />
+        <Loader2 className="size-6 animate-spin" />
         <span className="text-sm">Preparing your session…</span>
       </div>
     </div>

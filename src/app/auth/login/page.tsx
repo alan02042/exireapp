@@ -85,20 +85,20 @@ function LoginPageContent() {
   return (
     <Card className="w-full max-w-sm">
       <CardHeader className="text-center">
-        <LogIn className="mx-auto mb-2 h-12 w-12 text-primary" />
+        <LogIn className="mx-auto mb-2 size-12 text-primary" />
         <CardTitle className="font-headline text-2xl">Welcome back!</CardTitle>
         <CardDescription>Sign in to continue to your account.</CardDescription>
 
         {profileCreated && (
           <p className="mt-3 flex items-center justify-center gap-2 rounded-md bg-blue-50 px-3 py-2 text-sm text-blue-700">
-            <CheckCircle className="h-4 w-4" />
+            <CheckCircle className="size-4" />
             Profile created — please sign in to continue.
           </p>
         )}
 
         {!profileCreated && verified && (
           <p className="mt-3 flex items-center justify-center gap-2 rounded-md bg-green-50 px-3 py-2 text-sm text-green-700">
-            <CheckCircle className="h-4 w-4" />
+            <CheckCircle className="size-4" />
             Email verified — please sign in to continue.
           </p>
         )}
@@ -119,7 +119,7 @@ function LoginPageContent() {
 
 export default function LoginPage() {
   return (
-    <div className="min-h-screen flex items-center justify-center px-4">
+    <div className="flex min-h-screen items-center justify-center px-4">
       <Suspense
         fallback={
           <div role="status" aria-busy="true" className="text-sm text-muted-foreground">

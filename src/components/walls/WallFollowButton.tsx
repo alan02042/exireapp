@@ -81,12 +81,12 @@ export function WallFollowButton({ wallSlug }: WallFollowButtonProps) {
     >
       {isFollowing ? (
         <>
-          <Check className="w-4 h-4" />
+          <Check className="size-4" />
           <span>Following</span>
         </>
       ) : (
         <>
-          <Plus className="w-4 h-4" />
+          <Plus className="size-4" />
           <span>Follow</span>
         </>
       )}

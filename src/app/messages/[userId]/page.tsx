@@ -159,7 +159,7 @@ export default function ChatThreadPage() {
           disabled={sending || !meId || !otherId}
         />
         <Button type="submit" disabled={sending || !newMessage.trim() || !meId || !otherId}>
-          {sending ? <Loader2 className="h-4 w-4 animate-spin" /> : <ArrowRight className="h-4 w-4" />}
+          {sending ? <Loader2 className="size-4 animate-spin" /> : <ArrowRight className="size-4" />}
         </Button>
       </form>
     </div>

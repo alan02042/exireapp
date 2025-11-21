@@ -142,7 +142,7 @@ export function ConfirmDialog({
       onOpenChange={onOpenChange}
       title={title}
       description={description}
-      icon={icon ?? (destructive ? <XCircle className="h-5 w-5 text-destructive" /> : <Info className="h-5 w-5 text-primary" />)}
+      icon={icon ?? (destructive ? <XCircle className="size-5 text-destructive" /> : <Info className="size-5 text-primary" />)}
       size={size}
       footer={
         <>
@@ -171,9 +171,9 @@ export function ConfirmDialog({
 type ResultKind = 'success' | 'error' | 'info';
 
 const resultIcon: Record<ResultKind, React.ReactNode> = {
-  success: <CheckCircle2 className="h-5 w-5 text-green-600" />,
-  error: <XCircle className="h-5 w-5 text-destructive" />,
-  info: <CircleAlert className="h-5 w-5 text-primary" />,
+  success: <CheckCircle2 className="size-5 text-green-600" />,
+  error: <XCircle className="size-5 text-destructive" />,
+  info: <CircleAlert className="size-5 text-primary" />,
 };
 
 export type ResultDialogProps = Omit<BaseDialogProps, 'footer' | 'icon'> & {

@@ -21,16 +21,23 @@ function bearer(req: NextRequest): string | null {
   return m?.[1]?.trim() || null;
 }
 
-/** Resolve current user id from session cookie or Bearer ID token (revocation-aware). */
+function cookieCandidates(): string[] {
+  const explicit = process.env.SESSION_COOKIE_NAME?.trim();
+  return explicit
+    ? [explicit, '__Host-session', 'session', '__session']
+    : ['__Host-session', 'session', '__session'];
+}
+
 async function resolveUid(
   req: NextRequest,
   adminAuth: ReturnType<typeof getFirebaseAdmin>['adminAuth']
 ): Promise<string | null> {
-  // 1) Firebase session cookie
-  const session = cookies().get('session')?.value;
-  if (session) {
+  // 1) Try known session cookie names
+  for (const name of cookieCandidates()) {
+    const v = cookies().get(name)?.value;
+    if (!v) continue;
     try {
-      const decoded = await adminAuth.verifySessionCookie(session, true);
+      const decoded = await adminAuth.verifySessionCookie(v, true);
       return decoded.uid;
     } catch {
       /* fall through */
@@ -72,6 +79,8 @@ export async function POST(req: NextRequest) {
       );
     }
 
+    const col = USER_PROFILE_COLLECTION || 'users';
+
     const body = await req.json().catch(() => ({}));
     const photoURL = typeof body?.photoURL === 'string' ? body.photoURL.trim() : '';
 
@@ -90,7 +99,7 @@ export async function POST(req: NextRequest) {
 
     // Upsert with merge to avoid failures if the user doc isn't created yet.
     await adminDb
-      .collection(USER_PROFILE_COLLECTION)
+      .collection(col)
       .doc(uid)
       .set(
         {

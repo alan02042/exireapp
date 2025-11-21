@@ -1,6 +1,6 @@
 // src/app/api/squads/route.ts
 import { safeJson } from '@/lib/safe-json';
-import { NextResponse, type NextRequest } from 'next/server';
+import { type NextRequest } from 'next/server';
 import { ensureAdminReady, getFirebaseAdmin } from '@/lib/firebase-admin';
 import type { Group } from '@/types/group';
 import type { FirestoreDataConverter } from 'firebase-admin/firestore';

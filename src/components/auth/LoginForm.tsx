@@ -254,14 +254,14 @@ export function LoginForm({ verified, next: propNext }: LoginFormProps) {
       <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-4">
         {verified && (
           <div className="flex items-center gap-2 rounded-[12px] border border-green-200/80 bg-green-100/80 p-3 text-sm text-green-700">
-            <CheckCircle className="h-4 w-4" />
+            <CheckCircle className="size-4" />
             <span>You may now log in.</span>
           </div>
         )}
 
         {error && (
           <div className="flex items-start gap-3 rounded-[12px] border border-destructive/20 bg-destructive/10 p-3 text-sm text-destructive">
-            <AlertTriangle className="mt-0.5 h-5 w-5 shrink-0" />
+            <AlertTriangle className="mt-0.5 size-5 shrink-0" />
             <div>
               <p className="font-semibold">Login Error</p>
               <span>{error}</span>
@@ -315,10 +315,10 @@ export function LoginForm({ verified, next: propNext }: LoginFormProps) {
                   type="button"
                   variant="ghost"
                   size="xs"
-                  className="absolute right-1 top-1/2 -translate-y-1/2 h-7 w-7 rounded-[12px]"
+                  className="absolute right-1 top-1/2 -translate-y-1/2 size-7 rounded-[12px]"
                   onClick={() => setShowPassword(!showPassword)}
                 >
-                  {showPassword ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}
+                  {showPassword ? <EyeOff className="size-4" /> : <Eye className="size-4" />}
                   <span className="sr-only">{showPassword ? "Hide password" : "Show password"}</span>
                 </Button>
               </div>
@@ -336,7 +336,7 @@ export function LoginForm({ verified, next: propNext }: LoginFormProps) {
         </div>
 
         <Button type="submit" className="w-full rounded-[12px]" disabled={isSubmitting}>
-          {isSubmitting ? (<><Loader2 className="mr-2 h-4 w-4 animate-spin" /> Logging in...</>) : ("Login")}
+          {isSubmitting ? (<><Loader2 className="mr-2 size-4 animate-spin" /> Logging in...</>) : ("Login")}
         </Button>
 
         <div className="relative my-6">
@@ -356,7 +356,7 @@ export function LoginForm({ verified, next: propNext }: LoginFormProps) {
           onClick={onGoogle}
           disabled={isSubmitting}
         >
-          <Icons.google className="mr-2 h-4 w-4" />
+          <Icons.google className="mr-2 size-4" />
           Google
         </Button>
       </form>

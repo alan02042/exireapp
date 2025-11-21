@@ -15,14 +15,14 @@ export async function getWallCategoryBySlug(slug: string): Promise<WallCategory 
 }
 
 export async function getWallCategories(options?: { city?: string | null }): Promise<WallCategory[]> {
-  const { city } = options || {};
+  const { city: _city } = options || {}; // underscore = allowed unused variable
 
   const snapshot = await adminDb.collection('wallCategories').get();
 
-  const categories = snapshot.docs.map(doc => ({
+  return snapshot.docs.map(doc => ({
     slug: doc.id,
     ...(doc.data() as Omit<WallCategory, 'slug'>),
   }));
-
-  return categories;
 }
+
+

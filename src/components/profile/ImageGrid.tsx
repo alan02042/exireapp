@@ -19,7 +19,7 @@ export function ImageGrid({ posts }: ImageGridProps) {
   if (!posts || posts.length === 0) {
     return (
       <div className="text-center py-10 text-muted-foreground">
-        <CameraOff className="mx-auto h-12 w-12 mb-4" />
+        <CameraOff className="mx-auto size-12 mb-4" />
         <p>No photos yet</p>
       </div>
     );

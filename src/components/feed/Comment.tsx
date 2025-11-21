@@ -23,29 +23,42 @@ import { prefetchSafe } from '@/lib/prefetch-safe';
 
 function toDate(value: unknown): Date | null {
   if (!value) return null;
+
   if (value instanceof Date) return value;
-  // @ts-expect-error runtime check
-  if (typeof value?.toDate === 'function') {
+
+  // Firestore Timestamp (toDate method)
+  const tsAny = value as any;
+  if (typeof tsAny?.toDate === 'function') {
     try {
-      // @ts-expect-error Firestore Timestamp
-      const d = value.toDate();
+      const d = tsAny.toDate();
       return d instanceof Date && !isNaN(d.getTime()) ? d : null;
-    } catch {}
+    } catch {
+      // ignore
+    }
   }
+
+  // String / number
   if (typeof value === 'string' || typeof value === 'number') {
     const d = new Date(value);
     return isNaN(d.getTime()) ? null : d;
   }
-  // @ts-expect-error duck typing
-  if (typeof value?.seconds === 'number') {
-    // @ts-expect-error
-    return new Date(value.seconds * 1000 + Math.floor((value.nanoseconds ?? 0) / 1e6));
+
+  // Duck-typed { seconds, nanoseconds }
+  if (typeof tsAny?.seconds === 'number') {
+    return new Date(
+      tsAny.seconds * 1000 +
+        Math.floor(((tsAny.nanoseconds as number | undefined) ?? 0) / 1e6)
+    );
   }
-  // @ts-expect-error duck typing
-  if (typeof value?._seconds === 'number') {
-    // @ts-expect-error
-    return new Date(value._seconds * 1000 + Math.floor((value._nanoseconds ?? 0) / 1e6));
+
+  // Duck-typed { _seconds, _nanoseconds }
+  if (typeof tsAny?._seconds === 'number') {
+    return new Date(
+      tsAny._seconds * 1000 +
+        Math.floor(((tsAny._nanoseconds as number | undefined) ?? 0) / 1e6)
+    );
   }
+
   return null;
 }
 
@@ -135,8 +148,7 @@ export function Comment({
   const atMaxDepth = depth >= MAX_REPLY_DEPTH;
   const canAddMore = displayReplyCount < MAX_DIRECT_REPLIES;
 
-  const indentClass =
-    depth === 0 ? '' : depth === 1 ? 'pl-10' : 'pl-16';
+  const indentClass = depth === 0 ? '' : depth === 1 ? 'pl-10' : 'pl-16';
 
   // ------- author & viewer -------
   const authorBlock = comment.author ?? (comment as any).user ?? null;
@@ -154,27 +166,40 @@ export function Comment({
     (viewerUid === (comment.authorId as string | undefined) ||
       viewerUid === (authorBlock?.uid as string | undefined));
 
+  // ------- createdAt / body parsing -------
+  const timestampSource =
+    (comment as any).timestamp ?? (comment as any).createdAt ?? null;
+
   const createdAt = React.useMemo(
-    () => toDate((comment as any).timestamp ?? (comment as any).createdAt ?? null),
-    [comment.timestamp, (comment as any).createdAt]
+    () => toDate(timestampSource),
+    [timestampSource]
   );
   const rel = useRelativeTime(createdAt);
-  const parsedBody = React.useMemo(() => parseMentions(comment.text ?? ''), [comment.text]);
+  const parsedBody = React.useMemo(
+    () => parseMentions(comment.text ?? ''),
+    [comment.text]
+  );
 
   // ------- like state -------
+  const likesFromComment =
+    (comment as any).likesCount ?? (comment as any).likeCount ?? 0;
+  const viewerHasLikedFromComment = !!(comment as any).viewerHasLiked;
+
   const [likeCount, setLikeCount] = React.useState(
-    Math.max(0, (comment as any).likesCount ?? (comment as any).likeCount ?? 0)
+    Math.max(0, likesFromComment)
   );
-  const [liked, setLiked] = React.useState<boolean>(!!comment.viewerHasLiked);
+  const [liked, setLiked] = React.useState<boolean>(
+    viewerHasLikedFromComment
+  );
   const [likeBusy, setLikeBusy] = React.useState(false);
 
   React.useEffect(() => {
-    setLikeCount(Math.max(0, (comment as any).likesCount ?? (comment as any).likeCount ?? 0));
-  }, [comment.id, (comment as any).likesCount, (comment as any).likeCount]);
+    setLikeCount(Math.max(0, likesFromComment));
+  }, [comment.id, likesFromComment]);
 
   React.useEffect(() => {
-    setLiked(!!(comment as any).viewerHasLiked);
-  }, [comment.id, (comment as any).viewerHasLiked]);
+    setLiked(viewerHasLikedFromComment);
+  }, [comment.id, viewerHasLikedFromComment]);
 
   async function handleLike() {
     if (!currentUser || likeBusy) return;
@@ -190,7 +215,10 @@ export function Comment({
     try {
       const r = (await toggleLikeOnComment(comment.postId, comment.id)) as any;
       const serverLiked = r.viewerHasLiked ?? r.liked ?? nextLiked;
-      const serverCount = Math.max(0, Number(r.likesCount ?? r.likeCount ?? nextCount) || 0);
+      const serverCount = Math.max(
+        0,
+        Number(r.likesCount ?? r.likeCount ?? nextCount) || 0
+      );
       setLiked(!!serverLiked);
       setLikeCount(serverCount);
     } catch {
@@ -203,8 +231,10 @@ export function Comment({
 
   if (comment.deleted) {
     return (
-      <div className={`flex items-start space-x-3 opacity-70 ${indentClass}`} role={roleListItem ? 'listitem' : undefined}>
-        {/* ✅ include photoURL to satisfy UserAvatar type */}
+      <div
+        className={`flex items-start space-x-3 opacity-70 ${indentClass}`}
+        role={roleListItem ? 'listitem' : undefined}
+      >
         <UserAvatar
           user={{
             name: authorName,
@@ -214,9 +244,20 @@ export function Comment({
           size="sm"
         />
         <div className="flex-1">
-          <div className="bg-muted rounded-lg px-3 py-2 italic text-muted-foreground">Comment deleted</div>
-          <div className="text-xs text-muted-foreground mt-1">
-            {createdAt ? <time dateTime={createdAt.toISOString()} title={createdAt.toLocaleString()}>{rel}</time> : <span>just now</span>}
+          <div className="rounded-lg bg-muted px-3 py-2 italic text-muted-foreground">
+            Comment deleted
+          </div>
+          <div className="mt-1 text-xs text-muted-foreground">
+            {createdAt ? (
+              <time
+                dateTime={createdAt.toISOString()}
+                title={createdAt.toLocaleString()}
+              >
+                {rel}
+              </time>
+            ) : (
+              <span>just now</span>
+            )}
           </div>
         </div>
       </div>
@@ -226,19 +267,22 @@ export function Comment({
   const canShowMenu = isOwner && (onEdit || onDelete) && !isEditing;
 
   return (
-    <div className={`flex items-start space-x-3 ${indentClass}`} role={roleListItem ? 'listitem' : undefined} data-comment-id={comment.id}>
+    <div
+      className={`flex items-start space-x-3 ${indentClass}`}
+      role={roleListItem ? 'listitem' : undefined}
+      data-comment-id={comment.id}
+    >
       <Link
         href={authorProfileUrl}
         aria-label={`Open ${authorName}'s profile`}
         aria-disabled={!hasProfile}
         className={!hasProfile ? 'pointer-events-none opacity-70' : undefined}
-        prefetch={false} // keep Next.js prefetch off; we prefetch manually below
+        prefetch={false}
         title={hasProfile ? `${authorName} • View profile` : undefined}
         onMouseEnter={() => {
           if (hasProfile) prefetchSafe(router, authorProfileUrl, 300);
         }}
       >
-        {/* ✅ include photoURL to satisfy UserAvatar type */}
         <UserAvatar
           user={{
             name: authorName,
@@ -250,7 +294,7 @@ export function Comment({
       </Link>
 
       <div className="flex-1">
-        <div className="bg-muted rounded-lg px-3 py-2 relative">
+        <div className="relative rounded-lg bg-muted px-3 py-2">
           {/* Owner menu */}
           {canShowMenu && (
             <div className="absolute right-1 top-1">
@@ -258,17 +302,24 @@ export function Comment({
                 <DropdownMenuTrigger asChild>
                   <button
                     type="button"
-                    className="p-1 rounded-md hover:bg-background text-muted-foreground"
+                    className="rounded-md p-1 text-muted-foreground hover:bg-background"
                     aria-label="Comment menu"
                   >
-                    <MoreHorizontal className="h-4 w-4" />
+                    <MoreHorizontal className="size-4" />
                   </button>
                 </DropdownMenuTrigger>
                 <DropdownMenuContent align="end" className="min-w-[160px]">
-                  {onEdit && <DropdownMenuItem onClick={() => onEdit?.(comment)}>Edit</DropdownMenuItem>}
+                  {onEdit && (
+                    <DropdownMenuItem onClick={() => onEdit?.(comment)}>
+                      Edit
+                    </DropdownMenuItem>
+                  )}
                   {onEdit && onDelete && <DropdownMenuSeparator />}
                   {onDelete && (
-                    <DropdownMenuItem className="text-red-600" onClick={() => onDelete?.(comment)}>
+                    <DropdownMenuItem
+                      className="text-red-600"
+                      onClick={() => onDelete?.(comment)}
+                    >
                       Delete
                     </DropdownMenuItem>
                   )}
@@ -280,7 +331,7 @@ export function Comment({
           {hasProfile ? (
             <Link
               href={authorProfileUrl}
-              className="font-semibold text-sm hover:underline"
+              className="text-sm font-semibold hover:underline"
               title={`View ${authorName}'s profile`}
               prefetch={false}
               onMouseEnter={() => {
@@ -290,14 +341,13 @@ export function Comment({
               {authorName}
             </Link>
           ) : (
-            <span className="font-semibold text-sm">{authorName}</span>
+            <span className="text-sm font-semibold">{authorName}</span>
           )}
 
           {/* Body / Inline editor */}
           {isEditing ? (
             <div className="mt-1">
               <textarea
-                autoFocus
                 value={draftText ?? ''}
                 onChange={(e) => onChangeDraft?.(e.target.value)}
                 onKeyDown={(e) => {
@@ -307,12 +357,12 @@ export function Comment({
                   }
                 }}
                 aria-label="Edit comment"
-                className="w-full bg-background rounded-md border px-2 py-1 text-sm leading-relaxed resize-y min-h-[64px] outline-none"
+                className="min-h-[64px] w-full resize-y rounded-md border bg-background px-2 py-1 text-sm leading-relaxed outline-none"
               />
-              <div className="mt-2 flex items-center gap-2 justify-end">
+              <div className="mt-2 flex items-center justify-end gap-2">
                 <button
                   type="button"
-                  className="text-xs px-2 py-1 rounded-md hover:bg-muted"
+                  className="rounded-md px-2 py-1 text-xs hover:bg-muted"
                   onClick={onCancelEdit}
                   disabled={editBusy}
                 >
@@ -320,7 +370,7 @@ export function Comment({
                 </button>
                 <button
                   type="button"
-                  className="text-xs px-2 py-1 rounded-md bg-primary text-primary-foreground disabled:opacity-50"
+                  className="rounded-md bg-primary px-2 py-1 text-xs text-primary-foreground disabled:opacity-50"
                   onClick={() => onSaveEdit?.(comment, draftText ?? '')}
                   disabled={
                     editBusy ||
@@ -343,7 +393,12 @@ export function Comment({
         {!isEditing && (
           <div className="mt-1 flex items-center gap-2 text-xs text-muted-foreground">
             {createdAt ? (
-              <time dateTime={createdAt.toISOString()} title={createdAt.toLocaleString()}>{rel}</time>
+              <time
+                dateTime={createdAt.toISOString()}
+                title={createdAt.toLocaleString()}
+              >
+                {rel}
+              </time>
             ) : (
               <span>just now</span>
             )}
@@ -359,7 +414,7 @@ export function Comment({
               className="px-1 py-0.5"
             >
               <Heart
-                className={`h-3.5 w-3.5 ${liked ? 'text-red-500' : ''}`}
+                className={`size-3.5 ${liked ? 'text-red-500' : ''}`}
                 fill={liked ? 'currentColor' : 'none'}
                 aria-hidden
               />
@@ -382,7 +437,7 @@ export function Comment({
                 size="sm"
                 className="px-1 py-0.5"
               >
-                <Reply className="h-3.5 w-3.5" aria-hidden />
+                <Reply className="size-3.5" aria-hidden />
                 <span>Reply</span>
               </ActionIcon>
             )}

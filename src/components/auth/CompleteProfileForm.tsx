@@ -51,13 +51,19 @@ const ALLOWED_MIME = new Set([
 const MIN_AGE = 18;
 const today = new Date();
 const defaultDobMonth = new Date(today.getFullYear() - 25, today.getMonth(), 1);
-const cutoff = new Date(today.getFullYear() - MIN_AGE, today.getMonth(), today.getDate());
+const cutoff = new Date(
+  today.getFullYear() - MIN_AGE,
+  today.getMonth(),
+  today.getDate()
+);
 const urlOrEmpty = z.string().trim().max(2048).url().or(z.literal("")).optional();
 
 const completeProfileSchema = z.object({
   dateOfBirth: z
     .date({ required_error: "A date of birth is required." })
-    .refine((d) => d <= cutoff, { message: `You must be at least ${MIN_AGE} years old.` }),
+    .refine((d) => d <= cutoff, {
+      message: `You must be at least ${MIN_AGE} years old.`,
+    }),
   city: z.string().min(1, "City is required"),
   state: z.string().min(1, "State/Province is required"),
   country: z.string().min(1, "Country is required"),
@@ -75,7 +81,12 @@ type SocialLink = "instagram" | "facebook" | "x" | "linkedin";
 /* Same-origin absolute paths only; block /auth/* to avoid loops */
 function sanitizeNext(next?: string | null): string | null {
   if (!next) return null;
-  if (next.startsWith("http://") || next.startsWith("https://") || next.startsWith("//")) return null;
+  if (
+    next.startsWith("http://") ||
+    next.startsWith("https://") ||
+    next.startsWith("//")
+  )
+    return null;
   if (!next.startsWith("/")) return null;
   if (next.startsWith("/auth/")) return null;
   return next;
@@ -140,7 +151,9 @@ export function CompleteProfileForm({ next }: CompleteProfileFormProps) {
   const firstName = useMemo(() => {
     const nameFromAuth = currentUser?.name?.split(" ")[0];
     const nameFromStorage =
-      typeof window !== "undefined" ? localStorage.getItem("exireFirstName") : null;
+      typeof window !== "undefined"
+        ? localStorage.getItem("exireFirstName")
+        : null;
     return nameFromAuth || nameFromStorage || null;
   }, [currentUser?.name]);
 
@@ -168,7 +181,10 @@ export function CompleteProfileForm({ next }: CompleteProfileFormProps) {
     const reader = new FileReader();
     reader.onloadend = () => {
       setProfilePreview(reader.result as string);
-      form.setValue("profileImageFile", file, { shouldValidate: true, shouldDirty: true });
+      form.setValue("profileImageFile", file, {
+        shouldValidate: true,
+        shouldDirty: true,
+      });
     };
     reader.readAsDataURL(file);
   };
@@ -186,14 +202,23 @@ export function CompleteProfileForm({ next }: CompleteProfileFormProps) {
 
       try {
         if (!user?.uid) {
-          toast({ variant: "destructive", title: "Not signed in", description: "Please log in again." });
+          toast({
+            variant: "destructive",
+            title: "Not signed in",
+            description: "Please log in again.",
+          });
           setIsSubmitting(false);
           return;
         }
 
-        const displayName = currentUser?.name || user.displayName || firstName || "";
+        const displayName =
+          currentUser?.name || user.displayName || firstName || "";
         if (!displayName) {
-          toast({ variant: "destructive", title: "Name required", description: "Please set your name before continuing." });
+          toast({
+            variant: "destructive",
+            title: "Name required",
+            description: "Please set your name before continuing.",
+          });
           setIsSubmitting(false);
           return;
         }
@@ -209,13 +234,19 @@ export function CompleteProfileForm({ next }: CompleteProfileFormProps) {
         formData.append("country", data.country);
 
         if (data.dateOfBirth) {
-          formData.append("dateOfBirth", data.dateOfBirth.toISOString().split("T")[0]);
+          formData.append(
+            "dateOfBirth",
+            data.dateOfBirth.toISOString().split("T")[0]
+          );
         }
 
-        if (data.instagramUrl) formData.append("instagramUrl", normalizeUrl(data.instagramUrl));
-        if (data.facebookUrl) formData.append("facebookUrl", normalizeUrl(data.facebookUrl));
+        if (data.instagramUrl)
+          formData.append("instagramUrl", normalizeUrl(data.instagramUrl));
+        if (data.facebookUrl)
+          formData.append("facebookUrl", normalizeUrl(data.facebookUrl));
         if (data.xUrl) formData.append("xUrl", normalizeUrl(data.xUrl));
-        if (data.linkedinUrl) formData.append("linkedinUrl", normalizeUrl(data.linkedinUrl));
+        if (data.linkedinUrl)
+          formData.append("linkedinUrl", normalizeUrl(data.linkedinUrl));
 
         if (data.profileImageFile instanceof File) {
           formData.append("profileImageFile", data.profileImageFile);
@@ -247,8 +278,12 @@ export function CompleteProfileForm({ next }: CompleteProfileFormProps) {
                 state: data.state,
                 country: data.country,
                 location: data.location ?? "",
-                ...(newAvatar ? { avatarUrl: newAvatar, photoURL: newAvatar } : {}),
-                dateOfBirth: data.dateOfBirth?.toISOString().split("T")[0],
+                ...(newAvatar
+                  ? { avatarUrl: newAvatar, photoURL: newAvatar }
+                  : {}),
+                dateOfBirth: data.dateOfBirth
+                  ?.toISOString()
+                  .split("T")[0],
                 isProfileComplete: true,
               } as any);
             },
@@ -256,7 +291,10 @@ export function CompleteProfileForm({ next }: CompleteProfileFormProps) {
             () => {
               updateCurrentUser({ isProfileComplete: false } as any);
             },
-            { successMessage: "Profile updated!", errorMessage: "Failed to update profile." }
+            {
+              successMessage: "Profile updated!",
+              errorMessage: "Failed to update profile.",
+            }
           );
 
           if (typeof window !== "undefined") {
@@ -267,7 +305,9 @@ export function CompleteProfileForm({ next }: CompleteProfileFormProps) {
             await signOutAndClearSession();
             await new Promise((r) => setTimeout(r, 50));
           } finally {
-            const dest = `/auth/login?profile=created&next=${encodeURIComponent(safeNext)}`;
+            const dest = `/auth/login?profile=created&next=${encodeURIComponent(
+              safeNext
+            )}`;
             navOnce(() => router.replace(dest));
           }
         } else {
@@ -279,7 +319,11 @@ export function CompleteProfileForm({ next }: CompleteProfileFormProps) {
         }
       } catch (error) {
         console.error("CompleteProfileForm submit error:", error);
-        toast({ variant: "destructive", title: "Unexpected error", description: "Please try again." });
+        toast({
+          variant: "destructive",
+          title: "Unexpected error",
+          description: "Please try again.",
+        });
       } finally {
         setIsSubmitting(false);
       }
@@ -287,20 +331,22 @@ export function CompleteProfileForm({ next }: CompleteProfileFormProps) {
     [
       isSubmitting,
       rhfSubmitting,
-      user?.uid,
-      currentUser?.id,
-      currentUser?.name,
+      user,
+      currentUser,
       firstName,
       updateCurrentUser,
       optimisticUpdate,
       toast,
-      router,
       navOnce,
+      router,
       safeNext,
     ]
   );
 
-  const socialButtons: { name: SocialLink; icon: React.ComponentType<{ className?: string }> }[] = [
+  const socialButtons: {
+    name: SocialLink;
+    icon: React.ComponentType<{ className?: string }>;
+  }[] = [
     { name: "instagram", icon: Icons.instagram },
     { name: "facebook", icon: Icons.facebook },
     { name: "x", icon: Icons.x },
@@ -310,29 +356,33 @@ export function CompleteProfileForm({ next }: CompleteProfileFormProps) {
   if (loading || !currentUser) {
     return (
       <div className="text-center">
-        <div className="flex justify-center mb-4">
-          <Loader2 className="w-12 h-12 text-primary animate-spin" />
+        <div className="mb-4 flex justify-center">
+          <Loader2 className="size-12 animate-spin text-primary" />
         </div>
-        <h1 className="text-xl md:text-2xl font-bold font-headline mb-4">
+        <h1 className="mb-4 font-headline text-xl font-bold md:text-2xl">
           Loading profile...
         </h1>
-        <Skeleton className="w-full h-96" />
+        <Skeleton className="h-96 w-full" />
       </div>
     );
   }
 
   return (
     <div className="text-center">
-      <div className="flex justify-center mb-4">
-        <UserCheck className="w-12 h-12 text-primary" />
+      <div className="mb-4 flex justify-center">
+        <UserCheck className="size-12 text-primary" />
       </div>
-      <h1 className="text-xl md:text-2xl font-bold font-headline mb-4">
+      <h1 className="mb-4 font-headline text-xl font-bold md:text-2xl">
         {firstName && `${firstName}, `}Complete your profile
       </h1>
 
       <Form {...form}>
         {/* noValidate prevents native email/url popups from fighting zod messages */}
-        <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-4 max-w-lg mx-auto text-left" noValidate>
+        <form
+          onSubmit={form.handleSubmit(onSubmit)}
+          className="mx-auto max-w-lg space-y-4 text-left"
+          noValidate
+        >
           {/* Date of Birth */}
           <FormField
             control={form.control}
@@ -346,13 +396,17 @@ export function CompleteProfileForm({ next }: CompleteProfileFormProps) {
                       <Button
                         variant="outline"
                         className={cn(
-                          "w-full pl-3 text-left font-normal rounded-[12px]",
+                          "w-full rounded-[12px] pl-3 text-left font-normal",
                           !field.value && "text-muted-foreground"
                         )}
                         aria-label="Select your date of birth"
                       >
-                        {field.value ? format(field.value, "PPP") : <span>Pick a date</span>}
-                        <CalendarIcon className="ml-auto h-4 w-4 opacity-50" />
+                        {field.value ? (
+                          format(field.value, "PPP")
+                        ) : (
+                          <span>Pick a date</span>
+                        )}
+                        <CalendarIcon className="ml-auto size-4 opacity-50" />
                       </Button>
                     </FormControl>
                   </PopoverTrigger>
@@ -383,7 +437,7 @@ export function CompleteProfileForm({ next }: CompleteProfileFormProps) {
           <FormField
             control={form.control}
             name="location"
-            render={({ field }) => (
+            render={() => (
               <FormItem>
                 <FormLabel>Find Location</FormLabel>
                 <FormControl>
@@ -391,15 +445,43 @@ export function CompleteProfileForm({ next }: CompleteProfileFormProps) {
                     initialValue={safeLocation}
                     onLocationSelect={(details) => {
                       if (details) {
-                        form.setValue("location", details.formattedAddress, { shouldDirty: true, shouldValidate: true });
-                        form.setValue("city", details.city || "", { shouldDirty: true, shouldValidate: true });
-                        form.setValue("state", details.state || "", { shouldDirty: true, shouldValidate: true });
-                        form.setValue("country", details.country || "", { shouldDirty: true, shouldValidate: true });
+                        form.setValue(
+                          "location",
+                          details.formattedAddress,
+                          { shouldDirty: true, shouldValidate: true }
+                        );
+                        form.setValue(
+                          "city",
+                          details.city || "",
+                          { shouldDirty: true, shouldValidate: true }
+                        );
+                        form.setValue(
+                          "state",
+                          details.state || "",
+                          { shouldDirty: true, shouldValidate: true }
+                        );
+                        form.setValue(
+                          "country",
+                          details.country || "",
+                          { shouldDirty: true, shouldValidate: true }
+                        );
                       } else {
-                        form.setValue("location", "", { shouldDirty: true, shouldValidate: true });
-                        form.setValue("city", "", { shouldDirty: true, shouldValidate: true });
-                        form.setValue("state", "", { shouldDirty: true, shouldValidate: true });
-                        form.setValue("country", "", { shouldDirty: true, shouldValidate: true });
+                        form.setValue("location", "", {
+                          shouldDirty: true,
+                          shouldValidate: true,
+                        });
+                        form.setValue("city", "", {
+                          shouldDirty: true,
+                          shouldValidate: true,
+                        });
+                        form.setValue("state", "", {
+                          shouldDirty: true,
+                          shouldValidate: true,
+                        });
+                        form.setValue("country", "", {
+                          shouldDirty: true,
+                          shouldValidate: true,
+                        });
                       }
                     }}
                     inputClassName="rounded-[12px]"
@@ -447,11 +529,13 @@ export function CompleteProfileForm({ next }: CompleteProfileFormProps) {
             render={() => (
               <FormItem>
                 <FormControl>
-                  <label htmlFor="profileImage" className="cursor-pointer flex justify-center">
+                  <label
+                    htmlFor="profileImage"
+                    className="mb-0 flex justify-center cursor-pointer"
+                  >
                     <div
                       className={cn(
-                        "p-2 rounded-[14px] bg-secondary border-2 border-dashed hover:border-sky-blue transition-colors",
-                        "inline-flex items-center justify-center"
+                        "inline-flex items-center justify-center rounded-[14px] border-2 border-dashed bg-secondary p-2 transition-colors hover:border-sky-blue"
                       )}
                       title="Upload profile picture"
                     >
@@ -467,9 +551,9 @@ export function CompleteProfileForm({ next }: CompleteProfileFormProps) {
                           className="!rounded-[16px]"
                         />
                       ) : (
-                        <div className="w-40 h-40 grid place-content-center text-muted-foreground">
-                          <UploadCloud className="w-10 h-10 mx-auto" />
-                          <p className="text-sm mt-1">Profile Picture</p>
+                        <div className="grid size-40 place-content-center text-muted-foreground">
+                          <UploadCloud className="mx-auto size-10" />
+                          <p className="mt-1 text-sm">Profile Picture</p>
                         </div>
                       )}
                     </div>
@@ -496,14 +580,14 @@ export function CompleteProfileForm({ next }: CompleteProfileFormProps) {
                   key={btn.name}
                   type="button"
                   onClick={() => handleSocialClick(btn.name)}
-                  className="relative w-12 h-12 flex items-center justify-center rounded-[12px] bg-secondary"
+                  className="relative flex size-12 items-center justify-center rounded-[12px] bg-secondary"
                   aria-label={`Add ${btn.name} link`}
                 >
                   <btn.icon
                     className={cn(
-                      "w-7 h-7 text-primary",
-                      btn.name === "linkedin" && "w-8 h-8",
-                      btn.name === "x" && "w-8 h-8 translate-y-px"
+                      "size-7 text-primary",
+                      btn.name === "linkedin" && "size-8",
+                      btn.name === "x" && "size-8 translate-y-px"
                     )}
                   />
                 </button>
@@ -511,7 +595,7 @@ export function CompleteProfileForm({ next }: CompleteProfileFormProps) {
             </div>
 
             {activeSocial && (
-              <div className="flex justify-center items-center py-2">
+              <div className="flex items-center justify-center py-2">
                 <FormField
                   control={form.control}
                   name={
@@ -548,12 +632,12 @@ export function CompleteProfileForm({ next }: CompleteProfileFormProps) {
               type="submit"
               disabled={isSubmitting || rhfSubmitting}
               size="lg"
-              className="w-full md:w-auto rounded-[12px]"
+              className="w-full rounded-[12px] md:w-auto"
               aria-busy={isSubmitting || rhfSubmitting}
             >
               {isSubmitting || rhfSubmitting ? (
                 <>
-                  <Loader2 className="mr-2 h-4 w-4 animate-spin" /> Saving...
+                  <Loader2 className="mr-2 size-4 animate-spin" /> Saving...
                 </>
               ) : (
                 "Save and Continue"

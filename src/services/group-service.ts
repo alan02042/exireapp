@@ -54,7 +54,7 @@ function normalize24hTimeMaybe(t?: string | null): string | undefined {
   // 12h "h:mm am/pm"
   const m12 = s.match(/^(\d{1,2}):([0-5]\d)\s*([ap]m)$/i);
   if (!m12) return undefined;
-  let hh = parseInt(m12[1], 10) % 12;
+  const hh = parseInt(m12[1], 10) % 12;
   if (m12[3].toLowerCase() === 'pm') hh += 12;
   return `${String(hh).padStart(2, '0')}:${m12[2]}`;
 }

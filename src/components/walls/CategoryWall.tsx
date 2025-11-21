@@ -109,7 +109,7 @@ export function CategoryWall({ categoryName, slug }: CategoryWallProps) {
               <>
                 <Switch id="city-filter" checked={filterByCity} onCheckedChange={setFilterByCity} />
                 <Label htmlFor="city-filter" className="flex items-center gap-1 cursor-pointer">
-                  <Info className="w-3 h-3 text-primary shrink-0" />
+                  <Info className="size-3 text-primary shrink-0" />
                   <span>
                     Showing posts in{' '}
                     <span className="font-medium text-foreground">
@@ -121,7 +121,7 @@ export function CategoryWall({ categoryName, slug }: CategoryWallProps) {
               </>
             ) : (
               <span className="flex items-center gap-1">
-                <Info className="w-3 h-3 text-primary shrink-0" />
+                <Info className="size-3 text-primary shrink-0" />
                 Showing posts in{' '}
                 <span className="font-medium text-foreground">{userState || 'your area'}</span>.
               </span>
@@ -132,7 +132,7 @@ export function CategoryWall({ categoryName, slug }: CategoryWallProps) {
         {/* Feed results */}
         {isLoading ? (
           <div className="flex justify-center items-center py-10">
-            <Loader2 className="h-8 w-8 animate-spin text-primary" />
+            <Loader2 className="size-8 animate-spin text-primary" />
             <p className="ml-3">Loading posts...</p>
           </div>
         ) : posts.length > 0 ? (

@@ -48,14 +48,14 @@ export default function FeedWallsTabs({ currentUserCountry }: Props) {
       {/* Composer sits BELOW the tabs (mobile only) */}
       {isFeed && (
         <div className="sm:hidden bg-background">
-          <div className="container mx-auto max-w-7xl px-4 pt-3 pb-3">
+          <div className="container mx-auto max-w-7xl px-4 py-3">
             <PostComposerBar />
 
             {/* Mobile-only country legend under composer */}
             {currentUserCountry ? (
               <div className="mt-2">
                 <div className="sm:hidden flex items-center justify-center text-xs text-muted-foreground px-3 py-2">
-                  <Info className="w-3 h-3 mr-1.5 text-primary shrink-0" />
+                  <Info className="size-3 mr-1.5 text-primary shrink-0" />
                   <span>Showing posts from {currentUserCountry}.</span>
                 </div>
               </div>
@@ -95,7 +95,7 @@ function TabLink({
       {active ? (
         <motion.span
           layoutId="feed-walls-underline"
-          className="absolute bottom-0 left-0 right-0 h-[2px] bg-primary"
+          className="absolute bottom-0 inset-x-0 h-[2px] bg-primary"
           transition={
             prefersReducedMotion
               ? { duration: 0 }

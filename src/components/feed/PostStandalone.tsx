@@ -22,6 +22,7 @@ import { toggleLikeOnPost } from '@/services/post-client';
 import { useToast } from '@/hooks/use-toast';
 import { useRouter } from 'next/navigation';
 import { ActionIcon } from '@/components/ui/ActionIcon';
+import Image from 'next/image';
 
 /* ----------------------------- helpers ---------------------------------- */
 
@@ -37,7 +38,6 @@ function toDate(v: unknown): Date | null {
   // {_seconds,_nanoseconds}
   // @ts-expect-error duck-typing
   if (v && typeof v === 'object' && typeof v._seconds === 'number') {
-    // @ts-expect-error
     return new Date(v._seconds * 1000 + Math.floor((v._nanoseconds ?? 0) / 1e6));
   }
   if (v instanceof Date) return v;
@@ -98,7 +98,7 @@ function InlinePost({ post }: { post: Post }) {
         {post.imageUrl ? (
           <div className="mt-3 rounded-lg overflow-hidden border">
             {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img
+            <Image
               src={post.imageUrl}
               alt="Post media"
               className="w-full h-auto object-cover"
@@ -285,7 +285,7 @@ export default function PostStandalone({
       repliesCount: 0,
       replyCount: 0, // legacy mirror
       deleted: false,
-      depth: 0 as 0,
+      depth: 0 as const,
       rootId: null,
     };
 
@@ -347,7 +347,7 @@ export default function PostStandalone({
   }, [router]);
 
   return (
-    <div className={cn('h-[100dvh] overflow-hidden grid grid-rows-[auto,1fr,auto] bg-background')}>
+    <div className={cn('h-dvh overflow-hidden grid grid-rows-[auto,1fr,auto] bg-background')}>
       {/* Header */}
       <header className="sticky top-0 z-10 border-b bg-background">
         <div className="flex items-center gap-2 px-3 py-1">
@@ -358,7 +358,7 @@ export default function PostStandalone({
             aria-label="Back"
             title="Back"
           >
-            <ChevronLeft className="h-5 w-5" />
+            <ChevronLeft className="size-5" />
           </button>
           <h1 className="mx-auto sm:mx-0 text-base font-medium">Post</h1>
           <span className="w-5" aria-hidden />
@@ -379,7 +379,7 @@ export default function PostStandalone({
               disabled={!currentUser || likePending}
               active={liked}
             >
-              <Heart className="h-4 w-4" fill={liked ? 'currentColor' : 'none'} />
+              <Heart className="size-4" fill={liked ? 'currentColor' : 'none'} />
               <span className="text-sm font-normal">
                 {likeCount === 1 ? 'Like' : 'Likes'}
               </span>
@@ -387,7 +387,7 @@ export default function PostStandalone({
             </ActionIcon>
 
             <div className="inline-flex items-center gap-1 text-sm text-muted-foreground">
-              <MessageCircle className="h-4 w-4" aria-hidden />
+              <MessageCircle className="size-4" aria-hidden />
               <span className="font-normal">
                 {commentsCount === 1 ? 'Comment' : 'Comments'}
               </span>
@@ -490,7 +490,7 @@ export default function PostStandalone({
       </main>
 
       {/* Composer (fixed at bottom) */}
-      <footer className="sticky bottom-0 z-10 border-t bg-background px-3 py-3 pb-[calc(env(safe-area-inset-bottom)+12px)]">
+      <footer className="sticky bottom-0 z-10 border-t bg-background p-3 pb-[calc(env(safe-area-inset-bottom)+12px)]">
         {currentUser ? (
           <form
             className="flex items-end gap-2"
@@ -536,7 +536,7 @@ export default function PostStandalone({
               </button>
             )}
             <Button size="sm" type="submit" disabled={!text.trim() || pending}>
-              {pending ? <Loader2 className="h-4 w-4 animate-spin" /> : <Send className="h-4 w-4" />}
+              {pending ? <Loader2 className="size-4 animate-spin" /> : <Send className="size-4" />}
               <span className="sr-only">Post {replyTo ? 'reply' : 'comment'}</span>
             </Button>
           </form>

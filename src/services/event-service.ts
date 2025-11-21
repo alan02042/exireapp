@@ -6,11 +6,6 @@ import type { Event } from '@/types/event';
 /* -------------------------------------------------------------------------- */
 /* Client-side helper: createEvent                                            */
 /* -------------------------------------------------------------------------- */
-/**
- * Creates a new event via the /api/events/create route.
- * Requires the caller to have a valid Firebase ID token
- * (business-admin or businessVerified).
- */
 export async function createEvent(
   data: Omit<Event, 'id' | 'createdAt' | 'updatedAt' | 'likesCount' | 'commentsCount'>
 ): Promise<{ success: boolean; id?: string; message?: string }> {
@@ -66,7 +61,6 @@ export type FetchExploreResult = {
   message?: string;
 };
 
-
 // ---- Overloads for better DX ----------------------------------------------
 export function fetchExplore(params: FetchExploreParams): Promise<FetchExploreResult>;
 export function fetchExplore(
@@ -81,15 +75,16 @@ export async function fetchExplore(
 ): Promise<FetchExploreResult> {
   const {
     city,
-    state,      // not used by the API yet
+    state: _state,      // renamed to suppress eslint warn
     freePaid,
     category,
-    date,       // not used by the API yet
+    date: _date,        // renamed to suppress eslint warn
     limit = 20,
     cursor,
   } = params || ({} as FetchExploreParams);
 
   const qp = new URLSearchParams();
+
   qp.set('limit', String(Math.max(1, Math.min(50, limit || 20))));
   if (cursor) qp.set('cursor', cursor);
   if (city && city.trim()) qp.set('city', city.trim());
@@ -104,14 +99,16 @@ export async function fetchExplore(
       method: 'GET',
       credentials: 'same-origin',
       cache: 'no-store',
-      signal: opts?.signal,     
+      signal: opts?.signal,
     });
 
-    // Try to parse JSON even on errors so we can surface message
     const json = await res.json().catch(() => null as any);
 
     if (!res.ok || json?.success === false) {
-      return { success: false, message: json?.message || `Failed to fetch explore feed (${res.status})` };
+      return {
+        success: false,
+        message: json?.message || `Failed to fetch explore feed (${res.status})`,
+      };
     }
 
     const items = (json?.data as Event[]) ?? [];
@@ -119,7 +116,6 @@ export async function fetchExplore(
 
     return { success: true, items, nextCursor };
   } catch (e: any) {
-    // If the caller aborted, treat as a benign cancel; the hook handles this
     if (e?.name === 'AbortError') {
       return { success: false, message: 'aborted' };
     }
@@ -132,7 +128,6 @@ export async function fetchExplore(
 /* Phase 2: Saved items (client helpers)                                      */
 /* -------------------------------------------------------------------------- */
 
-/** Minimal snapshot to store alongside a save (fallback if live event disappears). */
 function minimalSnapshot(e: Partial<Event> & Record<string, any>) {
   return {
     name: e.name ?? null,
@@ -153,13 +148,7 @@ function minimalSnapshot(e: Partial<Event> & Record<string, any>) {
   };
 }
 
-/**
- * Client-side: Save an event (idempotent).
- * - Checks if the save doc exists; only calls toggle API if not saved yet.
- */
-export async function saveEvent(
-  event: { id: string } & Partial<Event>
-): Promise<{ success: boolean; saved?: boolean; message?: string }> {
+export async function saveEvent(event: { id: string } & Partial<Event>) {
   try {
     const { getAuth } = await import('firebase/auth');
     const { getFirestore, doc, getDoc } = await import('firebase/firestore');
@@ -172,21 +161,20 @@ export async function saveEvent(
     const savedDocRef = doc(db, 'users', user.uid, 'savedExploreEvents', event.id);
     const snap = await getDoc(savedDocRef);
 
-    // Already saved? No-op.
     if (snap.exists()) return { success: true, saved: true };
 
-    // Call toggle to create the save
     const idToken = await user.getIdToken();
     const res = await fetch('/api/explore/saved/toggle', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${idToken}` },
       body: JSON.stringify({ eventId: event.id, snapshot: minimalSnapshot(event) }),
     });
+
     const json = await res.json();
     if (!res.ok || json?.success === false) {
       return { success: false, message: json?.message || 'Failed to save' };
     }
-    // API returns { saved: true } when newly saved
+
     return { success: true, saved: !!json.saved };
   } catch (e: any) {
     console.error('saveEvent error', e);
@@ -194,13 +182,7 @@ export async function saveEvent(
   }
 }
 
-/**
- * Client-side: Unsave an event (idempotent).
- * - Checks if the save doc exists; only calls toggle API if currently saved.
- */
-export async function unsaveEvent(
-  eventId: string
-): Promise<{ success: boolean; saved?: boolean; message?: string }> {
+export async function unsaveEvent(eventId: string) {
   try {
     const { getAuth } = await import('firebase/auth');
     const { getFirestore, doc, getDoc } = await import('firebase/firestore');
@@ -213,7 +195,6 @@ export async function unsaveEvent(
     const savedDocRef = doc(db, 'users', user.uid, 'savedExploreEvents', eventId);
     const snap = await getDoc(savedDocRef);
 
-    // Not saved? No-op.
     if (!snap.exists()) return { success: true, saved: false };
 
     const idToken = await user.getIdToken();
@@ -222,11 +203,12 @@ export async function unsaveEvent(
       headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${idToken}` },
       body: JSON.stringify({ eventId }),
     });
+
     const json = await res.json();
     if (!res.ok || json?.success === false) {
       return { success: false, message: json?.message || 'Failed to unsave' };
     }
-    // API returns { saved: false } when unsaved
+
     return { success: true, saved: !!json.saved };
   } catch (e: any) {
     console.error('unsaveEvent error', e);

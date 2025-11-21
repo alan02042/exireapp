@@ -64,7 +64,7 @@ export function ForgotPasswordForm() {
                 <FormItem>
                   <Label htmlFor="email-forgot">Email</Label>
                   <div className="relative">
-                    <Mail className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
+                    <Mail className="absolute left-3 top-1/2 -translate-y-1/2 size-4 text-muted-foreground" />
                     <FormControl>
                       <Input
                         id="email-forgot"
@@ -95,7 +95,7 @@ export function ForgotPasswordForm() {
       <CardFooter className="justify-center">
         <Link href="/auth/login">
           <Button variant="link" className="text-sm">
-            <ArrowLeft className="mr-2 h-4 w-4" />
+            <ArrowLeft className="mr-2 size-4" />
             Back to Login
           </Button>
         </Link>

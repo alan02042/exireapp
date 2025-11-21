@@ -111,6 +111,8 @@ export async function POST(request: NextRequest) {
     await ensureAdminReady();
     const { adminDb, adminAuth } = getFirebaseAdmin();
 
+    const col = USER_PROFILE_COLLECTION || 'users';
+
     // Auth required
     const requesterUid = await getRequesterUid(request, adminAuth);
     if (!requesterUid) {
@@ -169,7 +171,7 @@ export async function POST(request: NextRequest) {
 
     // Create idempotently + reserve unique handle
     const { chosenHandle, existed } = await adminDb.runTransaction(async (tx) => {
-      const userRef = adminDb.collection(USER_PROFILE_COLLECTION).doc(userId);
+      const userRef = adminDb.collection(col).doc(userId);
       const existing = await tx.get(userRef);
 
       if (existing.exists) {

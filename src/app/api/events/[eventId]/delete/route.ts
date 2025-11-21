@@ -174,9 +174,14 @@ export async function DELETE(
     await eventRef.delete();
 
     return NextResponse.json(
-      { success: true, data: {}, message: 'Event and associated data deleted.' } as Api<{}>,
+      {
+        success: true,
+        data: null,
+        message: 'Event and associated data deleted.',
+      } as Api<null>,
       { status: 200, headers: cacheOff() }
     );
+    
   } catch (error: any) {
     // eslint-disable-next-line no-console
     console.error(`[/api/events/${params?.eventId}/delete] error`, error?.stack || error);

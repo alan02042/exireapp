@@ -37,7 +37,6 @@ export default function CityPicker({ country }: { country?: string }) {
     ensurePlacesLoaded()
       .then(() => {
         if (!mounted) return;
-        // @ts-ignore
         serviceRef.current = new google.maps.places.AutocompleteService();
       })
       .catch(console.error);
@@ -80,7 +79,6 @@ export default function CityPicker({ country }: { country?: string }) {
           timeout: 10000,
         })
       ).then(async (pos) => {
-        // @ts-ignore
         const geocoder = new google.maps.Geocoder();
         const { latitude: lat, longitude: lng } = pos.coords;
         const { results } = await geocoder.geocode({ location: { lat, lng } }).then(r => r);
@@ -104,7 +102,7 @@ export default function CityPicker({ country }: { country?: string }) {
     <div className="p-0">
       <div className="px-3 py-2 flex items-center justify-between">
         <Button variant="ghost" size="sm" className="gap-2" onClick={handleLocateMe} disabled={loading}>
-          {loading ? <Loader2 className="h-4 w-4 animate-spin" /> : <Crosshair className="h-4 w-4" />}
+          {loading ? <Loader2 className="size-4 animate-spin" /> : <Crosshair className="size-4" />}
           Locate me
         </Button>
         <Button variant="ghost" size="sm" onClick={() => { setInput(''); applyCity(undefined); }}>
@@ -118,7 +116,7 @@ export default function CityPicker({ country }: { country?: string }) {
           <CommandGroup>
             {preds.map((p) => (
               <CommandItem key={p.place_id} onSelect={() => applyCity(p.description)}>
-                <MapPin className="h-4 w-4 mr-2" />
+                <MapPin className="mr-2 size-4" />
                 {p.description}
               </CommandItem>
             ))}

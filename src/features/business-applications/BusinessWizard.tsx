@@ -132,7 +132,7 @@ function StepHeader({
   return (
     <div className="mb-6">
       <h2 className="text-xl md:text-2xl font-headline font-semibold flex items-center">
-        {icon ?? <Building2 className="w-5 h-5 mr-2 text-primary" />}
+        {icon ?? <Building2 className="size-5 mr-2 text-primary" />}
         {title}
       </h2>
       {description && <p className="text-sm text-muted-foreground mt-1">{description}</p>}
@@ -308,7 +308,7 @@ export function BusinessApplicationWizard({
                   <StepHeader
                     title="Basics"
                     description="Tell us about your business and how we can contact you."
-                    icon={<Building2 className="w-5 h-5 mr-2 text-primary" />}
+                    icon={<Building2 className="size-5 mr-2 text-primary" />}
                   />
                   <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                     <div className="md:col-span-2">
@@ -387,7 +387,7 @@ export function BusinessApplicationWizard({
                   <StepHeader
                     title="Social profiles"
                     description="Add at least one business profile link."
-                    icon={<Info className="w-5 h-5 mr-2 text-primary" />}
+                    icon={<Info className="size-5 mr-2 text-primary" />}
                   />
                   <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                     <div className="md:col-span-2">
@@ -483,7 +483,7 @@ export function BusinessApplicationWizard({
                   <StepHeader
                     title="Promotions"
                     description="Tell us if you want to promote or advertise your events."
-                    icon={<ShieldCheck className="w-5 h-5 mr-2 text-primary" />}
+                    icon={<ShieldCheck className="size-5 mr-2 text-primary" />}
                   />
                   <div className="rounded-md border p-4 flex items-center justify-between">
                     <div>
@@ -509,7 +509,7 @@ export function BusinessApplicationWizard({
                     <Button onClick={form.handleSubmit(onSubmit)} disabled={submitting}>
                       {submitting ? (
                         <>
-                          <Loader2 className="w-4 h-4 mr-2 animate-spin" />
+                          <Loader2 className="size-4 mr-2 animate-spin" />
                           Submitting…
                         </>
                       ) : (
@@ -529,13 +529,13 @@ export function BusinessApplicationWizard({
             <div className="space-x-2">
               {step > 1 && step <= maxStep && (
                 <Button type="button" variant="outline" onClick={prev}>
-                  <ArrowLeft className="w-4 h-4 mr-2" /> Back
+                  <ArrowLeft className="size-4 mr-2" /> Back
                 </Button>
               )}
 
               {step < maxStep && (
                 <Button type="button" onClick={next}>
-                  Next <ArrowRight className="w-4 h-4 ml-2" />
+                  Next <ArrowRight className="size-4 ml-2" />
                 </Button>
               )}
             </div>
@@ -549,7 +549,7 @@ export function BusinessApplicationWizard({
           {result?.status === "passed" || result?.status === "approved" ? (
             <>
               <DialogHeader>
-                <CheckCircle2 className="h-10 w-10 text-green-600 mx-auto mb-2" />
+                <CheckCircle2 className="size-10 text-green-600 mx-auto mb-2" />
                 <DialogTitle className="text-center">Congratulations! You’ve been verified</DialogTitle>
                 <DialogDescription className="text-center">
                   You can now create events on Explore.
@@ -557,7 +557,7 @@ export function BusinessApplicationWizard({
               </DialogHeader>
               <DialogFooter className="sm:justify-center">
                 <Button className="rounded-[12px]" onClick={() => (window.location.href = "/events/new")}>
-                  <ExternalLink className="h-4 w-4 mr-2" />
+                  <ExternalLink className="size-4 mr-2" />
                   Create event
                 </Button>
               </DialogFooter>
@@ -565,7 +565,7 @@ export function BusinessApplicationWizard({
           ) : result?.status === "under_review" || result?.status === "submitted" ? (
             <>
               <DialogHeader>
-                <Info className="h-10 w-10 text-primary mx-auto mb-2" />
+                <Info className="size-10 text-primary mx-auto mb-2" />
                 <DialogTitle className="text-center">Verification in progress</DialogTitle>
                 <DialogDescription className="text-center">
                   We’re verifying your account. Check back in Explore within 24–48 hours.
@@ -580,7 +580,7 @@ export function BusinessApplicationWizard({
           ) : (
             <>
               <DialogHeader>
-                <XCircle className="h-10 w-10 text-destructive mx-auto mb-2" />
+                <XCircle className="size-10 text-destructive mx-auto mb-2" />
                 <DialogTitle className="text-center">We couldn’t verify your business</DialogTitle>
                 <DialogDescription className="text-center">
                   {result?.reason ||
@@ -593,7 +593,7 @@ export function BusinessApplicationWizard({
                   className="rounded-[12px]"
                   onClick={() => (window.location.href = "mailto:support@joinexire.com")}
                 >
-                  <Mail className="h-4 w-4 mr-2" />
+                  <Mail className="size-4 mr-2" />
                   Email now
                 </Button>
                 <Button variant="outline" className="rounded-[12px]" onClick={closeDialog}>

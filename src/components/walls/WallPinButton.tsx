@@ -64,7 +64,7 @@ export function WallPinButton({ wallSlug }: WallPinButtonProps) {
       }`}
       title={isPinned ? 'Unpin' : 'Pin'}
     >
-     {isPinned ? <PinOff className="w-4 h-4" /> : <Pin className="w-4 h-4" />}
+     {isPinned ? <PinOff className="size-4" /> : <Pin className="size-4" />}
     </button>
   );
 }

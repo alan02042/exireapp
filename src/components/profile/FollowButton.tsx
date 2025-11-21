@@ -47,7 +47,7 @@ export function FollowButton({ targetUserId }: { targetUserId: string }) {
         })
       }
     >
-      <HeartPlus className="h-4 w-4 mr-0.5" />
+      <HeartPlus className="size-4 mr-0.5" />
       Follow
     </Button>
   );

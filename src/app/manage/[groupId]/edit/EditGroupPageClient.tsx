@@ -1,5 +1,5 @@
 // src/app/manage/[groupId]/edit/EditGroupPageClient.tsx
-"use client";
+'use client';
 
 import { useState, useEffect, useRef, type ChangeEvent } from 'react';
 import { useRouter } from 'next/navigation';
@@ -21,60 +21,84 @@ import {
   AlertDialogHeader,
   AlertDialogTitle,
   AlertDialogTrigger,
-} from "@/components/ui/alert-dialog"
+} from '@/components/ui/alert-dialog';
 import { Card, CardContent, CardHeader, CardTitle, CardFooter } from '@/components/ui/card';
 import { Form, FormControl, FormField, FormItem, FormMessage, FormLabel } from '@/components/ui/form';
 import { Label } from '@/components/ui/label';
 import { UserAvatar } from '@/components/ui/UserAvatar';
-import { Separator }from '@/components/ui/separator';
-import { CalendarIcon, Users, Send, Edit, Loader2, AlertTriangle, UserPlus, UserX, Trash2, Crown, Image as ImageIconLucide,  } from 'lucide-react';
+import { Separator } from '@/components/ui/separator';
+import {
+  CalendarIcon,
+  Users,
+  Send,
+  Edit,
+  Loader2,
+  AlertTriangle,
+  UserPlus,
+  UserX,
+  Trash2,
+  Crown,
+  Image as ImageIconLucide,
+} from 'lucide-react';
 import { format } from 'date-fns';
-import { useToast } from "@/hooks/use-toast";
+import { useToast } from '@/hooks/use-toast';
 import { cn } from '@/lib/utils';
 import AppLayout from '@/components/layout/AppLayout';
 import { Group } from '@/types/group';
 import { UserProfile as LibUser } from '@/types/user';
 import { WallCategory } from '@/types/wall';
 import Image from 'next/image';
-import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 import { JoinRequestsPanel } from '@/features/groups/components/JoinRequestsPanel';
 import { useAuth } from '@/lib/auth';
 import { getAuth } from 'firebase/auth';
 
 const MAX_FILE_SIZE = 5 * 1024 * 1024; // 5MB
-const ACCEPTED_IMAGE_TYPES = ["image/jpeg", "image/jpg", "image/png", "image/webp"];
+const ACCEPTED_IMAGE_TYPES = ['image/jpeg', 'image/jpg', 'image/png', 'image/webp'];
 
-const groupFormSchema = z.object({
-  name: z.string().min(3, "Name must be at least 3 characters.").max(50, "Name is too long."),
-  description: z.string().min(10, "Description must be at least 10 characters.").max(200, "Description is too long."),
-  activityType: z.string().min(1, "Activity type is required."),
-  associatedWall: z.string().min(1, "Wall category is required."),
-  location: z.string().min(1, "Location is required.").max(100, "Location name is too long."),
-  city: z.string().optional(),
-  state: z.string().optional(),
-  maxParticipants: z.coerce
-    .number({ invalid_type_error: "Must be a number."})
-    .int("Must be a whole number.")
-    .min(1, "Group must have at least 1 participant (the organizer)."),
-  isRecurring: z.boolean().default(false),
-  eventDate: z.date().optional(),
-  eventTime: z.string()
-    .regex(/^([0-1]?[0-9]|2[0-3]):[0-5][0-9]( ?(AM|PM|am|pm))?$/, "Invalid time format. Use HH:MM or HH:MM AM/PM.")
-    .optional()
-    .or(z.literal('')),
-  imageFile: z.instanceof(File)
-    .refine(file => file.size <= MAX_FILE_SIZE, `Max file size is 5MB.`)
-    .refine(file => ACCEPTED_IMAGE_TYPES.includes(file.type), "Only .jpg, .jpeg, .png and .webp formats are supported.")
-    .optional(),
-})
-.refine(data => data.isRecurring || !!data.eventDate, {
-  message: "Event date is required for non-recurring events.",
-  path: ["eventDate"],
-})
-.refine(data => data.isRecurring || (!!data.eventTime && data.eventTime.trim() !== ''), {
-  message: "Event time is required for non-recurring events.",
-  path: ["eventTime"],
-});
+const groupFormSchema = z
+  .object({
+    name: z.string().min(3, 'Name must be at least 3 characters.').max(50, 'Name is too long.'),
+    description: z
+      .string()
+      .min(10, 'Description must be at least 10 characters.')
+      .max(200, 'Description is too long.'),
+    activityType: z.string().min(1, 'Activity type is required.'),
+    associatedWall: z.string().min(1, 'Wall category is required.'),
+    location: z.string().min(1, 'Location is required.').max(100, 'Location name is too long.'),
+    city: z.string().optional(),
+    state: z.string().optional(),
+    maxParticipants: z.coerce
+      .number({ invalid_type_error: 'Must be a number.' })
+      .int('Must be a whole number.')
+      .min(1, 'Group must have at least 1 participant (the organizer).'),
+    isRecurring: z.boolean().default(false),
+    eventDate: z.date().optional(),
+    eventTime: z
+      .string()
+      .regex(
+        /^([0-1]?[0-9]|2[0-3]):[0-5][0-9]( ?(AM|PM|am|pm))?$/,
+        'Invalid time format. Use HH:MM or HH:MM AM/PM.'
+      )
+      .optional()
+      .or(z.literal('')),
+    imageFile: z
+      .instanceof(File)
+      .refine((file) => file.size <= MAX_FILE_SIZE, 'Max file size is 5MB.')
+      .refine(
+        (file) => ACCEPTED_IMAGE_TYPES.includes(file.type),
+        'Only .jpg, .jpeg, .png and .webp formats are supported.'
+      )
+      .optional(),
+  })
+  .refine((data) => data.isRecurring || !!data.eventDate, {
+    message: 'Event date is required for non-recurring events.',
+    path: ['eventDate'],
+  })
+  .refine((data) => data.isRecurring || (!!data.eventTime && data.eventTime.trim() !== ''), {
+    message: 'Event time is required for non-recurring events.',
+    path: ['eventTime'],
+  });
 
 type GroupFormValues = z.infer<typeof groupFormSchema>;
 type MemberDisplay = Pick<LibUser, 'id' | 'name' | 'avatarUrl' | 'photoURL'>;
@@ -134,13 +158,17 @@ export default function EditGroupPageClient({ groupId }: { groupId: string }) {
           setWallCategories(categoriesData);
 
           // Fetch member profiles
-          const memberProfiles = await Promise.all((groupData.members ?? []).map(async (id) => {
-            const userRes = await fetch(`/api/users/${id}`);
-            return userRes.ok ? await userRes.json() : null;
-          }));
-          setCurrentMembers(memberProfiles.filter((p): p is LibUser => p !== null) as MemberDisplay[]);
+          const memberProfiles = await Promise.all(
+            (groupData.members ?? []).map(async (id) => {
+              const userRes = await fetch(`/api/users/${id}`);
+              return userRes.ok ? await userRes.json() : null;
+            })
+          );
+          setCurrentMembers(
+            memberProfiles.filter((p): p is LibUser => p !== null) as MemberDisplay[]
+          );
 
-          // 🔧 Fix: coerce Firestore Timestamp | Date | string → Date | undefined
+          // Coerce Firestore Timestamp | Date | string → Date | undefined
           const rawDate: any = (groupData as any).eventDate ?? undefined;
           const eventDateValue: Date | undefined = rawDate
             ? rawDate instanceof Date
@@ -161,7 +189,7 @@ export default function EditGroupPageClient({ groupId }: { groupId: string }) {
             state: groupData.state || '',
             maxParticipants: groupData.maxParticipants,
             isRecurring: groupData.isRecurring,
-            eventDate: eventDateValue, // ✅ now typed as Date | undefined
+            eventDate: eventDateValue,
             eventTime: groupData.eventTime || '',
             imageFile: undefined,
           });
@@ -171,7 +199,11 @@ export default function EditGroupPageClient({ groupId }: { groupId: string }) {
           }
           setMemberCountDisplay((groupData.members ?? []).length);
         } else {
-          toast({ variant: "destructive", title: "Error", description: "Group not found." });
+          toast({
+            variant: 'destructive',
+            title: 'Error',
+            description: 'Group not found.',
+          });
           router.push('/manage');
         }
         setIsLoading(false);
@@ -207,7 +239,11 @@ export default function EditGroupPageClient({ groupId }: { groupId: string }) {
       return;
     }
 
-    if (currentMembers.find(member => member.id.toLowerCase() === memberIdToAdd.toLowerCase())) {
+    if (
+      currentMembers.find(
+        (member) => member.id.toLowerCase() === memberIdToAdd.toLowerCase()
+      )
+    ) {
       toast({ variant: 'destructive', title: 'Member Already Exists' });
       return;
     }
@@ -224,10 +260,13 @@ export default function EditGroupPageClient({ groupId }: { groupId: string }) {
       const newMemberProfile: LibUser | null = userRes.ok ? await userRes.json() : null;
 
       if (newMemberProfile) {
-        setCurrentMembers(prev => [...prev, newMemberProfile as MemberDisplay]);
-        setMemberCountDisplay(prev => prev + 1);
+        setCurrentMembers((prev) => [...prev, newMemberProfile as MemberDisplay]);
+        setMemberCountDisplay((prev) => prev + 1);
         setNewMemberInput('');
-        toast({ title: 'Member Added', description: `${newMemberProfile.name} has been added.` });
+        toast({
+          title: 'Member Added',
+          description: `${newMemberProfile.name} has been added.`,
+        });
       }
     } else {
       toast({ variant: 'destructive', title: 'Error', description: result.message });
@@ -247,10 +286,13 @@ export default function EditGroupPageClient({ groupId }: { groupId: string }) {
     const result = await removeMemberRes.json();
 
     if (result.success) {
-      const memberBeingRemoved = currentMembers.find(m => m.id === memberIdToRemove);
-      setCurrentMembers(prev => prev.filter(member => member.id !== memberIdToRemove));
-      setMemberCountDisplay(prev => Math.max(0, prev - 1));
-      toast({ title: 'Member Removed', description: `${memberBeingRemoved?.name || 'The member'} has been removed.` });
+      const memberBeingRemoved = currentMembers.find((m) => m.id === memberIdToRemove);
+      setCurrentMembers((prev) => prev.filter((member) => member.id !== memberIdToRemove));
+      setMemberCountDisplay((prev) => Math.max(0, prev - 1));
+      toast({
+        title: 'Member Removed',
+        description: `${memberBeingRemoved?.name || 'The member'} has been removed.`,
+      });
     } else {
       toast({ variant: 'destructive', title: 'Error', description: result.message });
     }
@@ -258,7 +300,11 @@ export default function EditGroupPageClient({ groupId }: { groupId: string }) {
 
   const handleTransferOwnership = async () => {
     if (!selectedNewHost || !group || !currentUser) {
-      toast({ variant: "destructive", title: "Error", description: "No new host selected." });
+      toast({
+        variant: 'destructive',
+        title: 'Error',
+        description: 'No new host selected.',
+      });
       return;
     }
     setIsTransferring(true);
@@ -270,10 +316,14 @@ export default function EditGroupPageClient({ groupId }: { groupId: string }) {
     const result = await transferRes.json();
 
     if (result.success) {
-      toast({ title: "Ownership Transferred", description: result.message });
+      toast({ title: 'Ownership Transferred', description: result.message });
       router.push('/manage');
     } else {
-      toast({ variant: "destructive", title: "Transfer Failed", description: result.message });
+      toast({
+        variant: 'destructive',
+        title: 'Transfer Failed',
+        description: result.message,
+      });
     }
     setIsTransferring(false);
   };
@@ -295,12 +345,16 @@ export default function EditGroupPageClient({ groupId }: { groupId: string }) {
 
     if (result.success) {
       toast({
-        title: `${group.isRecurring ? "Squad" : "Venture"} Updated!`,
+        title: `${group.isRecurring ? 'Squad' : 'Venture'} Updated!`,
         description: `"${data.name}" has been updated.`,
       });
       router.push('/manage');
     } else {
-      toast({ variant: "destructive", title: "Update Failed", description: result.message });
+      toast({
+        variant: 'destructive',
+        title: 'Update Failed',
+        description: result.message,
+      });
     }
     setIsSubmitting(false);
   };
@@ -308,8 +362,8 @@ export default function EditGroupPageClient({ groupId }: { groupId: string }) {
   if (isLoading) {
     return (
       <AppLayout>
-        <div className="container mx-auto py-8 px-4 text-center">
-          <Loader2 className="h-8 w-8 mx-auto mb-2 animate-spin text-primary" />
+        <div className="container mx-auto px-4 py-8 text-center">
+          <Loader2 className="mx-auto mb-2 size-8 animate-spin text-primary" />
           <p>Loading group details...</p>
         </div>
       </AppLayout>
@@ -319,34 +373,34 @@ export default function EditGroupPageClient({ groupId }: { groupId: string }) {
   if (!group) {
     return (
       <AppLayout>
-        <div className="container mx-auto py-8 px-4 text-center">
-          <AlertTriangle className="h-8 w-8 mx-auto mb-2 text-destructive" />
+        <div className="container mx-auto px-4 py-8 text-center">
+          <AlertTriangle className="mx-auto mb-2 size-6 text-destructive" />
           <p>Could not load group details.</p>
-          <Button onClick={() => router.push('/manage')} className="mt-4">Back to Manage</Button>
+          <Button onClick={() => router.push('/manage')} className="mt-4">
+            Back to Manage
+          </Button>
         </div>
       </AppLayout>
     );
   }
 
-  const formType = group.isRecurring ? "Squad" : "Venture";
-  const organizerDetails = currentMembers.find(u => u.id === group.organizerId);
+  const formType = group.isRecurring ? 'Squad' : 'Venture';
   const otherMembers = currentMembers.filter(
-    m => m.id !== ((currentUser as any)?.id ?? currentUser?.uid)
+    (m) => m.id !== ((currentUser as any)?.id ?? currentUser?.uid)
   );
 
   return (
     <AppLayout>
-      <div className="container mx-auto py-8 px-4 max-w-2xl">
-        <Card className="shadow-lg rounded-xl">
+      <div className="container mx-auto max-w-2xl px-4 py-8">
+        <Card className="rounded-xl shadow-lg">
           <CardHeader>
-            <CardTitle className="font-headline text-xl flex items-center">
-              <Edit className="w-6 h-6 mr-2 text-primary" /> Edit {formType}: {group.name}
+            <CardTitle className="flex items-center text-xl font-headline">
+              <Edit className="mr-2 size-6 text-primary" /> Edit {formType}: {group.name}
             </CardTitle>
           </CardHeader>
           <Form {...form}>
             <form onSubmit={form.handleSubmit(onSubmit)}>
               <CardContent className="space-y-6">
-
                 <FormField
                   control={form.control}
                   name="name"
@@ -368,7 +422,11 @@ export default function EditGroupPageClient({ groupId }: { groupId: string }) {
                     <FormItem>
                       <FormLabel>Description</FormLabel>
                       <FormControl>
-                        <Textarea placeholder="Tell us about your squad or venture..." className="min-h-[120px]" {...field} />
+                        <Textarea
+                          placeholder="Tell us about your squad or venture..."
+                          className="min-h-[120px]"
+                          {...field}
+                        />
                       </FormControl>
                       <FormMessage />
                     </FormItem>
@@ -388,8 +446,10 @@ export default function EditGroupPageClient({ groupId }: { groupId: string }) {
                           </SelectTrigger>
                         </FormControl>
                         <SelectContent>
-                          {wallCategories.map(category => (
-                            <SelectItem key={category.slug} value={category.slug}>{category.name}</SelectItem>
+                          {wallCategories.map((category) => (
+                            <SelectItem key={category.slug} value={category.slug}>
+                              {category.name}
+                            </SelectItem>
                           ))}
                         </SelectContent>
                       </Select>
@@ -411,8 +471,10 @@ export default function EditGroupPageClient({ groupId }: { groupId: string }) {
                           </SelectTrigger>
                         </FormControl>
                         <SelectContent>
-                          {wallCategories.map(category => (
-                            <SelectItem key={category.slug} value={category.slug}>{category.name}</SelectItem>
+                          {wallCategories.map((category) => (
+                            <SelectItem key={category.slug} value={category.slug}>
+                              {category.name}
+                            </SelectItem>
                           ))}
                         </SelectContent>
                       </Select>
@@ -442,7 +504,14 @@ export default function EditGroupPageClient({ groupId }: { groupId: string }) {
                     <FormItem>
                       <FormLabel>Max Participants (0 for unlimited)</FormLabel>
                       <FormControl>
-                        <Input type="number" placeholder="e.g., 10" {...field} onChange={(e: React.ChangeEvent<HTMLInputElement>) => field.onChange(parseInt(e.target.value) || 0)} />
+                        <Input
+                          type="number"
+                          placeholder="e.g., 10"
+                          {...field}
+                          onChange={(e: ChangeEvent<HTMLInputElement>) =>
+                            field.onChange(parseInt(e.target.value) || 0)
+                          }
+                        />
                       </FormControl>
                       <FormMessage />
                     </FormItem>
@@ -461,18 +530,19 @@ export default function EditGroupPageClient({ groupId }: { groupId: string }) {
                             <PopoverTrigger asChild>
                               <FormControl>
                                 <Button
-                                  variant={"outline"}
+                                  variant="outline"
                                   className={cn(
-                                    "w-full pl-3 text-left font-normal",
-                                    !field.value && "text-muted-foreground"
+                                    'w-full pl-3 text-left font-normal',
+                                    !field.value && 'text-muted-foreground'
                                   )}
                                 >
-                                  {field.value instanceof Date && !isNaN(field.value.getTime()) ? (
-                                    format(field.value, "PPP")
+                                  {field.value instanceof Date &&
+                                  !Number.isNaN(field.value.getTime()) ? (
+                                    format(field.value, 'PPP')
                                   ) : (
                                     <span>Pick a date</span>
                                   )}
-                                  <CalendarIcon className="ml-auto h-4 w-4 opacity-50" />
+                                  <CalendarIcon className="ml-auto size-4 opacity-50" />
                                 </Button>
                               </FormControl>
                             </PopoverTrigger>
@@ -509,9 +579,11 @@ export default function EditGroupPageClient({ groupId }: { groupId: string }) {
                 <FormItem>
                   <FormLabel>Group Image</FormLabel>
                   <FormControl>
-                    <div
-                      className="relative w-full h-48 border-2 border-dashed rounded-lg flex items-center justify-center cursor-pointer hover:border-primary transition-colors"
+                    <button
+                      type="button"
+                      className="relative flex h-48 w-full items-center justify-center rounded-lg border-2 border-dashed cursor-pointer transition-colors hover:border-primary"
                       onClick={() => fileInputRef.current?.click()}
+                      aria-label="Upload group image"
                     >
                       {imagePreview ? (
                         <Image
@@ -523,8 +595,8 @@ export default function EditGroupPageClient({ groupId }: { groupId: string }) {
                           className="rounded-lg"
                         />
                       ) : (
-                        <div className="text-muted-foreground flex flex-col items-center">
-                          <ImageIconLucide className="h-12 w-12" />
+                        <div className="flex flex-col items-center text-muted-foreground">
+                          <ImageIconLucide className="size-12" />
                           <p>Upload Image</p>
                         </div>
                       )}
@@ -532,28 +604,31 @@ export default function EditGroupPageClient({ groupId }: { groupId: string }) {
                         type="file"
                         accept={ACCEPTED_IMAGE_TYPES.join(',')}
                         ref={fileInputRef}
-                        onChange={(e: React.ChangeEvent<HTMLInputElement>) => form.setValue('imageFile', e.target.files?.[0])}
+                        onChange={(e: ChangeEvent<HTMLInputElement>) =>
+                          form.setValue('imageFile', e.target.files?.[0])
+                        }
                         className="hidden"
                       />
-                    </div>
+                    </button>
                   </FormControl>
-                  <FormMessage>{form.formState.errors.imageFile?.message as string}</FormMessage>
+                  <FormMessage>
+                    {form.formState.errors.imageFile?.message as string}
+                  </FormMessage>
                 </FormItem>
-
               </CardContent>
-              <CardFooter className="flex justify-between items-center border-t pt-4">
+              <CardFooter className="flex items-center justify-between border-t pt-4">
                 <Button type="button" variant="outline" onClick={() => router.back()}>
                   Cancel
                 </Button>
                 <Button type="submit" disabled={isSubmitting}>
                   {isSubmitting ? (
                     <>
-                      <Loader2 className="w-4 h-4 mr-2 animate-spin" />
+                      <Loader2 className="mr-2 size-4 animate-spin" />
                       Updating...
                     </>
                   ) : (
                     <>
-                      <Send className="w-4 h-4 mr-2" />
+                      <Send className="mr-2 size-4" />
                       Update {formType}
                     </>
                   )}
@@ -565,24 +640,29 @@ export default function EditGroupPageClient({ groupId }: { groupId: string }) {
 
         {group.isRecurring && <JoinRequestsPanel group={group} />}
 
-        <Card className="mt-8 shadow-lg rounded-xl">
+        <Card className="mt-8 rounded-xl shadow-lg">
           <CardHeader>
-            <CardTitle className="font-headline text-xl flex items-center">
-              <Users className="w-6 h-6 mr-2 text-primary" /> Manage Members ({memberCountDisplay} / {maxParticipantsValue || 'Unlimited'})
+            <CardTitle className="flex items-center text-xl font-headline">
+              <Users className="mr-2 size-6 text-primary" /> Manage Members (
+              {memberCountDisplay} / {maxParticipantsValue || 'Unlimited'})
             </CardTitle>
           </CardHeader>
           <CardContent>
             <div className="space-y-4">
               <div>
                 <Label htmlFor="add-member-input">Add Member by User ID</Label>
-                <div className="flex items-center space-x-2 mt-1">
+                <div className="mt-1 flex items-center space-x-2">
                   <Input
                     id="add-member-input"
                     placeholder="@username"
                     value={newMemberInput}
-                    onChange={(e: ChangeEvent<HTMLInputElement>) => setNewMemberInput(e.target.value)}
+                    onChange={(e: ChangeEvent<HTMLInputElement>) =>
+                      setNewMemberInput(e.target.value)
+                    }
                   />
-                  <Button onClick={handleAddMember}><UserPlus className="w-4 h-4 mr-2"/> Add</Button>
+                  <Button onClick={handleAddMember}>
+                    <UserPlus className="mr-2 size-4" /> Add
+                  </Button>
                 </div>
               </div>
 
@@ -590,8 +670,11 @@ export default function EditGroupPageClient({ groupId }: { groupId: string }) {
 
               <div className="space-y-2">
                 <h4 className="font-semibold">Current Members</h4>
-                {currentMembers.map(member => (
-                  <div key={member.id} className="flex items-center justify-between p-2 rounded-md hover:bg-muted">
+                {currentMembers.map((member) => (
+                  <div
+                    key={member.id}
+                    className="flex items-center justify-between rounded-md p-2 hover:bg-muted"
+                  >
                     <div className="flex items-center">
                       <UserAvatar user={member} size="md" className="mr-3" />
                       <div>
@@ -600,16 +683,18 @@ export default function EditGroupPageClient({ groupId }: { groupId: string }) {
                       </div>
                     </div>
                     {group.organizerId === member.id ? (
-                      <span className="text-xs font-bold text-amber-600 bg-amber-100 px-2 py-1 rounded-full">HOST</span>
+                      <span className="rounded-full bg-amber-100 px-2 py-1 text-xs font-bold text-amber-600">
+                        HOST
+                      </span>
                     ) : (
-                      <Button 
+                      <Button
                         variant="ghost"
                         size="xs"
-                        className="h-8 w-8 p-0 rounded-full"
+                        className="size-8 rounded-full p-0"
                         onClick={() => handleRemoveMember(member.id)}
                         aria-label="Remove member"
-                        >
-                        <UserX className="h-4 w-4 text-destructive" />
+                      >
+                        <UserX className="size-4 text-destructive" />
                       </Button>
                     )}
                   </div>
@@ -619,28 +704,33 @@ export default function EditGroupPageClient({ groupId }: { groupId: string }) {
           </CardContent>
         </Card>
 
-        <Card className="mt-8 shadow-lg rounded-xl border-destructive">
+        <Card className="mt-8 rounded-xl border-destructive shadow-lg">
           <CardHeader>
-            <CardTitle className="font-headline text-xl flex items-center text-destructive">
-              <AlertTriangle className="w-6 h-6 mr-2" /> Danger Zone
+            <CardTitle className="flex items-center text-xl font-headline text-destructive">
+              <AlertTriangle className="mr-2 size-6" /> Danger Zone
             </CardTitle>
           </CardHeader>
           <CardContent className="space-y-4">
             <div>
-              <Label htmlFor="transfer-ownership-select" className="font-semibold">Transfer Ownership</Label>
-              <p className="text-sm text-muted-foreground mb-2">
+              <Label htmlFor="transfer-ownership-select" className="font-semibold">
+                Transfer Ownership
+              </Label>
+              <p className="mb-2 text-sm text-muted-foreground">
                 Appoint another member as the new host. This action is irreversible.
               </p>
               <div className="flex items-center space-x-2">
                 <Select onValueChange={setSelectedNewHost} value={selectedNewHost ?? ''}>
-                  <SelectTrigger id="transfer-ownership-select" disabled={otherMembers.length === 0}>
+                  <SelectTrigger
+                    id="transfer-ownership-select"
+                    disabled={otherMembers.length === 0}
+                  >
                     <SelectValue placeholder="Select a new host..." />
                   </SelectTrigger>
                   <SelectContent>
-                    {otherMembers.map(member => (
+                    {otherMembers.map((member) => (
                       <SelectItem key={member.id} value={member.id}>
                         <div className="flex items-center">
-                          <UserAvatar user={member} size="sm" className="mr-2"/>
+                          <UserAvatar user={member} size="sm" className="mr-2" />
                           {member.name}
                         </div>
                       </SelectItem>
@@ -650,20 +740,30 @@ export default function EditGroupPageClient({ groupId }: { groupId: string }) {
                 <AlertDialog>
                   <AlertDialogTrigger asChild>
                     <Button variant="destructive" disabled={!selectedNewHost || isTransferring}>
-                      <Crown className="w-4 h-4 mr-2"/> Transfer
+                      <Crown className="mr-2 size-4" /> Transfer
                     </Button>
                   </AlertDialogTrigger>
                   <AlertDialogContent>
                     <AlertDialogHeader>
                       <AlertDialogTitle>Are you absolutely sure?</AlertDialogTitle>
                       <AlertDialogDescription>
-                        This will transfer ownership of the {formType.toLowerCase()} to {currentMembers.find(m => m.id === selectedNewHost)?.name || 'the selected member'}. You will lose all host privileges. This action cannot be undone.
+                        This will transfer ownership of the {formType.toLowerCase()} to{' '}
+                        {currentMembers.find((m) => m.id === selectedNewHost)?.name ||
+                          'the selected member'}
+                        . You will lose all host privileges. This action cannot be undone.
                       </AlertDialogDescription>
                     </AlertDialogHeader>
                     <AlertDialogFooter>
                       <AlertDialogCancel>Cancel</AlertDialogCancel>
-                      <AlertDialogAction onClick={handleTransferOwnership} disabled={isTransferring}>
-                        {isTransferring ? <Loader2 className="h-4 w-4 animate-spin"/> : "Confirm Transfer"}
+                      <AlertDialogAction
+                        onClick={handleTransferOwnership}
+                        disabled={isTransferring}
+                      >
+                        {isTransferring ? (
+                          <Loader2 className="size-4 animate-spin" />
+                        ) : (
+                          'Confirm Transfer'
+                        )}
                       </AlertDialogAction>
                     </AlertDialogFooter>
                   </AlertDialogContent>
@@ -675,20 +775,23 @@ export default function EditGroupPageClient({ groupId }: { groupId: string }) {
 
             <div>
               <h4 className="font-semibold">Delete {formType}</h4>
-              <p className="text-sm text-muted-foreground mb-2">
-                Permanently delete this {formType.toLowerCase()} and all of its data. This action is irreversible.
+              <p className="mb-2 text-sm text-muted-foreground">
+                Permanently delete this {formType.toLowerCase()} and all of its data. This action is
+                irreversible.
               </p>
               <AlertDialog>
                 <AlertDialogTrigger asChild>
                   <Button variant="destructive" className="w-full">
-                    <Trash2 className="w-4 h-4 mr-2"/> Delete this {formType}
+                    <Trash2 className="mr-2 size-4" /> Delete this {formType}
                   </Button>
                 </AlertDialogTrigger>
                 <AlertDialogContent>
                   <AlertDialogHeader>
                     <AlertDialogTitle>Confirm Deletion</AlertDialogTitle>
                     <AlertDialogDescription>
-                      Are you sure you want to permanently delete "{group.name}"? All associated data, including chat history, will be removed. This cannot be undone.
+                      Are you sure you want to permanently delete &quot;{group.name}&quot;? All
+                      associated data, including chat history, will be removed. This cannot be
+                      undone.
                     </AlertDialogDescription>
                   </AlertDialogHeader>
                   <AlertDialogFooter>
@@ -720,7 +823,8 @@ export default function EditGroupPageClient({ groupId }: { groupId: string }) {
                           if (!res.ok || !result.success) {
                             toast({
                               title: 'Delete Failed',
-                              description: result.message || 'Unable to delete this group.',
+                              description:
+                                result.message || 'Unable to delete this group.',
                               variant: 'destructive',
                             });
                             return;
@@ -733,7 +837,7 @@ export default function EditGroupPageClient({ groupId }: { groupId: string }) {
 
                           router.push('/manage');
                         } catch (error) {
-                          console.error("Failed to delete group:", error);
+                          console.error('Failed to delete group:', error);
                           toast({
                             variant: 'destructive',
                             title: 'Error',
@@ -748,10 +852,8 @@ export default function EditGroupPageClient({ groupId }: { groupId: string }) {
                 </AlertDialogContent>
               </AlertDialog>
             </div>
-
           </CardContent>
         </Card>
-
       </div>
     </AppLayout>
   );

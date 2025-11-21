@@ -14,7 +14,7 @@ function cacheOff() {
 
 /* ---------------- helpers ---------------- */
 /** Use Domain only in production. Dev omits Domain so we can use __Host- semantics. */
-function useDomain(): string | undefined {
+function getCookieDomain(): string | undefined {
   if (process.env.NODE_ENV !== 'production') return undefined;
   const d = process.env.COOKIE_DOMAIN?.trim();
   return d || undefined;
@@ -34,7 +34,7 @@ function cookieNamesToClear(): Set<string> {
 /** Clear host-only and (if applicable) Domain variants of all session cookie names. */
 function clearAllSessionCookies() {
   const jar = cookies();
-  const domain = useDomain();
+  const domain = getCookieDomain();
 
   for (const name of cookieNamesToClear()) {
     // Host-only / __Host-variant
@@ -47,6 +47,7 @@ function clearAllSessionCookies() {
       sameSite: 'lax',
       path: '/', // required for __Host-
     });
+
     // Domain variant (prod)
     if (domain) {
       jar.set({
@@ -78,7 +79,10 @@ function respondAfterSignout(req: NextRequest) {
     return NextResponse.redirect(url, { headers: cacheOff() });
   }
 
-  return NextResponse.json({ success: true, message: 'Logged out.' }, { status: 200, headers: cacheOff() });
+  return NextResponse.json(
+    { success: true, message: 'Logged out.' },
+    { status: 200, headers: cacheOff() }
+  );
 }
 
 /* ---------------- handlers ---------------- */

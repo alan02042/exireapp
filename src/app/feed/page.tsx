@@ -114,7 +114,7 @@ export default async function FeedPage() {
 
           {country && (
             <div className="hidden md:flex text-xs text-muted-foreground items-center justify-center mt-4 mb-2">
-              <Info className="w-3 h-3 mr-1.5 text-primary shrink-0" />
+              <Info className="size-3 mr-1.5 text-primary shrink-0" />
               <span>Showing posts from {country}.</span>
             </div>
           )}

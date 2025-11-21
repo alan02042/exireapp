@@ -141,7 +141,7 @@ export function ProfileHeader({
       {/* location: city, state only */}
       {cityState && (
         <div className="mt-[2px] flex items-center text-sm text-muted-foreground">
-          <MapPin className="mr-1.5 h-4 w-4" />
+          <MapPin className="mr-1.5 size-4" />
           {cityState}
         </div>
       )}

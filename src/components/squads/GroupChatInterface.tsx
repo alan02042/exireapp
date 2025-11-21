@@ -170,7 +170,7 @@ export function GroupChatInterface({ groupId }: GroupChatInterfaceProps) {
   if (isLoadingGroupDetails) {
     return (
       <div className="flex justify-center items-center h-full">
-        <Loader2 className="h-8 w-8 animate-pulse text-primary" />
+        <Loader2 className="size-8 animate-pulse text-primary" />
         <span className="ml-2">Loading group details...</span>
       </div>
     );
@@ -179,7 +179,7 @@ export function GroupChatInterface({ groupId }: GroupChatInterfaceProps) {
   if (!group) {
     return (
       <div className="text-center py-12">
-        <AlertTriangle className="mx-auto h-12 w-12 text-destructive mb-4" />
+        <AlertTriangle className="mx-auto size-12 text-destructive mb-4" />
         <h2 className="text-2xl font-semibold font-headline mb-2">Group Not Found</h2>
         <p className="text-muted-foreground">The group chat for ID "{groupId}" could not be found.</p>
         <Button asChild className="mt-4">
@@ -195,7 +195,7 @@ export function GroupChatInterface({ groupId }: GroupChatInterfaceProps) {
   if (!isMember) {
     return (
       <div className="text-center py-12">
-        <AlertTriangle className="mx-auto h-12 w-12 text-destructive mb-4" />
+        <AlertTriangle className="mx-auto size-12 text-destructive mb-4" />
         <h2 className="text-2xl font-semibold font-headline mb-2">Access Denied</h2>
         <p className="text-muted-foreground">You are not a member of this group.</p>
         <Button asChild className="mt-4">
@@ -232,7 +232,7 @@ export function GroupChatInterface({ groupId }: GroupChatInterfaceProps) {
             </div>
           ) : (
             <div className="w-full h-40 rounded-md bg-muted flex items-center justify-center shadow">
-              <Users className="w-16 h-16 text-muted-foreground" />
+              <Users className="size-16 text-muted-foreground" />
             </div>
           )}
 
@@ -240,12 +240,12 @@ export function GroupChatInterface({ groupId }: GroupChatInterfaceProps) {
             <h3 className="text-xl font-semibold font-headline">{group.name}</h3>
             <div className="flex flex-wrap gap-2">
               <Badge variant={group.isRecurring ? "secondary" : "outline"}>
-                {group.isRecurring ? <Repeat className="mr-1.5 h-3 w-3" /> : <CalendarDays className="mr-1.5 h-3 w-3" />}
+                {group.isRecurring ? <Repeat className="mr-1.5 size-3" /> : <CalendarDays className="mr-1.5 size-3" />}
                 {group.isRecurring ? 'Squad' : 'Venture'}
               </Badge>
               {group.activityType && (
                 <Badge variant="outline">
-                  <Tag className="mr-1.5 h-3 w-3" />
+                  <Tag className="mr-1.5 size-3" />
                   {group.activityType}
                 </Badge>
               )}
@@ -257,7 +257,7 @@ export function GroupChatInterface({ groupId }: GroupChatInterfaceProps) {
           {group.description && (
             <div className="space-y-1">
               <h4 className="text-sm font-medium text-muted-foreground flex items-center">
-                <Info className="mr-2 h-4 w-4 text-primary" />
+                <Info className="mr-2 size-4 text-primary" />
                 About
               </h4>
               <p className="text-sm text-foreground leading-relaxed">{group.description}</p>
@@ -274,7 +274,7 @@ export function GroupChatInterface({ groupId }: GroupChatInterfaceProps) {
 
           <div className="space-y-1">
             <h4 className="text-sm font-medium text-muted-foreground flex items-center">
-              <Users className="mr-2 h-4 w-4 text-primary" />
+              <Users className="mr-2 size-4 text-primary" />
               Members
             </h4>
             <p className="text-sm text-foreground">
@@ -291,7 +291,7 @@ export function GroupChatInterface({ groupId }: GroupChatInterfaceProps) {
               <Separator />
               <div className="space-y-1">
                 <h4 className="text-sm font-medium text-muted-foreground flex items-center">
-                  <CalendarDays className="mr-2 h-4 w-4 text-primary" />
+                  <CalendarDays className="mr-2 size-4 text-primary" />
                   Date
                 </h4>
                 <p className="text-sm text-foreground">
@@ -301,7 +301,7 @@ export function GroupChatInterface({ groupId }: GroupChatInterfaceProps) {
               {group.eventTime && (
                 <div className="space-y-1">
                   <h4 className="text-sm font-medium text-muted-foreground flex items-center">
-                    <Clock className="mr-2 h-4 w-4 text-primary" />
+                    <Clock className="mr-2 size-4 text-primary" />
                     Time
                   </h4>
                   <p className="text-sm text-foreground">{group.eventTime}</p>
@@ -316,7 +316,7 @@ export function GroupChatInterface({ groupId }: GroupChatInterfaceProps) {
             {group.organizerId === authId ? (
               <Button variant="outline" className="w-full" asChild>
                 <Link href={`/manage/${group.id}/edit`}>
-                  <Edit className="mr-2 h-4 w-4" /> Edit {group.isRecurring ? 'Squad' : 'Venture'}
+                  <Edit className="mr-2 size-4" /> Edit {group.isRecurring ? 'Squad' : 'Venture'}
                 </Link>
               </Button>
             ) : (
@@ -354,7 +354,7 @@ export function GroupChatInterface({ groupId }: GroupChatInterfaceProps) {
                   }
                 }}
               >
-                <LogOut className="mr-2 h-4 w-4" /> Leave {group.isRecurring ? 'Squad' : 'Venture'}
+                <LogOut className="mr-2 size-4" /> Leave {group.isRecurring ? 'Squad' : 'Venture'}
               </Button>
             )}
             {group.isPrivate && (
@@ -377,7 +377,7 @@ export function GroupChatInterface({ groupId }: GroupChatInterfaceProps) {
           <ScrollArea className="flex-1 p-4" ref={scrollAreaRef}>
             {isLoadingMessages ? (
               <div className="flex justify-center items-center h-full">
-                <Loader2 className="h-6 w-6 animate-spin text-primary" />
+                <Loader2 className="size-6 animate-spin text-primary" />
                 <span className="ml-2">Loading messages...</span>
               </div>
             ) : messages.length === 0 ? (
@@ -434,12 +434,12 @@ export function GroupChatInterface({ groupId }: GroupChatInterfaceProps) {
 
           {imagePreviewUrl && (
             <div className="p-2 border-t flex items-center space-x-2 bg-muted/50">
-              <div className="relative w-16 h-16 rounded-md overflow-hidden border">
+              <div className="relative size-16 rounded-md overflow-hidden border">
                 <Image src={imagePreviewUrl} alt="Selected image preview" fill style={{ objectFit: 'cover' }} />
               </div>
               <p className="text-sm text-muted-foreground truncate flex-1">{selectedImageFile?.name}</p>
               <Button variant="ghost" size="xs" onClick={clearSelectedImage} className="text-destructive hover:text-destructive/80">
-                <XCircle className="h-5 w-5" />
+                <XCircle className="size-5" />
                 <span className="sr-only">Remove selected image</span>
               </Button>
             </div>
@@ -448,7 +448,7 @@ export function GroupChatInterface({ groupId }: GroupChatInterfaceProps) {
           <footer className="p-4 border-t shrink-0">
             <form onSubmit={handleSendMessage} className="flex items-center space-x-2">
               <Button variant="ghost" size="xs" type="button" disabled={isSending}>
-                <Paperclip className="h-5 w-5" />
+                <Paperclip className="size-5" />
               </Button>
               <Input
                 type="file"
@@ -465,7 +465,7 @@ export function GroupChatInterface({ groupId }: GroupChatInterfaceProps) {
                 disabled={isSending}
                 onClick={() => imageInputRef.current?.click()}
               >
-                <ImageIconLucide className="h-5 w-5" />
+                <ImageIconLucide className="size-5" />
                 <span className="sr-only">Upload Image</span>
               </Button>
               <Textarea
@@ -482,7 +482,7 @@ export function GroupChatInterface({ groupId }: GroupChatInterfaceProps) {
                 }}
               />
               <Button type="submit" size="xs" disabled={isSending || (!newMessage.trim() && !selectedImageFile)}>
-                {isSending ? <Loader2 className="h-5 w-5 animate-spin" /> : <Send className="h-5 w-5" />}
+                {isSending ? <Loader2 className="size-5 animate-spin" /> : <Send className="size-5" />}
                 <span className="sr-only">Send message</span>
               </Button>
             </form>

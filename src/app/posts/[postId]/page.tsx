@@ -44,14 +44,12 @@ async function fetchInitialTopLevelComments(postId: string): Promise<CommentDoc[
       // Count replies; try fast COUNT aggregation, fallback to regular get().size
       let replyCount = 0;
       try {
-        // @ts-ignore — count() is available on recent admin SDKs
         const agg = await postRef
           .collection('comments')
           .where('parentId', '==', d.id)
           .where('deleted', '==', false)
           .count()
           .get();
-        // @ts-ignore
         replyCount = Number(agg.data().count || 0);
       } catch {
         const rs = await postRef

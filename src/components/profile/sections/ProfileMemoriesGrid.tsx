@@ -3,6 +3,7 @@
 
 import * as React from 'react';
 import type { Post } from '@/types/post';
+import Image from 'next/image';
 
 export type MemoryItem = { id: string; thumbUrl: string | null };
 
@@ -62,16 +63,16 @@ export function ProfileMemoriesGrid(props: ProfileMemoriesGridProps) {
               aria-label="Open memory"
             >
               {m.thumbUrl ? (
-                <img
+                <Image
                   src={m.thumbUrl}
                   alt=""
-                  className="h-full w-full object-cover"
+                  className="size-full object-cover"
                   loading="lazy"
                   decoding="async"
                   referrerPolicy="no-referrer"
                 />
               ) : (
-                <div className="h-full w-full bg-muted" />
+                <div className="size-full bg-muted" />
               )}
             </button>
           ))}

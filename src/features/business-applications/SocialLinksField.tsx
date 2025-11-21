@@ -242,7 +242,7 @@ export function SocialLinksField<T extends FieldValues>({
                           f.onBlur();
                         }}
                       />
-                      <LinkIcon className="absolute right-2 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
+                      <LinkIcon className="absolute right-2 top-1/2 -translate-y-1/2 size-4 text-muted-foreground" />
                     </div>
                     {rowError?.url?.message && (
                       <p className="text-xs text-destructive">{rowError.url.message}</p>
@@ -259,7 +259,7 @@ export function SocialLinksField<T extends FieldValues>({
                   className="w-full md:w-auto rounded-[10px]"
                   onClick={() => remove(idx)}
                 >
-                  <Trash2 className="h-4 w-4 mr-2" />
+                  <Trash2 className="size-4 mr-2" />
                   Remove
                 </Button>
               </div>
@@ -276,7 +276,7 @@ export function SocialLinksField<T extends FieldValues>({
           onClick={addRow}
           disabled={!canAdd}
         >
-          <Plus className="h-4 w-4 mr-2" />
+          <Plus className="size-4 mr-2" />
           Add social
         </Button>
         {!canAdd && (

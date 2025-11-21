@@ -62,11 +62,11 @@ export function WallsClientPage({ initialWallCategories, currentUser }: WallsCli
   }, [initialWallCategories, currentUser?.pinnedWallSlugs]);
 
   return (
-    <div className="container mx-auto px-4 py-4 md:py-8">
+    <div className="container mx-auto p-4 md:py-8">
       <header className="mb-4 md:mb-8 text-center">
         {/* H1 is hidden on mobile, visible on md+ */}
         <h1 className="hidden md:flex text-3xl md:text-4xl font-bold font-headline mb-2 items-center justify-center">
-          <Layers2 className="w-8 h-8 mr-3 text-primary" />
+          <Layers2 className="size-8 mr-3 text-primary" />
           Walls
         </h1>
 
@@ -89,10 +89,10 @@ export function WallsClientPage({ initialWallCategories, currentUser }: WallsCli
               <CardHeader className="bg-muted/50 p-4 pb-3">
                 <div className="flex items-center justify-center">
                   {IconComponent ? (
-                    <IconComponent className="h-6 w-6 md:h-7 md:w-7 text-primary" />
+                    <IconComponent className="size-6 md:size-7 text-primary" />
                   ) : (
                     <div
-                      className="h-6 w-6 md:h-7 md:w-7 flex items-center justify-center rounded-full bg-muted text-primary font-bold"
+                      className="size-6 md:size-7 flex items-center justify-center rounded-full bg-muted text-primary font-bold"
                       title={category.name}
                     >
                       {category.name.charAt(0).toUpperCase()}
@@ -101,7 +101,7 @@ export function WallsClientPage({ initialWallCategories, currentUser }: WallsCli
                 </div>
               </CardHeader>
               {/* title ABOVE description */}
-              <CardContent className="flex-grow p-4 text-center">
+              <CardContent className="grow p-4 text-center">
                   <CardTitle className="text-[15px] md:text-lg font-headline mb-2 group-hover:text-primary transition-colors">
                     {category.name}
                   </CardTitle>
@@ -113,7 +113,7 @@ export function WallsClientPage({ initialWallCategories, currentUser }: WallsCli
 
               <Link href={`/walls/${categorySlug}`}>
                 <div className="p-4 border-t text-primary flex items-center justify-center text-sm font-medium group-hover:bg-accent/10 transition-colors">
-                  Explore Wall <ArrowRight className="ml-2 h-4 w-4" />
+                  Explore Wall <ArrowRight className="ml-2 size-4" />
                 </div>
               </Link>
             </Card>

@@ -41,6 +41,9 @@ const MAX_REPEAT = 4;           // Reject if any char repeats more than this con
 const MIN_WORDS = 2;            // Very short single-word inputs are usually spammy
 const MAX_PUNCTUATION_DENSITY = 0.35; // Too much punctuation relative to length looks like "!!!!!...???"
 
+// 5+ repeats (with MAX_REPEAT = 4 → "more than 4 consecutively")
+const REPEAT_PATTERN = new RegExp(`(.)\\1{${MAX_REPEAT},}`);
+
 /** Returns true if the string looks empty or low-value (spammy/noise/too short). */
 function isLowQuality(text?: string | null): boolean {
   if (!text) return true;
@@ -50,7 +53,7 @@ function isLowQuality(text?: string | null): boolean {
   if (t.length < MIN_CHARS) return true;
 
   // 2) Excessive repeated characters (e.g., "!!!!!", "loooool")
-  if (/(.)\1{4,}/.test(t)) return true; // 5+ repeats
+  if (REPEAT_PATTERN.test(t)) return true;
 
   // 3) Punctuation density check
   const punct = (t.match(/[^\p{L}\p{N}\s]/gu) || []).length;

@@ -1,16 +1,14 @@
 // src/components/explore/ExploreClientPage.tsx
 'use client';
 
-import React, { useEffect, useMemo, useRef } from 'react';
+import React, { useEffect, useRef } from 'react';
 
 import { ExploreEventCard } from './ExploreEventCard';
 import { ExploreFilters } from './ExploreFilters';
 import type { Event } from '@/types/event';
 import type { Group } from '@/types/group';
 import type { UserProfile } from '@/types/user';
-
 import { Button } from '@/components/ui/button';
-import { Card } from '@/components/ui/card';
 import { Loader2 } from 'lucide-react';
 import { useInfiniteExplore } from '@/hooks/use-infinite-explore';
 
@@ -105,7 +103,7 @@ export function ExploreClientPage({
           <p className="text-destructive">Failed to load events: {String(error)}</p>
         ) : items.length === 0 && isLoading ? (
           <div className="flex items-center gap-2 text-muted-foreground">
-            <Loader2 className="h-5 w-5 animate-spin" />
+            <Loader2 className="size-5 animate-spin" />
             Loading events…
           </div>
         ) : items.length === 0 ? (
@@ -122,7 +120,7 @@ export function ExploreClientPage({
             <div className="flex justify-center mt-6">
               {isLoading ? (
                 <div className="flex items-center gap-2 text-muted-foreground">
-                  <Loader2 className="h-5 w-5 animate-spin" />
+                  <Loader2 className="size-5 animate-spin" />
                   Loading more…
                 </div>
               ) : hasMore ? (

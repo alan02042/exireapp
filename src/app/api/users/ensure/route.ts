@@ -19,7 +19,9 @@ const baseHeaders = {
 function cookieCandidates(): string[] {
   const explicit = process.env.SESSION_COOKIE_NAME?.trim();
   // prefer explicit if set, then __Host-session (host-only), then plain 'session'
-  return explicit ? [explicit, "__Host-session", "session"] : ["__Host-session", "session"];
+  return explicit
+  ? [explicit, "__Host-session", "session", "__session"]
+  : ["__Host-session", "session", "__session"];
 }
 
 function bearer(req: NextRequest): string | null {
@@ -77,6 +79,8 @@ export async function POST(req: NextRequest) {
       );
     }
 
+    const col = USER_PROFILE_COLLECTION || 'users';
+
     const claims = await decodeAuth(req);
     if (!claims) {
       return NextResponse.json(
@@ -86,7 +90,7 @@ export async function POST(req: NextRequest) {
     }
 
     const { id, email, name, picture } = claims;
-    const ref = adminDb.collection(USER_PROFILE_COLLECTION).doc(id);
+    const ref = adminDb.collection(col).doc(id);
     const snap = await ref.get();
 
     if (!snap.exists) {

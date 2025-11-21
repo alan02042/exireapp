@@ -25,7 +25,7 @@ export function EmptyState({ title, illustration, cta }: EmptyStateProps) {
             height={300}
             priority // ✅ Boost LCP performance
             sizes="(max-width: 768px) 100vw, (max-width: 1024px) 50vw, 400px" // ✅ Prevents layout shift
-            className="h-auto w-auto object-contain"
+            className="size-auto object-contain"
           />
         </div>
       )}

@@ -20,8 +20,8 @@ function to24h(val?: string | null) {
   if (m24) return `${m24[1].padStart(2, "0")}:${m24[2]}`;
   const m12 = s.match(/^(\d{1,2}):([0-5]\d)\s*([ap]m)$/i);
   if (!m12) return undefined;
-  let [, hh, mm, ap] = m12;
-  let h = parseInt(hh, 10) % 12;
+  const [, hh, mm, ap] = m12;
+  const h = parseInt(hh, 10) % 12;
   if (ap.toLowerCase() === "pm") h += 12;
   return `${String(h).padStart(2, "0")}:${mm}`;
 }
@@ -123,7 +123,7 @@ export function TimePicker({
           className={cn("w-full justify-start", !label && "text-muted-foreground", className)}
         >
           {label ?? placeholder}
-          <Clock className="ml-auto h-4 w-4 opacity-60" />
+          <Clock className="ml-auto size-4 opacity-60" />
         </Button>
       </PopoverTrigger>
 
@@ -138,7 +138,7 @@ export function TimePicker({
               <Button
                 type="button"
                 variant="ghost"
-                className="h-5 w-5 p-0 text-xs"
+                className="size-5 p-0 text-xs"
                 onClick={() => bump("hour", 1)}
                 aria-label="Hour up"
               >
@@ -159,7 +159,7 @@ export function TimePicker({
               <Button
                 type="button"
                 variant="ghost"
-                className="h-5 w-5 p-0 text-xs"
+                className="size-5 p-0 text-xs"
                 onClick={() => bump("hour", -1)}
                 aria-label="Hour down"
               >
@@ -175,7 +175,7 @@ export function TimePicker({
               <Button
                 type="button"
                 variant="ghost"
-                className="h-5 w-5 p-0 text-xs"
+                className="size-5 p-0 text-xs"
                 onClick={() => bump("minute", 1)}
                 aria-label="Minute up"
               >
@@ -196,7 +196,7 @@ export function TimePicker({
               <Button
                 type="button"
                 variant="ghost"
-                className="h-5 w-5 p-0 text-xs"
+                className="size-5 p-0 text-xs"
                 onClick={() => bump("minute", -1)}
                 aria-label="Minute down"
               >

@@ -37,13 +37,13 @@ export function ProfileActionBar({
         <div className={className + ' flex gap-2 '}>
           <Link href="/settings">
             <Button>
-              <SquarePen className="h-4 w-4 mr-0.5" />
+              <SquarePen className="size-4 mr-0.5" />
               Edit profile
             </Button>
           </Link>
           <Link href="/create">
             <Button>
-              <CirclePlus className="h-4 w-4 mr-0.5" />
+              <CirclePlus className="size-4 mr-0.5" />
               Create event
             </Button>
           </Link>
@@ -54,13 +54,13 @@ export function ProfileActionBar({
       <div className={className + ' flex gap-2'}>
         <Link href="/settings">
           <Button>
-            <SquarePen className="h-4 w-4 mr-0.5" />
+            <SquarePen className="size-4 mr-0.5" />
             Edit profile
           </Button>
         </Link>
         <Link href="/manage">
           <Button>
-            <LayoutDashboard className="h-4 w-4 mr-0.5" />
+            <LayoutDashboard className="size-4 mr-0.5" />
             Manage
           </Button>
         </Link>

@@ -147,7 +147,7 @@ export async function listEventComments(
     if (params.cursor) qp.set('cursor', String(params.cursor));
 
     // Auth is optional for GET, but attach token if present to get viewerHasLiked flags
-    let headers: Record<string, string> = {};
+    const headers: Record<string, string> = {};
     try {
       const auth = getAuth();
       const u = auth.currentUser;

@@ -1,10 +1,9 @@
 // src/app/api/squads/[groupId]/members/route.ts
-import { NextResponse, type NextRequest } from 'next/server';
+import { type NextRequest } from 'next/server';
 import { cookies } from 'next/headers';
 import { adminDb, adminAuth } from '@/lib/firebase-admin';
 import type { UserProfile } from '@/types/user';
 import { safeJson } from '@/lib/safe-json';
-
 export const runtime = 'nodejs';
 export const dynamic = 'force-dynamic';
 export const revalidate = 0;

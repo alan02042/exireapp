@@ -265,22 +265,22 @@ export function UserProfile({
             <>
               {social.instagram && (
                 <a href={social.instagram} target="_blank" rel="noopener noreferrer nofollow" aria-label="Instagram" className="opacity-90 hover:opacity-100 transition">
-                  <Icons.instagram className="h-5 w-5" />
+                  <Icons.instagram className="size-5" />
                 </a>
               )}
               {social.facebook && (
                 <a href={social.facebook} target="_blank" rel="noopener noreferrer nofollow" aria-label="Facebook" className="opacity-90 hover:opacity-100 transition">
-                  <Icons.facebook className="h-5 w-5" />
+                  <Icons.facebook className="size-5" />
                 </a>
               )}
               {social.x && (
                 <a href={social.x} target="_blank" rel="noopener noreferrer nofollow" aria-label="X / Twitter" className="opacity-90 hover:opacity-100 transition">
-                  <Icons.x className="h-5 w-5" />
+                  <Icons.x className="size-5" />
                 </a>
               )}
               {social.linkedin && (
                 <a href={social.linkedin} target="_blank" rel="noopener noreferrer nofollow" aria-label="LinkedIn" className="opacity-90 hover:opacity-100 transition">
-                  <Icons.linkedin className="h-5 w-5" />
+                  <Icons.linkedin className="size-5" />
                 </a>
               )}
             </>

@@ -3,6 +3,7 @@ import { notFound } from "next/navigation";
 import AppLayout from "@/components/layout/AppLayout";
 import { adminDb } from "@/lib/firebase-admin";
 import type { Group } from "@/types/group";
+import Image from "next/image"
 
 export const dynamic = "force-dynamic";
 
@@ -36,7 +37,7 @@ export default async function VentureDetailPage({ params }: Props) {
         </p>
 
         {v.imageUrl ? (
-          <img
+          <Image
             src={v.imageUrl}
             alt={v.name}
             className="mt-4 w-full rounded-2xl object-cover"

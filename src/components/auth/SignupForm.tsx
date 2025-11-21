@@ -373,10 +373,10 @@ export function SignupForm({ defaultIsBusiness, onBusinessModeChange }: SignupFo
                   type="button"
                   variant="ghost"
                   size="xs"
-                  className="absolute right-1 top-1/2 -translate-y-1/2 h-7 w-7 rounded-[12px]"
+                  className="absolute right-1 top-1/2 -translate-y-1/2 size-7 rounded-[12px]"
                   onClick={() => setShowPassword(!showPassword)}
                 >
-                  {showPassword ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}
+                  {showPassword ? <EyeOff className="size-4" /> : <Eye className="size-4" />}
                   <span className="sr-only">Toggle password visibility</span>
                 </Button>
               </div>
@@ -407,10 +407,10 @@ export function SignupForm({ defaultIsBusiness, onBusinessModeChange }: SignupFo
                   type="button"
                   variant="ghost"
                   size="xs"
-                  className="absolute right-1 top-1/2 -translate-y-1/2 h-7 w-7 rounded-[12px]"
+                  className="absolute right-1 top-1/2 -translate-y-1/2 size-7 rounded-[12px]"
                   onClick={() => setShowPassword(!showPassword)}
                 >
-                  {showPassword ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}
+                  {showPassword ? <EyeOff className="size-4" /> : <Eye className="size-4" />}
                   <span className="sr-only">Toggle confirm password visibility</span>
                 </Button>
               </div>
@@ -452,7 +452,7 @@ export function SignupForm({ defaultIsBusiness, onBusinessModeChange }: SignupFo
         <Button type="submit" className="w-full rounded-[12px]" disabled={isSubmitting}>
           {isSubmitting ? (
             <>
-              <Loader2 className="mr-2 h-4 w-4 animate-spin" />
+              <Loader2 className="mr-2 size-4 animate-spin" />
               Creating Account...
             </>
           ) : (

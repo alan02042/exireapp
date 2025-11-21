@@ -30,8 +30,8 @@ export default function PostComposerBar({ className, associatedWallSlug }: Props
       <Card className={cn('shadow-sm border-muted/60', className)}>
         <CardContent className="p-3 md:p-3">
           <div className="flex items-center gap-3">
-            <div className="h-9 w-9 shrink-0 rounded-full border border-primary bg-muted/40 flex items-center justify-center">
-              <Feather className="h-5 w-5 text-primary" />
+            <div className="size-9 shrink-0 rounded-full border border-primary bg-muted/40 flex items-center justify-center">
+              <Feather className="size-5 text-primary" />
             </div>
 
             <Button
@@ -50,7 +50,7 @@ export default function PostComposerBar({ className, associatedWallSlug }: Props
               onClick={() => setOpen(true)}
               aria-label="Add photo"
             >
-              <ImageIcon className="h-5 w-5" />
+              <ImageIcon className="size-5" />
               <span className="sr-only md:not-sr-only">Photo</span>
             </Button>
           </div>
@@ -62,10 +62,10 @@ export default function PostComposerBar({ className, associatedWallSlug }: Props
           // Let Radix attach aria-labelledby automatically from DialogTitle
           className={cn(
             // mobile: full-screen sheet
-            'p-0 fixed inset-0 m-0 bg-background w-[100svw] h-[100svh] max-w-none rounded-none',
+            'p-0 fixed inset-0 m-0 bg-background w-svw h-svh max-w-none rounded-none',
             'translate-x-0 translate-y-0 grid grid-rows-[auto,1fr]',
             // desktop modal
-            'sm:static sm:inset-auto sm:w-auto sm:h-auto sm:max-w-lg sm:rounded-xl sm:shadow-lg',
+            'sm:static sm:inset-auto sm:size-auto sm:max-w-lg sm:rounded-xl sm:shadow-lg',
             'sm:top-1/2 sm:left-1/2 sm:-translate-x-1/2 sm:-translate-y-1/2'
           )}
           style={{ height: '100dvh' }}
@@ -74,7 +74,7 @@ export default function PostComposerBar({ className, associatedWallSlug }: Props
           <DialogTitle className="sr-only">Create post</DialogTitle>
 
           {/* Sticky header (visual only) */}
-          <DialogHeader className="sticky top-0 z-10 bg-background px-4 py-4 sm:px-6 sm:pt-6 border-b">
+          <DialogHeader className="sticky top-0 z-10 bg-background p-4 sm:px-6 border-b">
             <div className="flex items-center gap-2">
               <DialogClose asChild>
                 <button
@@ -82,7 +82,7 @@ export default function PostComposerBar({ className, associatedWallSlug }: Props
                   className="sm:hidden -ml-2 p-2 rounded-md hover:bg-muted"
                   aria-label="Back"
                 >
-                  <ChevronLeft className="h-5 w-5" />
+                  <ChevronLeft className="size-5" />
                 </button>
               </DialogClose>
 
@@ -100,7 +100,6 @@ export default function PostComposerBar({ className, associatedWallSlug }: Props
                 key={associatedWallSlug ?? 'global'}
                 currentUser={currentUser}
                 variant="modal"
-                autoFocus
                 associatedWall={associatedWallSlug}
                 onCreated={() => setOpen(false)}
               />

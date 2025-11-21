@@ -55,7 +55,7 @@ export default async function SavedExplorePage() {
       <AppLayout>
         <header className="mb-8 text-center">
           <h1 className="text-3xl md:text-4xl font-bold font-headline mb-2 flex items-center justify-center">
-            <Bookmark className="w-8 h-8 mr-3 text-primary" />
+            <Bookmark className="size-8 mr-3 text-primary" />
             Saved Events
           </h1>
           <p className="text-lg text-muted-foreground">
@@ -66,7 +66,7 @@ export default async function SavedExplorePage() {
         <div className="flex justify-center">
           <Button asChild>
             <Link href="/explore">
-              <Compass className="mr-2 h-4 w-4" />
+              <Compass className="mr-2 size-4" />
               Explore events
             </Link>
           </Button>
@@ -112,7 +112,7 @@ export default async function SavedExplorePage() {
     <AppLayout>
       <header className="mb-8 text-center">
         <h1 className="text-3xl md:text-4xl font-bold font-headline mb-2 flex items-center justify-center">
-          <Bookmark className="w-8 h-8 mr-3 text-primary" />
+          <Bookmark className="size-8 mr-3 text-primary" />
           Saved Events
         </h1>
         <p className="text-lg text-muted-foreground">
@@ -130,7 +130,7 @@ export default async function SavedExplorePage() {
         <div className="mt-10 flex justify-center">
           <Button variant="outline" asChild>
             <Link href="/explore">
-              <Compass className="mr-2 h-4 w-4" />
+              <Compass className="mr-2 size-4" />
               Back to Explore
             </Link>
           </Button>

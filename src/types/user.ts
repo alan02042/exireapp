@@ -205,10 +205,9 @@ export function coerceStringArray(v: unknown): string[] {
  * No I/O or side effects—safe to use in SSR and API routes.
  */
 export function normalizeUserProfile(raw: any): UserProfile {
-  const nullable = (x: any) => (typeof x === 'string' ? x : x == null ? null : String(x));
   const nullableStr = (x: any) => (typeof x === 'string' ? x : null);
 
-   // strip accidental leading '@' so stored handle stays canonical
+  // strip accidental leading '@' so stored handle stays canonical
   const cleanHandle = (v: any) => {
     const s = typeof v === 'string' ? v.trim() : '';
     return s.startsWith('@') ? s.slice(1) : s;
@@ -271,7 +270,8 @@ export function normalizeUserProfile(raw: any): UserProfile {
     isBusiness: !!raw?.isBusiness,
 
     businessAdmin: typeof raw?.businessAdmin === 'boolean' ? raw.businessAdmin : null,
-    businessVerified: typeof raw?.businessVerified === 'boolean' ? raw.businessVerified : null,
+    businessVerified:
+      typeof raw?.businessVerified === 'boolean' ? raw.businessVerified : null,
 
     firstName: nullableStr(raw?.firstName),
     lastName: nullableStr(raw?.lastName),

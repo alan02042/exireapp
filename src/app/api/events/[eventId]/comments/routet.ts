@@ -273,35 +273,50 @@ export async function POST(
     let parentAuthorId: string | null = null;
     let parentDepth: 0 | 1 | 2 = 0;
     let parentRootId: string | null = null;
-    let parentRepliesCount = 0;
 
     const parentId =
-      parentIdRaw && (parentIdRaw === 'null' || parentIdRaw === '') ? null : parentIdRaw ?? null;
+      parentIdRaw && (parentIdRaw === 'null' || parentIdRaw === '')
+        ? null
+        : parentIdRaw ?? null;
 
-    if (parentId) {
-      const pSnap = await commentsCol.doc(parentId).get();
-      if (!pSnap.exists) {
-        return NextResponse.json(
-          { success: false, message: 'Parent comment not found.' } as Api<never>,
-          { status: 400, headers: cacheOff() }
-        );
+      if (parentId) {
+        const pSnap = await commentsCol.doc(parentId).get();
+        if (!pSnap.exists) {
+          return NextResponse.json(
+            { success: false, message: 'Parent comment not found.' } as Api<never>,
+            { status: 400, headers: cacheOff() }
+          );
+        }
+      
+        parentRef = pSnap.ref;
+        const pdata = pSnap.data() as any;
+      
+        parentAuthorId =
+          pdata?.authorId ??
+          pdata?.userId ??
+          pdata?.author?.uid ??
+          null;
+      
+        parentDepth = (
+          typeof pdata?.depth === 'number'
+            ? pdata.depth
+            : pdata?.parentId
+            ? 1
+            : 0
+        ) as 0 | 1 | 2;
+      
+        parentRootId =
+          pdata?.rootId ??
+          (pdata?.parentId ? pdata.parentId : null);
+      
+        // ⚠️ Unused variable → prefix with _ to satisfy ESLint
+        const _parentRepliesCount =
+          typeof pdata?.repliesCount === 'number'
+            ? pdata.repliesCount
+            : typeof pdata?.replyCount === 'number'
+            ? pdata.replyCount
+            : 0;
       }
-      parentRef = pSnap.ref;
-      const pdata = pSnap.data() as any;
-      parentAuthorId = pdata?.authorId ?? pdata?.userId ?? pdata?.author?.uid ?? null;
-      parentDepth = (typeof pdata?.depth === 'number'
-        ? pdata.depth
-        : pdata?.parentId
-        ? 1
-        : 0) as 0 | 1 | 2;
-      parentRootId = pdata?.rootId ?? (pdata?.parentId ? pdata.parentId : null);
-      parentRepliesCount =
-        typeof pdata?.repliesCount === 'number'
-          ? pdata.repliesCount
-          : typeof pdata?.replyCount === 'number'
-          ? pdata.replyCount
-          : 0;
-    }
 
     let newCommentId = '';
     let organizerId: string | null = null;

@@ -405,7 +405,7 @@ export default function CommentsSheet({
         key={postId}
         id={`comments-sheet-${postId}`}
         className={cn(
-          'p-0 fixed inset-0 m-0 bg-background w-[100svw] h-[100svh] max-w-none rounded-none',
+          'p-0 fixed inset-0 m-0 bg-background w-svw h-svh max-w-none rounded-none',
           'translate-x-0 translate-y-0 grid grid-rows-[auto,1fr,auto]',
           'sm:inset-auto sm:left-1/2 sm:top-1/2 sm:-translate-x-1/2 sm:-translate-y-1/2',
           'sm:rounded-xl sm:border sm:shadow-lg',
@@ -426,7 +426,7 @@ export default function CommentsSheet({
                 className="sm:hidden -ml-2 p-2 rounded-md hover:bg-muted"
                 aria-label="Close comments"
               >
-                <ChevronDown className="h-5 w-5" />
+                <ChevronDown className="size-5" />
               </button>
             </DialogClose>
             <span className="mx-auto font-medium" aria-hidden="true">
@@ -544,7 +544,7 @@ export default function CommentsSheet({
           )}
         </div>
 
-        <div className="border-t bg-background px-3 py-3 pb-[calc(env(safe-area-inset-bottom)+12px)]">
+        <div className="border-t bg-background p-3 pb-[calc(env(safe-area-inset-bottom)+12px)]">
           {currentUser ? (
             <form
               className="flex-1"
@@ -609,7 +609,7 @@ export default function CommentsSheet({
                       disabled={!text.trim() || pending}
                       aria-disabled={!text.trim() || pending}
                     >
-                      {pending ? <Loader2 className="h-4 w-4 animate-spin" /> : <Send className="h-4 w-4" />}
+                      {pending ? <Loader2 className="size-4 animate-spin" /> : <Send className="size-4" />}
                       <span className="sr-only">Post {replyTo ? 'reply' : 'comment'}</span>
                     </Button>
                   </div>
