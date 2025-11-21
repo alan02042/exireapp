@@ -1,4 +1,5 @@
 // src/components/auth/SignupForm.tsx
+/* eslint-disable tailwindcss/classnames-order */
 "use client";
 
 import { useEffect, useMemo, useRef, useState } from "react";

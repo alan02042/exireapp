@@ -1,4 +1,3 @@
-
 // src/components/profile/ImageGrid.tsx
 'use client';
 
@@ -36,7 +35,15 @@ export function ImageGrid({ posts }: ImageGridProps) {
     <div
       key={post.id}
       className="aspect-square relative group bg-muted overflow-hidden cursor-pointer"
+      role="button"
+      tabIndex={0}
       onClick={() => setLightboxImageUrl(imageUrl)}
+      onKeyDown={(e) => {
+        if (e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault();
+          setLightboxImageUrl(imageUrl);
+        }
+      }}
     >
       <Image
         src={getOptimizedImageUrl(imageUrl, '400x400')}
@@ -48,6 +55,7 @@ export function ImageGrid({ posts }: ImageGridProps) {
     </div>
   );
 })}
+
       </div>
 
       {lightboxImageUrl && (

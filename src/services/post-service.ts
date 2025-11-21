@@ -593,7 +593,7 @@ export async function getProfileMemoriesCount(userId: string): Promise<number> {
       .count()
       .get();
 
-    const total = (agg.data?.().count ?? agg.data?.count ?? 0) as number;
+    const total = (agg.data().count ?? 0) as number;
     return typeof total === 'number' ? total : 0;
   } catch (err) {
     // Fallback: capped scan (up to 100) then filter

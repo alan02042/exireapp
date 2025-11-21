@@ -1,3 +1,4 @@
+//src/components/
 "use client";
 
 import * as React from "react";
@@ -16,13 +17,19 @@ function clamp(n: number, min: number, max: number) {
 function to24h(val?: string | null) {
   if (!val) return undefined;
   const s = val.trim();
+
+  // already in 24h "HH:mm"
   const m24 = s.match(/^([01]?\d|2[0-3]):([0-5]\d)$/);
   if (m24) return `${m24[1].padStart(2, "0")}:${m24[2]}`;
+
+  // "H:MM am/pm"
   const m12 = s.match(/^(\d{1,2}):([0-5]\d)\s*([ap]m)$/i);
   if (!m12) return undefined;
+
   const [, hh, mm, ap] = m12;
-  const h = parseInt(hh, 10) % 12;
+  let h = parseInt(hh, 10) % 12;      // <- changed to let
   if (ap.toLowerCase() === "pm") h += 12;
+
   return `${String(h).padStart(2, "0")}:${mm}`;
 }
 

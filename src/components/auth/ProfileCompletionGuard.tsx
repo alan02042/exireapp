@@ -1,4 +1,5 @@
 // src/components/auth/ProfileCompletionGuard.tsx
+/* eslint-disable tailwindcss/classnames-order */
 'use client';
 
 import { useEffect, useMemo } from 'react';

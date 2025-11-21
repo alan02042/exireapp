@@ -19,31 +19,52 @@ import { useMemo, useState } from 'react';
 import { prefetchSafe } from '@/lib/prefetch-safe';
 
 /** Robustly coerce common Firestore/JSON date shapes to Date */
+/** Robustly coerce common Firestore/JSON date shapes to Date */
 function toJSDate(v: unknown): Date | null {
-  // Firestore Timestamp (.toDate)
-  // @ts-expect-error duck-typing
-  if (v && typeof v === 'object' && typeof v.toDate === 'function') return v.toDate();
-  // Firestore serialized {_seconds,_nanoseconds}
-  // @ts-expect-error duck-typing
-  if (v && typeof v === 'object' && typeof v._seconds === 'number') {
-    // @ts-expect-error
-    const ms = v._seconds * 1000 + Math.floor((v._nanoseconds ?? 0) / 1e6);
-    return new Date(ms);
+  if (!v) return null;
+
+  // Handle object-like values (Firestore Timestamp, serialized timestamps, etc.)
+  if (typeof v === 'object' && v !== null) {
+    const anyVal = v as any;
+
+    // Firestore Timestamp (.toDate)
+    if (typeof anyVal.toDate === 'function') {
+      try {
+        return anyVal.toDate();
+      } catch {
+        // fall through to other shapes
+      }
+    }
+
+    // Firestore serialized {_seconds, _nanoseconds}
+    if (typeof anyVal._seconds === 'number') {
+      const ms =
+        anyVal._seconds * 1000 +
+        Math.floor((anyVal._nanoseconds ?? 0) / 1e6);
+      return new Date(ms);
+    }
+
+    // Firestore-like {seconds, nanoseconds}
+    if (typeof anyVal.seconds === 'number') {
+      const ms =
+        anyVal.seconds * 1000 +
+        Math.floor((anyVal.nanoseconds ?? 0) / 1e6);
+      return new Date(ms);
+    }
   }
-  // Firestore-like {seconds, nanoseconds}
-  // @ts-expect-error duck-typing
-  if (v && typeof v === 'object' && typeof v.seconds === 'number') {
-    // @ts-expect-error
-    const ms = v.seconds * 1000 + Math.floor((v.nanoseconds ?? 0) / 1e6);
-    return new Date(ms);
-  }
+
+  // Plain Date
   if (v instanceof Date) return v;
+
+  // String or number timestamp
   if (typeof v === 'string' || typeof v === 'number') {
     const d = new Date(v);
     return isNaN(d.getTime()) ? null : d;
   }
+
   return null;
 }
+
 
 interface NotificationsPanelProps {
   notifications: AppNotification[]; // may include n.refPath from listener

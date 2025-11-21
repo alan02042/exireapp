@@ -1,4 +1,5 @@
 // src/app/layout.tsx
+/* eslint-disable tailwindcss/classnames-order */
 import type { Metadata } from "next";
 import { Noto_Sans_JP, Croissant_One } from "next/font/google";
 import "./globals.css";

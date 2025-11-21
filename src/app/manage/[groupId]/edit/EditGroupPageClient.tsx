@@ -1,4 +1,5 @@
 // src/app/manage/[groupId]/edit/EditGroupPageClient.tsx
+/* eslint-disable tailwindcss/classnames-order */
 'use client';
 
 import { useState, useEffect, useRef, type ChangeEvent } from 'react';

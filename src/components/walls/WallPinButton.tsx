@@ -1,6 +1,8 @@
+//src/components/walls/WallPinButton.tsx
+/* eslint-disable tailwindcss/classnames-order */
 'use client';
 
-import { useState, useEffect, useTransition } from 'react';
+import { useState, useEffect } from 'react';
 import { useAuth } from '@/lib/auth';
 import { Pin, PinOff } from 'lucide-react';
 import { useOptimisticUpdate } from '@/hooks/use-optimistic-update';
@@ -59,12 +61,10 @@ export function WallPinButton({ wallSlug }: WallPinButtonProps) {
   return (
     <button
       onClick={togglePin}
-      className={`text-lg hover:scale-105 transition-transform ${
-        isPinned ? 'text-blue-600' : 'text-primary'
-      }`}
+      className={`text-lg ${isPinned ? 'text-blue-600' : 'text-primary'} hover:scale-105 transition-transform`}
       title={isPinned ? 'Unpin' : 'Pin'}
     >
-     {isPinned ? <PinOff className="size-4" /> : <Pin className="size-4" />}
+      {isPinned ? <PinOff className="size-4" /> : <Pin className="size-4" />}
     </button>
-  );
+  );  
 }

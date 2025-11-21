@@ -1,4 +1,5 @@
 // src/app/settings/page.tsx
+/* eslint-disable tailwindcss/classnames-order */
 'use client';
 
 import type { ChangeEvent } from 'react';

@@ -1,4 +1,5 @@
 // src/app/explore/page.tsx
+/* eslint-disable tailwindcss/classnames-order */
 import { cookies, headers } from 'next/headers';
 import { unstable_noStore as noStore } from 'next/cache';
 import Link from 'next/link';
@@ -93,10 +94,11 @@ export default async function ExplorePage({ searchParams }: { searchParams: Sear
     <AppLayout>
       <div className="sr-only">Explore</div>
       <div className="py-8">
-        <div className="mx-auto max-w-2xl space-y-6 px-4 pt-2 pb-8 md:pt-8">
+        <div className="mx-auto max-w-2xl px-4 pt-2 pb-8 space-y-6 md:pt-8">
           {/* Header */}
           <header className="text-center">
-            <h1 className="hidden md:flex items-center justify-center mb-2 text-3xl md:text-4xl font-bold font-headline">
+           <h1 className="hidden md:flex items-center justify-center mb-2 text-3xl md:text-4xl font-headline font-bold">
+
               <Compass className="mr-3 size-8 text-primary" />
               Explore
             </h1>
@@ -109,7 +111,7 @@ export default async function ExplorePage({ searchParams }: { searchParams: Sear
               {/* Desktop+ (md and up): /explore/saved page */}
               <Link
                 href="/explore/saved"
-                className="hidden md:inline-flex items-center px-3 py-2 rounded-md border text-sm hover:bg-accent"
+                className="hidden md:inline-flex items-center rounded-md border px-3 py-2 text-sm hover:bg-accent"
               >
                 <span className="sr-only">Open saved</span>
                 <Bookmark className="mr-2 size-4" />

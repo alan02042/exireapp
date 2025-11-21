@@ -20,7 +20,6 @@ export function PostModalRouter() {
   const postId = params.get('post');
 
   const [post, setPost] = React.useState<Post | null>(null);
-  const [loading, setLoading] = React.useState(false);
 
   // Load post when ?post= is present
   React.useEffect(() => {
@@ -29,23 +28,22 @@ export function PostModalRouter() {
     async function run() {
       if (!postId) {
         setPost(null);
-        setLoading(false);
         return;
       }
-      setLoading(true);
+    
       try {
         const db = getFirestore(app);
         const snap = await getDoc(doc(db, 'posts', postId));
+    
         if (!cancelled) {
           if (snap.exists()) {
             setPost({ id: snap.id, ...(snap.data() as any) } as Post);
           } else {
-            // Not found → clear query
             router.replace('/feed', { scroll: false });
           }
         }
       } finally {
-        if (!cancelled) setLoading(false);
+        // no loading state
       }
     }
 

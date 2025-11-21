@@ -1,7 +1,8 @@
 // src/app/api/users/route.ts
 import { NextRequest, NextResponse } from 'next/server';
 import { z } from 'zod';
-import { ensureAdminReady, getFirebaseAdmin, FieldValue } from '@/lib/firebase-admin';
+import { ensureAdminReady, getFirebaseAdmin } from '@/lib/firebase-admin';
+import { FieldValue } from 'firebase-admin/firestore';
 import { USER_PROFILE_COLLECTION } from '@/lib/constants';
 import { HANDLE_REGEX, normalizeHandleInput } from '@/lib/handle';
 

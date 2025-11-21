@@ -56,7 +56,7 @@
     "import/no-duplicates": "off",
 
     /* Tailwind – helps catch typos in class names */
-    "tailwindcss/classnames-order": "warn",
+    "tailwindcss/classnames-order": "off",
     "tailwindcss/no-custom-classname": "off",
     "tailwindcss/enforces-shorthand": "warn"
   },

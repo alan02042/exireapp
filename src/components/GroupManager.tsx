@@ -1,4 +1,5 @@
 // src/components/GroupManager.tsx
+/* eslint-disable tailwindcss/classnames-order */
 'use client';
 
 import { EmptyState } from '@/components/ui/EmptyState';

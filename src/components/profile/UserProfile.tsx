@@ -41,23 +41,6 @@ function num(n: unknown, fallback = 0): number {
   return Number.isFinite(x) ? (x as number) : fallback;
 }
 
-function toJSDate(v: unknown): Date | null {
-  const maybe = v as any;
-
-  // Firestore Timestamp (.toDate)
-  if (maybe && typeof maybe === 'object' && typeof maybe.toDate === 'function') {
-    try { return maybe.toDate(); } catch {}
-  }
-
-  if (v instanceof Date) return v;
-  if (typeof v === 'number') return new Date(v);
-  if (typeof v === 'string') {
-    const d = new Date(v);
-    return isNaN(d.getTime()) ? null : d;
-  }
-  return null;
-}
-
 function formatDateLabel(d: Date | null): string | undefined {
   if (!d) return undefined;
   try {

@@ -16,7 +16,7 @@ import { WallFollowButton } from '@/components/walls/WallFollowButton';
 
 interface CategoryWallProps {
   categoryName: string; // pretty/display name
-  slug: string;         // canonical tag/slug used for queries
+  slug: string; // canonical tag/slug used for queries
 }
 
 export function CategoryWall({ categoryName, slug }: CategoryWallProps) {
@@ -72,17 +72,17 @@ export function CategoryWall({ categoryName, slug }: CategoryWallProps) {
   const displayCategoryName = formatCategoryName(categoryName);
 
   return (
-    <div className="container mx-auto px-4 pt-3 sm:pt-8 pb-8">
-      <div className="max-w-2xl mx-auto space-y-4 sm:space-y-8">
+    <div className="container mx-auto px-4 pb-8 pt-3 sm:pt-8">
+      <div className="mx-auto max-w-2xl space-y-4 sm:space-y-8">
         {/* Title + Follow */}
         <div className="text-center md:text-left">
           <div className="md:flex md:items-center md:justify-between md:gap-4">
-            <h1 className="text-2xl sm:text-3xl md:text-4xl font-bold font-headline capitalize">
+            <h1 className="font-headline text-2xl font-bold capitalize sm:text-3xl md:text-4xl">
               {displayCategoryName}
             </h1>
 
             {/* ✅ follow should use slug */}
-            <div className="mt-2 md:mt-0 flex justify-center md:justify-end">
+            <div className="mt-2 flex justify-center md:mt-0 md:justify-end">
               <WallFollowButton wallSlug={slug} />
             </div>
           </div>
@@ -91,11 +91,11 @@ export function CategoryWall({ categoryName, slug }: CategoryWallProps) {
         {/* Desktop composer (mobile composer is in /walls/[category]/layout.tsx) */}
         {currentUser && (
           <div ref={postFormRef} id="create-post-form" className="hidden sm:block">
-            <Card className="shadow-lg rounded-xl overflow-hidden">
+            <Card className="overflow-hidden rounded-xl shadow-lg">
               <CreatePostForm
                 currentUser={currentUser}
-                associatedWall={slug}      // ✅ use slug
-                defaultTags={[slug]}       // ✅ keep tag canonical
+                associatedWall={slug} // ✅ use slug
+                defaultTags={[slug]} // ✅ keep tag canonical
                 variant="card"
               />
             </Card>
@@ -107,9 +107,16 @@ export function CategoryWall({ categoryName, slug }: CategoryWallProps) {
           <div className="flex items-center justify-center gap-2 text-xs text-muted-foreground">
             {userCity ? (
               <>
-                <Switch id="city-filter" checked={filterByCity} onCheckedChange={setFilterByCity} />
-                <Label htmlFor="city-filter" className="flex items-center gap-1 cursor-pointer">
-                  <Info className="size-3 text-primary shrink-0" />
+                <Switch
+                  id="city-filter"
+                  checked={filterByCity}
+                  onCheckedChange={setFilterByCity}
+                />
+                <Label
+                  htmlFor="city-filter"
+                  className="flex cursor-pointer items-center gap-1"
+                >
+                  <Info className="shrink-0 size-3 text-primary" />
                   <span>
                     Showing posts in{' '}
                     <span className="font-medium text-foreground">
@@ -121,9 +128,12 @@ export function CategoryWall({ categoryName, slug }: CategoryWallProps) {
               </>
             ) : (
               <span className="flex items-center gap-1">
-                <Info className="size-3 text-primary shrink-0" />
+                <Info className="shrink-0 size-3 text-primary" />
                 Showing posts in{' '}
-                <span className="font-medium text-foreground">{userState || 'your area'}</span>.
+                <span className="font-medium text-foreground">
+                  {userState || 'your area'}
+                </span>
+                .
               </span>
             )}
           </div>
@@ -131,7 +141,7 @@ export function CategoryWall({ categoryName, slug }: CategoryWallProps) {
 
         {/* Feed results */}
         {isLoading ? (
-          <div className="flex justify-center items-center py-10">
+          <div className="flex items-center justify-center py-10">
             <Loader2 className="size-8 animate-spin text-primary" />
             <p className="ml-3">Loading posts...</p>
           </div>
@@ -147,8 +157,10 @@ export function CategoryWall({ categoryName, slug }: CategoryWallProps) {
             ))}
           </div>
         ) : (
-          <div className="text-center py-12 text-muted-foreground space-y-4">
-            <p className="text-xl">Be the first one to post something in this wall!</p>
+          <div className="space-y-4 py-12 text-center text-muted-foreground">
+            <p className="text-xl">
+              Be the first one to post something in this wall!
+            </p>
           </div>
         )}
       </div>

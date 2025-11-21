@@ -10,7 +10,13 @@ export const dynamic = 'force-dynamic';
 type Props = { children: ReactNode; params: { category: string } };
 
 function normalizeSlug(raw: string): string {
-  const decoded = (() => { try { return decodeURIComponent(raw || ''); } catch { return raw || ''; } })();
+  const decoded = (() => {
+    try {
+      return decodeURIComponent(raw || '');
+    } catch {
+      return raw || '';
+    }
+  })();
   return decoded
     .trim()
     .toLowerCase()
@@ -36,14 +42,14 @@ export default function CategoryLayout({ children, params }: Props) {
 
       {/* Composer for slug pages only (mobile by default) */}
       {showComposer && (
-        <div className="sm:hidden bg-background">
-          <div className="mx-auto w-full max-w-3xl px-4 py-3">
+        <div className="bg-background sm:hidden">
+          <div className="mx-auto w-full max-w-3xl px-4 pb-3 sm:px-4">
             <PostComposerBar associatedWallSlug={wallSlug} />
           </div>
         </div>
       )}
 
-      <div className="mx-auto w-full max-w-3xl px-4 sm:px-6 pb-24">
+      <div className="mx-auto w-full max-w-3xl px-4 pb-24 sm:px-6">
         {children}
       </div>
     </>

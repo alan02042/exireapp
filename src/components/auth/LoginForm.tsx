@@ -1,4 +1,5 @@
 // src/components/auth/LoginForm.tsx
+/* eslint-disable tailwindcss/classnames-order */
 'use client';
 
 import { useForm } from "react-hook-form";

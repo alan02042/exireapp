@@ -14,6 +14,7 @@ import { useClaims } from '@/lib/use-claims';
 
 type Props = { currentUser: UserProfile };
 
+// normalize URLs
 function httpsify(u?: string | null): string | undefined {
   if (!u) return undefined;
   const s = String(u).trim();
@@ -22,9 +23,10 @@ function httpsify(u?: string | null): string | undefined {
   return `https://${s}`;
 }
 
-export function CreateExploreEvent({ currentUser }: Props) {
+export function CreateExploreEvent({ currentUser: _currentUser }: Props) {
   const { toast } = useToast();
   const { canCreateSponsored } = useClaims();
+
   const [submitting, setSubmitting] = React.useState(false);
   const [sponsored, setSponsored] = React.useState(false);
 
@@ -62,7 +64,7 @@ export function CreateExploreEvent({ currentUser }: Props) {
         name: String(fd.get('name') || '').trim(),
         description: String(fd.get('description') || '').trim(),
 
-        // When & where
+        // when & where
         eventDate: String(fd.get('eventDate') || '').trim(),
         eventTime: String(fd.get('eventTime') || '').trim() || undefined,
         location: String(fd.get('location') || '').trim(),
@@ -71,26 +73,26 @@ export function CreateExploreEvent({ currentUser }: Props) {
         lat: asNum(fd.get('lat')),
         lng: asNum(fd.get('lng')),
 
-        // Media
+        // media
         imageUrl: httpsify(String(fd.get('imageUrl') || '').trim())!, // required
 
-        // Monetization
+        // monetization
         isFree,
         priceFrom,
         ticketUrl,
         websiteUrl: httpsify(String(fd.get('websiteUrl') || '').trim()),
         socials: [] as Array<{ type: string; url: string }>, // extend later
 
-        // Categorization
+        // categorization
         activityType: String(fd.get('activityType') || '').trim() || undefined,
         tags: tagsRaw,
 
-        // Sponsored: server will re-check permission and ignore if not allowed
+        // sponsored: server will re-check permission and ignore if not allowed
         sponsored: canCreateSponsored ? sponsored : false,
       };
 
       // Attach ID token
-      let headers: Record<string, string> = { 'Content-Type': 'application/json' };
+      const headers: Record<string, string> = { 'Content-Type': 'application/json' };
       try {
         const { getAuth } = await import('firebase/auth');
         const idToken = await getAuth().currentUser?.getIdToken();
@@ -127,23 +129,34 @@ export function CreateExploreEvent({ currentUser }: Props) {
   }
 
   return (
-    <div className="container mx-auto px-4 py-8 max-w-2xl">
-      <Card className="shadow-lg rounded-xl">
+    <div className="container mx-auto max-w-2xl px-4 py-8">
+      <Card className="rounded-xl shadow-lg">
         <CardHeader>
           <CardTitle className="font-headline text-xl">Create an Event</CardTitle>
         </CardHeader>
         <CardContent>
           <form ref={formRef} onSubmit={onSubmit} className="space-y-4">
-            {/* Optional: expose businessId input only if users can pick among multiple businesses */}
+            {/* Optional businessId if you later support multiple businesses */}
             {/* <Input type="hidden" name="businessId" value={someSelectedBusinessId} /> */}
 
             <div>
-              <Label htmlFor="name">Name</Label>
-              <Input id="name" name="name" placeholder="Sunset Hike" required minLength={3} maxLength={120} />
+              <Label htmlFor="name" className="mb-1 block text-sm">
+                Name
+              </Label>
+              <Input
+                id="name"
+                name="name"
+                placeholder="Sunset Hike"
+                required
+                minLength={3}
+                maxLength={120}
+              />
             </div>
 
             <div>
-              <Label htmlFor="description">Description</Label>
+              <Label htmlFor="description" className="mb-1 block text-sm">
+                Description
+              </Label>
               <Textarea
                 id="description"
                 name="description"
@@ -155,88 +168,151 @@ export function CreateExploreEvent({ currentUser }: Props) {
               />
             </div>
 
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
+            <div className="grid grid-cols-1 gap-3 md:grid-cols-2">
               <div>
-                <Label htmlFor="eventDate">Date (YYYY-MM-DD)</Label>
-                <Input id="eventDate" name="eventDate" placeholder="2025-06-15" required />
+                <Label htmlFor="eventDate" className="mb-1 block text-sm">
+                  Date (YYYY-MM-DD)
+                </Label>
+                <Input
+                  id="eventDate"
+                  name="eventDate"
+                  placeholder="2025-06-15"
+                  required
+                />
               </div>
               <div>
-                <Label htmlFor="eventTime">Time (e.g., 07:00 PM)</Label>
-                <Input id="eventTime" name="eventTime" placeholder="07:00 PM" />
+                <Label htmlFor="eventTime" className="mb-1 block text-sm">
+                  Time (e.g., 07:00 PM)
+                </Label>
+                <Input
+                  id="eventTime"
+                  name="eventTime"
+                  placeholder="07:00 PM"
+                />
               </div>
             </div>
 
             <div>
-              <Label htmlFor="location">Location</Label>
-              <Input id="location" name="location" placeholder="123 King St, Calgary" required />
+              <Label htmlFor="location" className="mb-1 block text-sm">
+                Location
+              </Label>
+              <Input
+                id="location"
+                name="location"
+                placeholder="123 King St, Calgary"
+                required
+              />
             </div>
 
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-3">
+            <div className="grid grid-cols-1 gap-3 md:grid-cols-3">
               <div>
-                <Label htmlFor="city">City</Label>
+                <Label htmlFor="city" className="mb-1 block text-sm">
+                  City
+                </Label>
                 <Input id="city" name="city" placeholder="Calgary" />
               </div>
               <div>
-                <Label htmlFor="state">State/Province</Label>
+                <Label htmlFor="state" className="mb-1 block text-sm">
+                  State/Province
+                </Label>
                 <Input id="state" name="state" placeholder="AB" />
               </div>
               <div>
-                <Label htmlFor="imageUrl">Image URL</Label>
+                <Label htmlFor="imageUrl" className="mb-1 block text-sm">
+                  Image URL
+                </Label>
                 <Input id="imageUrl" name="imageUrl" placeholder="https://…" required />
               </div>
             </div>
 
             {/* Optional lat/lng for map pinning */}
-            {/* <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
+            {/* 
+            <div className="grid grid-cols-1 gap-3 md:grid-cols-2">
               <div>
-                <Label htmlFor="lat">Latitude</Label>
+                <Label htmlFor="lat" className="mb-1 block text-sm">
+                  Latitude
+                </Label>
                 <Input id="lat" name="lat" type="number" step="any" />
               </div>
               <div>
-                <Label htmlFor="lng">Longitude</Label>
+                <Label htmlFor="lng" className="mb-1 block text-sm">
+                  Longitude
+                </Label>
                 <Input id="lng" name="lng" type="number" step="any" />
               </div>
-            </div> */}
+            </div>
+            */}
 
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-3">
+            <div className="grid grid-cols-1 gap-3 md:grid-cols-3">
               <div>
-                <Label htmlFor="isFree">Is Free?</Label>
-                <select id="isFree" name="isFree" className="w-full border rounded-md h-10 px-3" aria-label="Is this event free?">
+                <Label htmlFor="isFree" className="mb-1 block text-sm">
+                  Is Free?
+                </Label>
+                <select
+                  id="isFree"
+                  name="isFree"
+                  className="h-10 w-full rounded-md border px-3 text-sm"
+                  aria-label="Is this event free?"
+                >
                   <option value="true">Yes</option>
                   <option value="false">No</option>
                 </select>
               </div>
               <div>
-                <Label htmlFor="priceFrom">Price From</Label>
-                <Input id="priceFrom" name="priceFrom" type="number" min={0} placeholder="0" />
+                <Label htmlFor="priceFrom" className="mb-1 block text-sm">
+                  Price From
+                </Label>
+                <Input
+                  id="priceFrom"
+                  name="priceFrom"
+                  type="number"
+                  min={0}
+                  placeholder="0"
+                />
               </div>
               <div>
-                <Label htmlFor="activityType">Activity Type</Label>
-                <Input id="activityType" name="activityType" placeholder="hiking" />
+                <Label htmlFor="activityType" className="mb-1 block text-sm">
+                  Activity Type
+                </Label>
+                <Input
+                  id="activityType"
+                  name="activityType"
+                  placeholder="hiking"
+                />
               </div>
             </div>
 
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
+            <div className="grid grid-cols-1 gap-3 md:grid-cols-2">
               <div>
-                <Label htmlFor="ticketUrl">Ticket URL</Label>
+                <Label htmlFor="ticketUrl" className="mb-1 block text-sm">
+                  Ticket URL
+                </Label>
                 <Input id="ticketUrl" name="ticketUrl" placeholder="https://…" />
               </div>
               <div>
-                <Label htmlFor="websiteUrl">Website URL</Label>
+                <Label htmlFor="websiteUrl" className="mb-1 block text-sm">
+                  Website URL
+                </Label>
                 <Input id="websiteUrl" name="websiteUrl" placeholder="https://…" />
               </div>
             </div>
 
             <div>
-              <Label htmlFor="tags">Tags (comma separated)</Label>
-              <Input id="tags" name="tags" placeholder="outdoors, evening, beginner" />
+              <Label htmlFor="tags" className="mb-1 block text-sm">
+                Tags (comma separated)
+              </Label>
+              <Input
+                id="tags"
+                name="tags"
+                placeholder="outdoors, evening, beginner"
+              />
             </div>
 
             {/* Sponsored (client-gated; server double-checks) */}
             <div className="pt-2">
               <SponsoredToggle value={sponsored} onChange={setSponsored} />
               {!canCreateSponsored && (
-                <p className="text-xs text-muted-foreground mt-1">
+                <p className="mt-1 text-xs text-muted-foreground">
                   Only admins or accounts with sponsored capability can enable this.
                 </p>
               )}

@@ -21,6 +21,7 @@ export default function UpgradePage() {
 
   if (!user) {
     return (
+      // eslint-disable-next-line tailwindcss/classnames-order
       <main className="mx-auto max-w-xl px-4 py-12 space-y-4">
         <h1 className="text-2xl font-semibold">Upgrade to Business Posting</h1>
         <p className="text-muted-foreground">

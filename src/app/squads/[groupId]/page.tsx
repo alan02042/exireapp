@@ -1,3 +1,4 @@
+//src/app/squads/[groupId]/page.tsx
 import type { NextPage } from 'next';
 import AppLayout from '@/components/layout/AppLayout';
 import { GroupChatInterface } from '@/components/squads/GroupChatInterface';
@@ -13,7 +14,7 @@ const GroupChatPage: NextPage<GroupChatPageProps> = ({ params }) => {
 
   return (
     <AppLayout>
-      <div className="py-4 h-full">
+      <div className="h-full py-4">
         <GroupChatInterface groupId={groupId} />
       </div>
     </AppLayout>

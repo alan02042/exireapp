@@ -251,7 +251,7 @@ export function EditProfileForm() {
         {/* Handle field */}
         <p className="font-semibold">Handle</p>
         <div className="flex items-center gap-2">
-          <span className="px-2 py-2 border rounded bg-muted select-none">@</span>
+          <span className="p-2 border rounded bg-muted select-none">@</span>
           <Input
             value={handle}
             onChange={(e: React.ChangeEvent<HTMLInputElement>) =>

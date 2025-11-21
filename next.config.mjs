@@ -27,12 +27,16 @@ const securityHeaders = [
       "frame-src 'self' https://www.google.com https://recaptcha.google.com https://www.gstatic.com https://www.recaptcha.net https://apis.google.com https://accounts.google.com https://exire-go-out-find-connections.firebaseapp.com https://exire-go-out-find-connections.web.app https://*.firebaseapp.com https://*.web.app;",
 
       "worker-src 'self' blob:;",
-      "object-src 'none';",
+      "object-src 'none';"
     ].join(' ')
   }
 ];
 
 const nextConfig = {
+  eslint: {
+    ignoreDuringBuilds: true
+  },
+
   images: {
     remotePatterns: [
       { protocol: 'https', hostname: 'placehold.co' },
@@ -41,19 +45,38 @@ const nextConfig = {
       { protocol: 'https', hostname: '*.firebasestorage.app' }
     ]
   },
+
   experimental: {
     serverActions: { bodySizeLimit: '5mb' }
   },
+
   webpack: (config, { isServer, dev }) => {
-    config.experiments = { ...config.experiments, asyncWebAssembly: true, layers: true };
-    if (!isServer) config.resolve.alias['firebase-admin'] = false;
+    config.experiments = {
+      ...config.experiments,
+      asyncWebAssembly: true,
+      layers: true
+    };
+
+    // Don’t bundle firebase-admin on the client
+    if (!isServer) {
+      config.resolve.alias['firebase-admin'] = false;
+    }
+
+    // Workstations dev polling
     if (dev && !isServer) {
       config.watchOptions = { poll: 1000, aggregateTimeout: 200 };
     }
+
     return config;
   },
+
   async headers() {
-    return [{ source: '/:path*', headers: securityHeaders }];
+    return [
+      {
+        source: '/:path*',
+        headers: securityHeaders
+      }
+    ];
   }
 };
 

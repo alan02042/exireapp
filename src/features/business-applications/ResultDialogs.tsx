@@ -31,25 +31,14 @@ export type ResultDialogsProps = {
   open: boolean;
   onOpenChange: (open: boolean) => void;
 
-  /** Outcome from the submit/verify flow */
   status: ResultStatus;
-
-  /** Optional reason/details on rejection or review state */
   reason?: string | null;
-
-  /** If a cooldown is in effect, show disabled context (optional) */
   cooldownUntil?: Date | string | null;
 
-  /** “Create event” handler for success */
   onCreateEvent?: () => void;
-
-  /** “Email now” handler for rejection; defaults to mailto: */
   onEmailSupport?: () => void;
-
-  /** “Cancel application” handler for rejection */
   onCancelApplication?: () => void;
 
-  /** Text overrides */
   strings?: Partial<{
     successTitle: string;
     successDesc: string;
@@ -116,22 +105,25 @@ export default function ResultDialogs({
 
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
-      <DialogContent className="sm:max-w-md rounded-[16px]">
+      <DialogContent className="rounded-[16px] sm:max-w-md">
         {isSuccess && (
           <>
             <DialogHeader>
-              <CheckCircle2 className="size-10 text-green-600 mx-auto mb-2" />
-              <DialogTitle className="text-center">{s.successTitle}</DialogTitle>
+              <CheckCircle2 className="mx-auto mb-2 size-10 text-green-600" />
+              <DialogTitle className="text-center">
+                {s.successTitle}
+              </DialogTitle>
               <DialogDescription className="text-center">
                 {s.successDesc}
               </DialogDescription>
             </DialogHeader>
+
             <DialogFooter className="sm:justify-center">
               <Button
                 className="rounded-[12px]"
                 onClick={onCreateEvent ?? (() => (window.location.href = "/events/new"))}
               >
-                <ExternalLink className="size-4 mr-2" />
+                <ExternalLink className="mr-2 size-4" />
                 {s.createEvent}
               </Button>
             </DialogFooter>
@@ -141,12 +133,13 @@ export default function ResultDialogs({
         {isReview && (
           <>
             <DialogHeader>
-              <Info className="size-10 text-primary mx-auto mb-2" />
+              <Info className="mx-auto mb-2 size-10 text-primary" />
               <DialogTitle className="text-center">{s.reviewTitle}</DialogTitle>
               <DialogDescription className="text-center">
                 {reason || s.reviewDesc}
               </DialogDescription>
             </DialogHeader>
+
             <DialogFooter className="sm:justify-center">
               <Button
                 variant="secondary"
@@ -162,8 +155,9 @@ export default function ResultDialogs({
         {isRejected && (
           <>
             <DialogHeader>
-              <XCircle className="size-10 text-destructive mx-auto mb-2" />
+              <XCircle className="mx-auto mb-2 size-10 text-destructive" />
               <DialogTitle className="text-center">{s.rejectTitle}</DialogTitle>
+
               <DialogDescription className="text-center">
                 {reason || s.rejectDescFallback}
                 {showCooldown && (
@@ -177,20 +171,22 @@ export default function ResultDialogs({
                 )}
               </DialogDescription>
             </DialogHeader>
-            <DialogFooter className="sm:justify-between gap-2">
+
+            <DialogFooter className="gap-2 sm:justify-between">
               <Button
                 variant="ghost"
                 className="rounded-[12px]"
                 onClick={handleEmail}
               >
-                <Mail className="size-4 mr-2" />
+                <Mail className="mr-2 size-4" />
                 {s.emailNow}
               </Button>
+
               <Button
                 variant="outline"
                 className="rounded-[12px]"
                 onClick={onCancelApplication ?? (() => onOpenChange(false))}
-                disabled={!!showCooldown} // optional: prevent cancel during cooldown if you prefer
+                disabled={!!showCooldown}
               >
                 {s.cancel}
               </Button>

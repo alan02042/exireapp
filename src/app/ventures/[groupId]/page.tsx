@@ -31,7 +31,7 @@ export default async function VentureDetailPage({ params }: Props) {
     <AppLayout>
       <main className="mx-auto max-w-3xl p-4">
         <h1 className="text-2xl font-semibold">{v.name}</h1>
-        <p className="text-muted-foreground mt-1">
+        <p className="mt-1 text-muted-foreground">
           {v.city}{v.city && v.state ? ", " : ""}{v.state}
           {v.eventDate ? ` · ${new Date(v.eventDate).toLocaleString()}` : ""}
         </p>

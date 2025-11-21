@@ -1,4 +1,5 @@
 // src/components/admin/AdminBusinessApplicationsClient.tsx
+/* eslint-disable tailwindcss/classnames-order */
 'use client';
 
 import * as React from 'react';
@@ -21,7 +22,11 @@ type Row = {
   createdAt?: string | null;
 };
 
-export default function AdminBusinessApplicationsClient({ initialRows }: { initialRows: Row[] }) {
+export default function AdminBusinessApplicationsClient({
+  initialRows,
+}: {
+  initialRows: Row[];
+}) {
   const [rows, setRows] = useState<Row[]>(initialRows);
   const [busyId, setBusyId] = useState<string | null>(null);
   const { toast } = useToast();
@@ -40,19 +45,29 @@ export default function AdminBusinessApplicationsClient({ initialRows }: { initi
     setBusyId(appId);
     try {
       const headers = await withAuthHeaders({ 'Content-Type': 'application/json' });
-      const res = await fetch(`/api/business-applications/${appId}/mark-under-review`, {
-        method: 'POST',
-        headers,
-      });
+      const res = await fetch(
+        `/api/business-applications/${appId}/mark-under-review`,
+        {
+          method: 'POST',
+          headers,
+        },
+      );
       const body = await res.json().catch(() => ({}));
       if (!res.ok || body?.success !== true) throw new Error(body?.message || 'Failed');
 
       setRows((prev) =>
-        prev.map((r) => (r.id === appId ? { ...r, status: 'under_review' } : r))
+        prev.map((r) => (r.id === appId ? { ...r, status: 'under_review' } : r)),
       );
-      toast({ title: 'Marked Under Review', description: `Application ${appId} escalated.` });
+      toast({
+        title: 'Marked Under Review',
+        description: `Application ${appId} escalated.`,
+      });
     } catch (e: any) {
-      toast({ title: 'Action failed', description: e?.message || 'Please try again.', variant: 'destructive' });
+      toast({
+        title: 'Action failed',
+        description: e?.message || 'Please try again.',
+        variant: 'destructive',
+      });
     } finally {
       setBusyId(null);
     }
@@ -71,21 +86,30 @@ export default function AdminBusinessApplicationsClient({ initialRows }: { initi
       if (!res.ok || body?.success !== true) throw new Error(body?.message || 'Failed');
 
       setRows((prev) =>
-        prev.map((r) => (r.id === appId ? { ...r, status: 'approved' } : r))
+        prev.map((r) => (r.id === appId ? { ...r, status: 'approved' } : r)),
       );
-      toast({ title: 'Approved', description: `Application ${appId} approved.` });
+      toast({
+        title: 'Approved',
+        description: `Application ${appId} approved.`,
+      });
     } catch (e: any) {
-      toast({ title: 'Approval failed', description: e?.message || 'Please try again.', variant: 'destructive' });
+      toast({
+        title: 'Approval failed',
+        description: e?.message || 'Please try again.',
+        variant: 'destructive',
+      });
     } finally {
       setBusyId(null);
     }
   };
 
   return (
-    <div className="container max-w-5xl mx-auto py-8 px-4">
+    <div className="container mx-auto max-w-5xl px-4 py-8">
       <Card className="rounded-xl shadow-sm">
         <CardHeader>
-          <CardTitle className="font-headline text-2xl">Business Applications</CardTitle>
+          <CardTitle className="font-headline text-2xl">
+            Business Applications
+          </CardTitle>
         </CardHeader>
         <CardContent>
           {rows.length === 0 ? (
@@ -94,7 +118,7 @@ export default function AdminBusinessApplicationsClient({ initialRows }: { initi
             <div className="overflow-auto">
               <table className="w-full text-sm">
                 <thead>
-                  <tr className="text-left border-b">
+                  <tr className="border-b text-left">
                     <th className="py-2 pr-3">Business</th>
                     <th className="py-2 pr-3">Email</th>
                     <th className="py-2 pr-3">Score</th>
@@ -110,18 +134,29 @@ export default function AdminBusinessApplicationsClient({ initialRows }: { initi
                       <td className="py-2 pr-3">{r.businessName}</td>
                       <td className="py-2 pr-3">{r.contactEmail || '—'}</td>
                       <td className="py-2 pr-3">{r.score ?? '—'}</td>
-                      <td className="py-2 pr-3 capitalize">{r.riskLevel ?? '—'}</td>
+                      <td className="py-2 pr-3 capitalize">
+                        {r.riskLevel ?? '—'}
+                      </td>
                       <td className="py-2 pr-3">
-                        <Badge variant={
-                          r.status === 'approved' || r.status === 'auto_approved' ? 'default'
-                          : r.status === 'pending' ? 'secondary'
-                          : r.status === 'rejected' ? 'destructive'
-                          : 'outline'
-                        }>
+                        <Badge
+                          variant={
+                            r.status === 'approved' || r.status === 'auto_approved'
+                              ? 'default'
+                              : r.status === 'pending'
+                                ? 'secondary'
+                                : r.status === 'rejected'
+                                  ? 'destructive'
+                                  : 'outline'
+                          }
+                        >
                           {r.status}
                         </Badge>
                       </td>
-                      <td className="py-2 pr-3">{r.updatedAt ? new Date(r.updatedAt).toLocaleString() : '—'}</td>
+                      <td className="py-2 pr-3">
+                        {r.updatedAt
+                          ? new Date(r.updatedAt).toLocaleString()
+                          : '—'}
+                      </td>
                       <td className="py-2 pr-0">
                         <div className="flex justify-end gap-2">
                           <Button
@@ -131,7 +166,11 @@ export default function AdminBusinessApplicationsClient({ initialRows }: { initi
                             disabled={busyId === r.id}
                             className="rounded-[10px]"
                           >
-                            {busyId === r.id ? <Loader2 className="size-4 mr-2 animate-spin" /> : <Hourglass className="size-4 mr-2" />}
+                            {busyId === r.id ? (
+                              <Loader2 className="size-4 mr-2 animate-spin" />
+                            ) : (
+                              <Hourglass className="size-4 mr-2" />
+                            )}
                             Under Review
                           </Button>
                           <Button
@@ -140,7 +179,11 @@ export default function AdminBusinessApplicationsClient({ initialRows }: { initi
                             disabled={busyId === r.id}
                             className="rounded-[10px]"
                           >
-                            {busyId === r.id ? <Loader2 className="size-4 mr-2 animate-spin" /> : <CheckCircle2 className="size-4 mr-2" />}
+                            {busyId === r.id ? (
+                              <Loader2 className="size-4 mr-2 animate-spin" />
+                            ) : (
+                              <CheckCircle2 className="size-4 mr-2" />
+                            )}
                             Approve
                           </Button>
                         </div>
@@ -150,7 +193,7 @@ export default function AdminBusinessApplicationsClient({ initialRows }: { initi
                 </tbody>
               </table>
 
-              <div className="flex justify-center mt-4">
+              <div className="mt-4 flex justify-center">
                 <Button
                   variant="ghost"
                   size="sm"

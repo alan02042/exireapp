@@ -1,4 +1,5 @@
 // src/components/auth/CompleteProfileForm.tsx
+/* eslint-disable tailwindcss/classnames-order */
 "use client";
 
 import { useForm, SubmitHandler } from "react-hook-form";

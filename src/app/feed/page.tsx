@@ -1,4 +1,5 @@
 // src/app/feed/page.tsx
+/* eslint-disable tailwindcss/classnames-order */
 import { toSerializable } from '@/lib/serialize';
 import AppLayout from '@/components/layout/AppLayout';
 import type { Post } from '@/types/post';

@@ -142,7 +142,7 @@ export function ChatModal({ isOpen, onOpenChange, chatPartner, currentUser }: Ch
               value={newMessageText}
               onChange={(e) => setNewMessageText(e.target.value)}
               placeholder="Type a message..."
-              className="resize-none flex-1"
+              className="flex-1 resize-none"
               rows={1}
               disabled={isSending}
               onKeyDown={(e) => {

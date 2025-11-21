@@ -1,7 +1,8 @@
 // src/services/user-service.ts
 'use server';
 
-import { getFirebaseAdmin, ensureAdminReady, FieldValue } from '@/lib/firebase-admin';
+import { getFirebaseAdmin, ensureAdminReady } from '@/lib/firebase-admin';
+import { FieldValue } from 'firebase-admin/firestore';
 import { revalidatePath } from 'next/cache';
 import type { UserProfile, SocialLinks } from '@/types/user';
 import { validateUserProfileUpdates } from '@/lib/validators/user-profile-validator';

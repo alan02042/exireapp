@@ -12,17 +12,27 @@ interface ImageLightboxProps {
 }
 
 export function ImageLightbox({ imageUrl, onClose }: ImageLightboxProps) {
-  // Handle clicks on the backdrop to close the modal
+  // Close when clicking backdrop or pressing Enter/Space
   const handleBackdropClick = (e: React.MouseEvent<HTMLDivElement>) => {
     if (e.target === e.currentTarget) {
       onClose();
     }
   };
 
+  const handleBackdropKey = (e: React.KeyboardEvent<HTMLDivElement>) => {
+    if (e.key === 'Enter' || e.key === ' ') {
+      onClose();
+    }
+  };
+
   return (
-    <div 
-      className="fixed inset-0 bg-black/80 flex items-center justify-center z-50 p-4"
+    <div
+      className="fixed inset-0 z-50 flex items-center justify-center bg-black/80 p-4"
       onClick={handleBackdropClick}
+      onKeyDown={handleBackdropKey}
+      role="button"
+      tabIndex={0}               // allows keyboard interaction
+      aria-label="Close image lightbox"
     >
       <div className="relative max-w-4xl max-h-[90vh]">
         <Image
@@ -30,15 +40,16 @@ export function ImageLightbox({ imageUrl, onClose }: ImageLightboxProps) {
           alt="Expanded view"
           width={1600}
           height={900}
-          className="object-contain w-full h-full"
+          className="object-contain size-full"
           style={{ maxWidth: '90vw', maxHeight: '90vh' }}
         />
       </div>
+
       <Button
         variant="ghost"
         size="xs"
         onClick={onClose}
-        className="absolute top-4 right-4 text-white hover:text-white hover:bg-white/10 rounded-full size-10"
+        className="absolute right-4 top-4 size-10 rounded-full text-white hover:bg-white/10 hover:text-white"
       >
         <X className="size-6" />
         <span className="sr-only">Close</span>

@@ -33,16 +33,41 @@ function toFireTimestamp(d: Date): FireTimestamp {
 
 function toDate(v: unknown): Date | null {
   // Firestore Timestamp (.toDate)
-  // @ts-expect-error duck-typing
-  if (v && typeof v === 'object' && typeof v.toDate === 'function') return v.toDate();
-  // {_seconds,_nanoseconds}
-  // @ts-expect-error duck-typing
-  if (v && typeof v === 'object' && typeof v._seconds === 'number') {
-    return new Date(v._seconds * 1000 + Math.floor((v._nanoseconds ?? 0) / 1e6));
+  if (
+    v &&
+    typeof v === 'object' &&
+    'toDate' in v &&
+    typeof (v as { toDate: () => Date }).toDate === 'function'
+  ) {
+    try {
+      return (v as { toDate: () => Date }).toDate();
+    } catch {
+      // fall through
+    }
   }
+
+  // {_seconds,_nanoseconds} – serialized Firestore Timestamp
+  if (v && typeof v === 'object' && '_seconds' in v && typeof (v as any)._seconds === 'number') {
+    const ts = v as { _seconds: number; _nanoseconds?: number };
+    const ms = ts._seconds * 1000 + Math.floor((ts._nanoseconds ?? 0) / 1e6);
+    return new Date(ms);
+  }
+
+  // {seconds,nanoseconds} – alternative serialized shape
+  if (v && typeof v === 'object' && 'seconds' in v && typeof (v as any).seconds === 'number') {
+    const ts = v as { seconds: number; nanoseconds?: number };
+    const ms = ts.seconds * 1000 + Math.floor((ts.nanoseconds ?? 0) / 1e6);
+    return new Date(ms);
+  }
+
   if (v instanceof Date) return v;
-  const d = new Date(v as any);
-  return isNaN(d.getTime()) ? null : d;
+
+  if (typeof v === 'string' || typeof v === 'number') {
+    const d = new Date(v);
+    return isNaN(d.getTime()) ? null : d;
+  }
+
+  return null;
 }
 
 function relative(d: Date | null) {
@@ -87,9 +112,8 @@ function InlinePost({ post }: { post: Post }) {
           </div>
         </div>
 
-        {/* Text */}
         {post.content ? (
-          <div className="text-sm leading-relaxed whitespace-pre-wrap break-words [overflow-wrap:anywhere]">
+          <div className="text-sm leading-relaxed whitespace-pre-wrap break-words">
             {post.content}
           </div>
         ) : null}
@@ -366,7 +390,7 @@ export default function PostStandalone({
       </header>
 
       {/* Body */}
-      <main className="min-h-0 overflow-y-auto px-4 sm:px-6 py-4 space-y-4">
+      <main className="min-h-0 overflow-y-auto p-4 sm:px-6 space-y-4">
         <InlinePost post={post} />
 
         <section aria-labelledby="comments-heading">

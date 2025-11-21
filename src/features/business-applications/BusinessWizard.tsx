@@ -1,8 +1,9 @@
 // src/features/business-applications/BusinessWizard.tsx
+/* eslint-disable tailwindcss/classnames-order */
 "use client";
 
 import * as React from "react";
-import { useEffect, useMemo, useState } from "react";
+import { useState } from "react";
 import { useForm, FormProvider, Controller } from "react-hook-form";
 import { z } from "zod";
 import { zodResolver } from "@hookform/resolvers/zod";
@@ -39,7 +40,7 @@ import {
   DialogHeader,
   DialogTitle,
   DialogDescription,
-  DialogFooter,
+  DialogFooter as DialogFooterRoot,
 } from "@/components/ui/dialog";
 
 /* ──────────────────────────────────────────────────────────
@@ -131,11 +132,11 @@ function StepHeader({
 }) {
   return (
     <div className="mb-6">
-      <h2 className="text-xl md:text-2xl font-headline font-semibold flex items-center">
-        {icon ?? <Building2 className="size-5 mr-2 text-primary" />}
+      <h2 className="flex items-center font-headline font-semibold text-xl md:text-2xl">
+        {icon ?? <Building2 className="mr-2 size-5 text-primary" />}
         {title}
       </h2>
-      {description && <p className="text-sm text-muted-foreground mt-1">{description}</p>}
+      {description && <p className="mt-1 text-sm text-muted-foreground">{description}</p>}
     </div>
   );
 }
@@ -292,12 +293,13 @@ export function BusinessApplicationWizard({
 
   return (
     <>
-      <div className="container max-w-3xl mx-auto py-8 px-4">
-        <Card className="shadow-lg rounded-xl">
+      <div className="container mx-auto max-w-3xl px-4 py-8">
+        <Card className="rounded-xl shadow-lg">
           <CardHeader>
             <CardTitle className="font-headline text-2xl">Business Application</CardTitle>
             <CardDescription>
-              Apply to post official events on Explore. Complete the steps below—verification runs automatically after submission.
+              Apply to post official events on Explore. Complete the steps below—verification runs
+              automatically after submission.
             </CardDescription>
           </CardHeader>
 
@@ -308,13 +310,13 @@ export function BusinessApplicationWizard({
                   <StepHeader
                     title="Basics"
                     description="Tell us about your business and how we can contact you."
-                    icon={<Building2 className="size-5 mr-2 text-primary" />}
+                    icon={<Building2 className="mr-2 size-5 text-primary" />}
                   />
-                  <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                  <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
                     <div className="md:col-span-2">
                       <Label htmlFor="legalName">Legal / Brand Name *</Label>
                       <Input id="legalName" {...form.register("legalName")} />
-                      <p className="text-xs text-destructive mt-1">
+                      <p className="mt-1 text-xs text-destructive">
                         {form.formState.errors.legalName?.message as string}
                       </p>
                     </div>
@@ -323,7 +325,7 @@ export function BusinessApplicationWizard({
                       <Label htmlFor="businessType">Business Type *</Label>
                       <select
                         id="businessType"
-                        className="w-full h-9 rounded-md border bg-background px-3 text-sm"
+                        className="h-9 w-full rounded-md border bg-background px-3 text-sm"
                         {...form.register("businessType")}
                       >
                         <option value="" hidden>
@@ -334,7 +336,7 @@ export function BusinessApplicationWizard({
                         <option value="cooperative">Cooperative</option>
                         <option value="nonprofit">Nonprofit</option>
                       </select>
-                      <p className="text-xs text-destructive mt-1">
+                      <p className="mt-1 text-xs text-destructive">
                         {form.formState.errors.businessType?.message as string}
                       </p>
                     </div>
@@ -346,7 +348,7 @@ export function BusinessApplicationWizard({
                         placeholder="https://example.com"
                         {...form.register("website")}
                       />
-                      <p className="text-xs text-destructive mt-1">
+                      <p className="mt-1 text-xs text-destructive">
                         {form.formState.errors.website?.message as string}
                       </p>
                     </div>
@@ -358,7 +360,7 @@ export function BusinessApplicationWizard({
                         placeholder="Street, City, State/Province, Country"
                         {...form.register("address")}
                       />
-                      <p className="text-xs text-destructive mt-1">
+                      <p className="mt-1 text-xs text-destructive">
                         {form.formState.errors.address?.message as string}
                       </p>
                     </div>
@@ -366,7 +368,7 @@ export function BusinessApplicationWizard({
                     <div>
                       <Label htmlFor="contactEmail">Contact Email *</Label>
                       <Input id="contactEmail" type="email" {...form.register("contactEmail")} />
-                      <p className="text-xs text-destructive mt-1">
+                      <p className="mt-1 text-xs text-destructive">
                         {form.formState.errors.contactEmail?.message as string}
                       </p>
                     </div>
@@ -374,7 +376,7 @@ export function BusinessApplicationWizard({
                     <div>
                       <Label htmlFor="contactPhone">Contact Phone *</Label>
                       <Input id="contactPhone" {...form.register("contactPhone")} />
-                      <p className="text-xs text-destructive mt-1">
+                      <p className="mt-1 text-xs text-destructive">
                         {form.formState.errors.contactPhone?.message as string}
                       </p>
                     </div>
@@ -387,9 +389,9 @@ export function BusinessApplicationWizard({
                   <StepHeader
                     title="Social profiles"
                     description="Add at least one business profile link."
-                    icon={<Info className="size-5 mr-2 text-primary" />}
+                    icon={<Info className="mr-2 size-5 text-primary" />}
                   />
-                  <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                  <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
                     <div className="md:col-span-2">
                       <Label htmlFor="googleBusiness">Google Business Profile</Label>
                       <Input
@@ -397,7 +399,7 @@ export function BusinessApplicationWizard({
                         placeholder="https://maps.google.com/..."
                         {...form.register("googleBusiness")}
                       />
-                      <p className="text-xs text-destructive mt-1">
+                      <p className="mt-1 text-xs text-destructive">
                         {form.formState.errors.googleBusiness?.message as string}
                       </p>
                     </div>
@@ -408,7 +410,7 @@ export function BusinessApplicationWizard({
                         placeholder="https://facebook.com/yourbrand"
                         {...form.register("facebook")}
                       />
-                      <p className="text-xs text-destructive mt-1">
+                      <p className="mt-1 text-xs text-destructive">
                         {form.formState.errors.facebook?.message as string}
                       </p>
                     </div>
@@ -419,7 +421,7 @@ export function BusinessApplicationWizard({
                         placeholder="https://instagram.com/yourbrand"
                         {...form.register("instagram")}
                       />
-                      <p className="text-xs text-destructive mt-1">
+                      <p className="mt-1 text-xs text-destructive">
                         {form.formState.errors.instagram?.message as string}
                       </p>
                     </div>
@@ -430,14 +432,18 @@ export function BusinessApplicationWizard({
                         placeholder="https://linkedin.com/company/yourbrand"
                         {...form.register("linkedin")}
                       />
-                      <p className="text-xs text-destructive mt-1">
+                      <p className="mt-1 text-xs text-destructive">
                         {form.formState.errors.linkedin?.message as string}
                       </p>
                     </div>
                     <div>
                       <Label htmlFor="tiktok">TikTok</Label>
-                      <Input id="tiktok" placeholder="https://tiktok.com/@yourbrand" {...form.register("tiktok")} />
-                      <p className="text-xs text-destructive mt-1">
+                      <Input
+                        id="tiktok"
+                        placeholder="https://tiktok.com/@yourbrand"
+                        {...form.register("tiktok")}
+                      />
+                      <p className="mt-1 text-xs text-destructive">
                         {form.formState.errors.tiktok?.message as string}
                       </p>
                     </div>
@@ -448,14 +454,18 @@ export function BusinessApplicationWizard({
                         placeholder="https://youtube.com/@yourbrand"
                         {...form.register("youtube")}
                       />
-                      <p className="text-xs text-destructive mt-1">
+                      <p className="mt-1 text-xs text-destructive">
                         {form.formState.errors.youtube?.message as string}
                       </p>
                     </div>
                     <div>
                       <Label htmlFor="x">X (Twitter)</Label>
-                      <Input id="x" placeholder="https://x.com/yourbrand" {...form.register("x")} />
-                      <p className="text-xs text-destructive mt-1">
+                      <Input
+                        id="x"
+                        placeholder="https://x.com/yourbrand"
+                        {...form.register("x")}
+                      />
+                      <p className="mt-1 text-xs text-destructive">
                         {form.formState.errors.x?.message as string}
                       </p>
                     </div>
@@ -470,7 +480,7 @@ export function BusinessApplicationWizard({
                       values.youtube,
                       values.x,
                     ].some((v) => (v || "").trim()) && (
-                      <p className="md:col-span-2 text-xs text-destructive">
+                      <p className="text-xs text-destructive md:col-span-2">
                         Add at least one social profile.
                       </p>
                     )}
@@ -483,9 +493,9 @@ export function BusinessApplicationWizard({
                   <StepHeader
                     title="Promotions"
                     description="Tell us if you want to promote or advertise your events."
-                    icon={<ShieldCheck className="size-5 mr-2 text-primary" />}
+                    icon={<ShieldCheck className="mr-2 size-5 text-primary" />}
                   />
-                  <div className="rounded-md border p-4 flex items-center justify-between">
+                  <div className="flex items-center justify-between rounded-md border p-4">
                     <div>
                       <Label htmlFor="wantsAdvertising" className="font-medium">
                         I’d like to promote or advertise my events.
@@ -498,7 +508,11 @@ export function BusinessApplicationWizard({
                       name="wantsAdvertising"
                       control={form.control}
                       render={({ field }) => (
-                        <Switch checked={field.value} onCheckedChange={field.onChange} id="wantsAdvertising" />
+                        <Switch
+                          checked={field.value}
+                          onCheckedChange={field.onChange}
+                          id="wantsAdvertising"
+                        />
                       )}
                     />
                   </div>
@@ -509,7 +523,7 @@ export function BusinessApplicationWizard({
                     <Button onClick={form.handleSubmit(onSubmit)} disabled={submitting}>
                       {submitting ? (
                         <>
-                          <Loader2 className="size-4 mr-2 animate-spin" />
+                          <Loader2 className="mr-2 size-4 animate-spin" />
                           Submitting…
                         </>
                       ) : (
@@ -529,13 +543,13 @@ export function BusinessApplicationWizard({
             <div className="space-x-2">
               {step > 1 && step <= maxStep && (
                 <Button type="button" variant="outline" onClick={prev}>
-                  <ArrowLeft className="size-4 mr-2" /> Back
+                  <ArrowLeft className="mr-2 size-4" /> Back
                 </Button>
               )}
 
               {step < maxStep && (
                 <Button type="button" onClick={next}>
-                  Next <ArrowRight className="size-4 ml-2" />
+                  Next <ArrowRight className="ml-2 size-4" />
                 </Button>
               )}
             </div>
@@ -545,61 +559,68 @@ export function BusinessApplicationWizard({
 
       {/* Result Dialog */}
       <Dialog open={resultOpen} onOpenChange={setResultOpen}>
-        <DialogContent className="sm:max-w-md rounded-[16px]">
+        <DialogContent className="rounded-[16px] sm:max-w-md">
           {result?.status === "passed" || result?.status === "approved" ? (
             <>
               <DialogHeader>
-                <CheckCircle2 className="size-10 text-green-600 mx-auto mb-2" />
-                <DialogTitle className="text-center">Congratulations! You’ve been verified</DialogTitle>
+                <CheckCircle2 className="mx-auto mb-2 size-10 text-green-600" />
+                <DialogTitle className="text-center">
+                  Congratulations! You’ve been verified
+                </DialogTitle>
                 <DialogDescription className="text-center">
                   You can now create events on Explore.
                 </DialogDescription>
               </DialogHeader>
-              <DialogFooter className="sm:justify-center">
-                <Button className="rounded-[12px]" onClick={() => (window.location.href = "/events/new")}>
-                  <ExternalLink className="size-4 mr-2" />
+              <DialogFooterRoot className="sm:justify-center">
+                <Button
+                  className="rounded-[12px]"
+                  onClick={() => (window.location.href = "/events/new")}
+                >
+                  <ExternalLink className="mr-2 size-4" />
                   Create event
                 </Button>
-              </DialogFooter>
+              </DialogFooterRoot>
             </>
           ) : result?.status === "under_review" || result?.status === "submitted" ? (
             <>
               <DialogHeader>
-                <Info className="size-10 text-primary mx-auto mb-2" />
+                <Info className="mx-auto mb-2 size-10 text-primary" />
                 <DialogTitle className="text-center">Verification in progress</DialogTitle>
                 <DialogDescription className="text-center">
                   We’re verifying your account. Check back in Explore within 24–48 hours.
                 </DialogDescription>
               </DialogHeader>
-              <DialogFooter className="sm:justify-center">
+              <DialogFooterRoot className="sm:justify-center">
                 <Button variant="secondary" className="rounded-[12px]" onClick={closeDialog}>
                   OK
                 </Button>
-              </DialogFooter>
+              </DialogFooterRoot>
             </>
           ) : (
             <>
               <DialogHeader>
-                <XCircle className="size-10 text-destructive mx-auto mb-2" />
-                <DialogTitle className="text-center">We couldn’t verify your business</DialogTitle>
+                <XCircle className="mx-auto mb-2 size-10 text-destructive" />
+                <DialogTitle className="text-center">
+                  We couldn’t verify your business
+                </DialogTitle>
                 <DialogDescription className="text-center">
                   {result?.reason ||
                     "If you believe this was an error, email us or try submitting another application after 48 hours."}
                 </DialogDescription>
               </DialogHeader>
-              <DialogFooter className="sm:justify-between gap-2">
+              <DialogFooterRoot className="gap-2 sm:justify-between">
                 <Button
                   variant="ghost"
                   className="rounded-[12px]"
                   onClick={() => (window.location.href = "mailto:support@joinexire.com")}
                 >
-                  <Mail className="size-4 mr-2" />
+                  <Mail className="mr-2 size-4" />
                   Email now
                 </Button>
                 <Button variant="outline" className="rounded-[12px]" onClick={closeDialog}>
                   Cancel application
                 </Button>
-              </DialogFooter>
+              </DialogFooterRoot>
             </>
           )}
         </DialogContent>

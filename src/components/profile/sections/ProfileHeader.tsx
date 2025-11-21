@@ -5,7 +5,6 @@ import { cn } from '@/lib/utils';
 import { UserAvatar } from '@/components/ui/UserAvatar';
 import { VerifiedBadge } from '@/components/profile/VerifiedBadge';
 import { MapPin } from 'lucide-react';
-import { Icons } from '@/components/ui/icons';
 import { formatCompactNumber } from '@/lib/formatters/profile';
 
 export type ProfileType = 'business' | 'personal';
@@ -61,7 +60,6 @@ export function ProfileHeader({
   bio,
   city,
   state,
-  socialLinks,
   className,
 }: ProfileHeaderProps) {
   // follower pill text

@@ -48,22 +48,35 @@ const safeString = (v?: string | null) => (typeof v === 'string' ? v : '');
 const normalizeHandle = (h?: string | null) => safeString(h).replace(/^@+/, '').trim();
 
 function toDate(v: unknown): Date | null {
+  const anyV = v as any;
+
   // Firestore Timestamp (.toDate)
-  // @ts-expect-error duck-typing
-  if (v && typeof v === 'object' && typeof v.toDate === 'function') return v.toDate();
+  if (anyV && typeof anyV === 'object' && typeof anyV.toDate === 'function') {
+    return anyV.toDate();
+  }
+
   // {_seconds,_nanoseconds}
-  // @ts-expect-error duck-typing
-  if (v && typeof v === 'object' && typeof v._seconds === 'number') {
-    return new Date(v._seconds * 1000 + Math.floor((v._nanoseconds ?? 0) / 1e6));
+  if (anyV && typeof anyV === 'object' && typeof anyV._seconds === 'number') {
+    const ms =
+      anyV._seconds * 1000 + Math.floor((anyV._nanoseconds ?? 0) / 1e6);
+    return new Date(ms);
   }
+
   // {seconds,nanoseconds}
-  // @ts-expect-error duck-typing
-  if (v && typeof v === 'object' && typeof v.seconds === 'number') {
-    return new Date(v.seconds * 1000 + Math.floor((v.nanoseconds ?? 0) / 1e6));
+  if (anyV && typeof anyV === 'object' && typeof anyV.seconds === 'number') {
+    const ms =
+      anyV.seconds * 1000 + Math.floor((anyV.nanoseconds ?? 0) / 1e6);
+    return new Date(ms);
   }
+
   if (v instanceof Date) return v;
-  const d = new Date(v as any);
-  return isNaN(d.getTime()) ? null : d;
+
+  if (typeof v === 'string' || typeof v === 'number') {
+    const d = new Date(v);
+    return isNaN(d.getTime()) ? null : d;
+  }
+
+  return null;
 }
 
 function toFireTimestamp(d: Date): FireTimestamp {
@@ -115,7 +128,7 @@ function InlinePost({
 
         {/* Text */}
         {post.content ? (
-          <div className="text-sm leading-relaxed whitespace-pre-wrap break-words [overflow-wrap:anywhere]">
+          <div className="text-sm leading-relaxed whitespace-pre-wrap break-words">
             {post.content}
           </div>
         ) : null}
@@ -262,7 +275,7 @@ export function PostDetailModal({
         <DialogTitle className="sr-only">Post details</DialogTitle>
 
         {/* Body */}
-        <div className="min-h-0 overflow-y-auto px-4 sm:px-6 py-4 space-y-6">
+        <div className="min-h-0 overflow-y-auto p-4 sm:px-6 space-y-6">
           {/* Render the post inline with optional follow button on the right */}
           <InlinePost
             post={post}

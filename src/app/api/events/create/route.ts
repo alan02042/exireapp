@@ -3,7 +3,8 @@ import type { Claims as AuthClaims } from '@/lib/auth-claims';
 import { canPostEvents, canCreateSponsored } from '@/lib/auth-claims';
 import { NextRequest, NextResponse } from 'next/server';
 import { z } from 'zod';
-import { getFirebaseAdmin, ensureAdminReady, FieldValue } from '@/lib/firebase-admin';
+import { getFirebaseAdmin, ensureAdminReady } from '@/lib/firebase-admin';
+import { FieldValue } from 'firebase-admin/firestore';
 import { getUserProfile } from '@/services/user-service';
 import { moderateText } from '@/services/content-service';
 

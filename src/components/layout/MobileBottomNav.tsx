@@ -21,7 +21,7 @@ export function MobileBottomNav() {
   // Active checks
   const isHome = pathname === '/' || pathname.startsWith('/feed',);
   const isGroups = pathname.startsWith('/squads') || pathname.startsWith('/ventures');
-  const isMessages = pathname.startsWith('/messages')
+  const isMessages = pathname.startsWith('/messages');
   const isManage = pathname.startsWith('/manage');
 
   // Composer state from query param
@@ -94,10 +94,10 @@ export function MobileBottomNav() {
           <Link
             href="/messages"
             aria-label="Messages"
-            aria-current={isGroups ? 'page' : undefined}
-            className={clsx(base, isGroups ? ACTIVE : INACTIVE)}
+            aria-current={isMessages ? 'page' : undefined}
+            className={clsx(base, isMessages ? ACTIVE : INACTIVE)}
           >
-            <MessageCircleHeart size={ICON} strokeWidth={isGroups ? STROKE_ACTIVE : STROKE_INACTIVE} />
+            <MessageCircleHeart size={ICON} strokeWidth={isMessages ? STROKE_ACTIVE : STROKE_INACTIVE} />
             <span className="sr-only">Messages</span>
           </Link>
 

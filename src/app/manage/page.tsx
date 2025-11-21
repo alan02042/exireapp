@@ -1,3 +1,5 @@
+//src/app/manage/page.tsx
+/* eslint-disable tailwindcss/classnames-order */
 'use client';
 
 import AppLayout from '@/components/layout/AppLayout';

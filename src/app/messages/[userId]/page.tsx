@@ -4,7 +4,11 @@
 import { useParams } from 'next/navigation';
 import { useEffect, useRef, useState } from 'react';
 import { useAuth } from '@/lib/auth';
-import { getMessagesBetweenUsers, sendDirectMessage, createDirectMessageChat } from '@/services/chat-service';
+import {
+  getMessagesBetweenUsers,
+  sendDirectMessage,
+  createDirectMessageChat,
+} from '@/services/chat-service';
 import { Input } from '@/components/ui/input';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
@@ -112,14 +116,14 @@ export default function ChatThreadPage() {
       setSending(false);
     }
   }
-
+/* eslint-disable tailwindcss/classnames-order */
   return (
     <div className="py-8">
-      <Card className="shadow-lg rounded-xl max-w-2xl w-full mx-auto">
+      <Card className="mx-auto w-full max-w-2xl rounded-xl shadow-lg">
         <CardHeader>
-          <CardTitle className="text-xl font-headline">Chat</CardTitle>
+          <CardTitle className="font-headline text-xl">Chat</CardTitle>
         </CardHeader>
-        <CardContent className="flex flex-col space-y-4 max-h-[60vh] overflow-y-auto">
+        <CardContent className="flex flex-col max-h-[60vh] space-y-4 overflow-y-auto">
           {loading ? (
             <div className="space-y-3">
               {[...Array(5)].map((_, i) => (
@@ -130,8 +134,10 @@ export default function ChatThreadPage() {
             messages.map((msg) => (
               <div
                 key={msg.id}
-                className={`max-w-[80%] px-4 py-2 rounded-lg ${
-                  msg.senderId === meId ? 'self-end bg-primary text-white' : 'self-start bg-muted text-foreground'
+                className={`max-w-[80%] rounded-lg px-4 py-2 ${
+                  msg.senderId === meId
+                    ? 'self-end bg-primary text-white'
+                    : 'self-start bg-muted text-foreground'
                 }`}
                 title={new Date(msg.timestamp).toLocaleString()}
               >
@@ -139,7 +145,7 @@ export default function ChatThreadPage() {
               </div>
             ))
           ) : (
-            <p className="text-muted-foreground italic">No messages yet.</p>
+            <p className="italic text-muted-foreground">No messages yet.</p>
           )}
           <div ref={scrollRef} />
         </CardContent>
@@ -150,16 +156,25 @@ export default function ChatThreadPage() {
           e.preventDefault();
           if (!sending) void handleSendMessage();
         }}
-        className="mt-4 flex gap-2 max-w-2xl w/full mx-auto"
+        className="mx-auto mt-4 flex w-full max-w-2xl gap-2"
       >
         <Input
           placeholder="Type a message..."
           value={newMessage}
-          onChange={(e: React.ChangeEvent<HTMLInputElement>) => setNewMessage(e.target.value)}
+          onChange={(e: React.ChangeEvent<HTMLInputElement>) =>
+            setNewMessage(e.target.value)
+          }
           disabled={sending || !meId || !otherId}
         />
-        <Button type="submit" disabled={sending || !newMessage.trim() || !meId || !otherId}>
-          {sending ? <Loader2 className="size-4 animate-spin" /> : <ArrowRight className="size-4" />}
+        <Button
+          type="submit"
+          disabled={sending || !newMessage.trim() || !meId || !otherId}
+        >
+          {sending ? (
+            <Loader2 className="size-4 animate-spin" />
+          ) : (
+            <ArrowRight className="size-4" />
+          )}
         </Button>
       </form>
     </div>

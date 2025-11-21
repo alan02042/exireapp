@@ -23,10 +23,8 @@ function DialogSheet({
     <Dialog open={open} onOpenChange={onOpenChange}>
       <DialogContent
         className={cn(
-          // MOBILE: full-bleed sheet
           'fixed inset-0 m-0 h-svh w-svw max-w-none rounded-none bg-background p-0',
           'grid grid-rows-[auto,1fr] translate-x-0 translate-y-0',
-          // DESKTOP: centered dialog
           'sm:static sm:inset-auto sm:size-auto sm:max-w-2xl sm:rounded-xl sm:shadow-lg',
           'sm:top-1/2 sm:left-1/2 sm:-translate-x-1/2 sm:-translate-y-1/2'
         )}

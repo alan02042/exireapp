@@ -1,4 +1,5 @@
 // src/components/comments/CommentsSheet.tsx
+/* eslint-disable tailwindcss/classnames-order */
 'use client';
 
 import * as React from 'react';
@@ -18,7 +19,7 @@ import { UserAvatar } from '@/components/ui/UserAvatar';
 import { Comment as CommentRow } from '@/components/feed/Comment';
 import {
   createComment,
-  createReply,          // wraps createComment
+  createReply, // wraps createComment
   fetchCommentsForPost,
   updateComment,
   deleteComment,
@@ -139,14 +140,14 @@ export default function CommentsSheet({
       // Update counts wherever the parent might live
       setComments((list) =>
         list.map((x) =>
-          x.id === parentId ? { ...x, repliesCount: rows.length, replyCount: rows.length } : x
-        )
+          x.id === parentId ? { ...x, repliesCount: rows.length, replyCount: rows.length } : x,
+        ),
       );
       setRepliesByParent((m) => {
         const copy = { ...m };
         for (const key of Object.keys(copy)) {
           copy[key] = copy[key].map((x) =>
-            x.id === parentId ? { ...x, repliesCount: rows.length, replyCount: rows.length } : x
+            x.id === parentId ? { ...x, repliesCount: rows.length, replyCount: rows.length } : x,
           );
         }
         return copy;
@@ -190,7 +191,7 @@ export default function CommentsSheet({
         setRepliesByParent((m) => ({
           ...m,
           [c.parentId!]: (m[c.parentId!] ?? []).map((x) =>
-            x.id === c.id ? { ...x, text: trimmed } : x
+            x.id === c.id ? { ...x, text: trimmed } : x,
           ),
         }));
       }
@@ -225,11 +226,17 @@ export default function CommentsSheet({
           x.id === c.parentId
             ? {
                 ...x,
-                repliesCount: Math.max(0, ((x as any).repliesCount ?? (x as any).replyCount ?? 0) - 1),
-                replyCount: Math.max(0, ((x as any).replyCount ?? (x as any).repliesCount ?? 0) - 1),
+                repliesCount: Math.max(
+                  0,
+                  ((x as any).repliesCount ?? (x as any).replyCount ?? 0) - 1,
+                ),
+                replyCount: Math.max(
+                  0,
+                  ((x as any).replyCount ?? (x as any).repliesCount ?? 0) - 1,
+                ),
               }
-            : x
-        )
+            : x,
+        ),
       );
     } else {
       setComments((list) => list.filter((x) => x.id !== c.id));
@@ -285,7 +292,7 @@ export default function CommentsSheet({
           postId,
           replyTo.id,
           value,
-          replyToUserOverride ?? replyTo.authorId ?? null
+          replyToUserOverride ?? replyTo.authorId ?? null,
         );
 
         // bump parent counters locally in both places where it might live
@@ -296,15 +303,15 @@ export default function CommentsSheet({
                   ...c,
                   repliesCount: Math.max(
                     0,
-                    ((c as any).repliesCount ?? (c as any).replyCount ?? 0) + 1
+                    ((c as any).repliesCount ?? (c as any).replyCount ?? 0) + 1,
                   ),
                   replyCount: Math.max(
                     0,
-                    ((c as any).replyCount ?? (c as any).repliesCount ?? 0) + 1
+                    ((c as any).replyCount ?? (c as any).repliesCount ?? 0) + 1,
                   ),
                 }
-              : c
-          )
+              : c,
+          ),
         );
         setRepliesByParent((m) => {
           const copy = { ...m };
@@ -315,14 +322,14 @@ export default function CommentsSheet({
                     ...c,
                     repliesCount: Math.max(
                       0,
-                      ((c as any).repliesCount ?? (c as any).replyCount ?? 0) + 1
+                      ((c as any).repliesCount ?? (c as any).replyCount ?? 0) + 1,
                     ),
                     replyCount: Math.max(
                       0,
-                      ((c as any).replyCount ?? (c as any).repliesCount ?? 0) + 1
+                      ((c as any).replyCount ?? (c as any).repliesCount ?? 0) + 1,
                     ),
                   }
-                : c
+                : c,
             );
           }
           return copy;
@@ -378,7 +385,9 @@ export default function CommentsSheet({
       const { id: realId } = await createComment(postId, { text: value });
 
       if (alive.current) {
-        setComments((c) => c.map((it) => (it.id === optimisticId ? { ...it, id: realId } : it)));
+        setComments((c) =>
+          c.map((it) => (it.id === optimisticId ? { ...it, id: realId } : it)),
+        );
         onCommentAdded?.({ ...optimistic, id: realId });
       }
     } catch (e) {
@@ -405,17 +414,17 @@ export default function CommentsSheet({
         key={postId}
         id={`comments-sheet-${postId}`}
         className={cn(
-          'p-0 fixed inset-0 m-0 bg-background w-svw h-svh max-w-none rounded-none',
-          'translate-x-0 translate-y-0 grid grid-rows-[auto,1fr,auto]',
+          'fixed inset-0 m-0 h-svh w-svw max-w-none rounded-none bg-background p-0',
+          'grid grid-rows-[auto,1fr,auto] translate-x-0 translate-y-0',
           'sm:inset-auto sm:left-1/2 sm:top-1/2 sm:-translate-x-1/2 sm:-translate-y-1/2',
           'sm:rounded-xl sm:border sm:shadow-lg',
-          'sm:w-[min(90vw,720px)] sm:h-[min(85vh,680px)] md:w-[min(90vw,840px)] md:h-[min(85vh,720px)]'
+          'sm:h-[min(85vh,680px)] sm:w-[min(90vw,720px)] md:h-[min(85vh,720px)] md:w-[min(90vw,840px)]',
         )}
         style={{ height: '100dvh' }}
       >
         <DialogTitle className="sr-only">Comments</DialogTitle>
 
-        <DialogHeader className="sticky top-0 z-10 bg-background border-b">
+        <DialogHeader className="sticky top-0 z-10 border-b bg-background">
           <div className="flex items-center justify-center py-2">
             <div className="h-1.5 w-12 rounded-full bg-muted" aria-hidden />
           </div>
@@ -423,7 +432,7 @@ export default function CommentsSheet({
             <DialogClose asChild>
               <button
                 type="button"
-                className="sm:hidden -ml-2 p-2 rounded-md hover:bg-muted"
+                className="sm:hidden -ml-2 rounded-md p-2 hover:bg-muted"
                 aria-label="Close comments"
               >
                 <ChevronDown className="size-5" />
@@ -436,7 +445,11 @@ export default function CommentsSheet({
           </div>
         </DialogHeader>
 
-        <div className="min-h-0 overflow-y-auto px-4 py-3 space-y-4" role="list" aria-live="polite">
+        <div
+          className="min-h-0 overflow-y-auto space-y-4 px-4 py-3"
+          role="list"
+          aria-live="polite"
+        >
           {comments.length === 0 ? (
             <p className="text-sm text-muted-foreground">Be the first to comment.</p>
           ) : (
@@ -466,7 +479,7 @@ export default function CommentsSheet({
 
                 {/* Depth 1 replies */}
                 {openParents[c.id] && (
-                  <div className="mt-2 ml-2 space-y-3" role="list">
+                  <div className="ml-2 mt-2 space-y-3" role="list">
                     {loadingReplies[c.id] && !repliesByParent[c.id] ? (
                       <p className="text-xs text-muted-foreground">Loading replies…</p>
                     ) : (repliesByParent[c.id] ?? []).length === 0 ? (
@@ -490,7 +503,9 @@ export default function CommentsSheet({
                             }}
                             onViewReplies={() => toggleReplies(r)}
                             repliesOpen={!!openParents[r.id]}
-                            replyCountOverride={(repliesByParent[r.id] ?? null)?.length}
+                            replyCountOverride={
+                              (repliesByParent[r.id] ?? null)?.length
+                            }
                             onEdit={handleEditStart}
                             onDelete={handleDelete}
                             isEditing={editingId === r.id}
@@ -503,11 +518,15 @@ export default function CommentsSheet({
 
                           {/* Depth 2 replies (flat under the same level-1 parent) */}
                           {openParents[r.id] && (
-                            <div className="mt-2 ml-2 space-y-3" role="list">
+                            <div className="ml-2 mt-2 space-y-3" role="list">
                               {loadingReplies[r.id] && !repliesByParent[r.id] ? (
-                                <p className="text-xs text-muted-foreground">Loading replies…</p>
+                                <p className="text-xs text-muted-foreground">
+                                  Loading replies…
+                                </p>
                               ) : (repliesByParent[r.id] ?? []).length === 0 ? (
-                                <p className="text-xs text-muted-foreground">No replies yet.</p>
+                                <p className="text-xs text-muted-foreground">
+                                  No replies yet.
+                                </p>
                               ) : (
                                 (repliesByParent[r.id] ?? []).map((rr) => (
                                   <CommentRow
@@ -519,14 +538,21 @@ export default function CommentsSheet({
                                       // but address/notify rr.authorId.
                                       setReplyTo(r);
                                       setReplyToUserOverride(rr.authorId ?? null);
-                                      setTimeout(() => inputRef.current?.focus(), 0);
+                                      setTimeout(
+                                        () => inputRef.current?.focus(),
+                                        0,
+                                      );
                                     }}
                                     onEdit={handleEditStart}
                                     onDelete={handleDelete}
                                     isEditing={editingId === rr.id}
-                                    draftText={editingId === rr.id ? editText : undefined}
+                                    draftText={
+                                      editingId === rr.id ? editText : undefined
+                                    }
                                     onChangeDraft={setEditText}
-                                    onSaveEdit={(cm) => handleEditSave(cm, editText)}
+                                    onSaveEdit={(cm) =>
+                                      handleEditSave(cm, editText)
+                                    }
                                     onCancelEdit={handleEditCancel}
                                     editBusy={editBusy}
                                   />
@@ -558,16 +584,18 @@ export default function CommentsSheet({
                 <UserAvatar user={currentUser} />
                 <div className="flex-1">
                   {replyTo && (
-                    <div className="text-xs text-muted-foreground mb-1 flex items-center justify-between">
+                    <div className="mb-1 flex items-center justify-between text-xs text-muted-foreground">
                       <span>
                         Replying to{' '}
                         {replyToUserOverride
                           ? // try to resolve the override’s name from what we have
                             (Object.values(repliesByParent)
                               .flat()
-                              .find((x) => x.authorId === replyToUserOverride)?.author?.name ??
-                              comments.find((x) => x.authorId === replyToUserOverride)?.author
-                                ?.name ??
+                              .find((x) => x.authorId === replyToUserOverride)
+                              ?.author?.name ??
+                              comments.find(
+                                (x) => x.authorId === replyToUserOverride,
+                              )?.author?.name ??
                               replyTo.author?.name ??
                               'user')
                           : replyTo.author?.name ?? 'user'}
@@ -588,10 +616,14 @@ export default function CommentsSheet({
                     <Input
                       ref={inputRef}
                       value={text}
-                      onChange={(e: React.ChangeEvent<HTMLInputElement>) => setText(e.target.value)}
+                      onChange={(
+                        e: React.ChangeEvent<HTMLInputElement>,
+                      ) => setText(e.target.value)}
                       onCompositionStart={() => setIsComposing(true)}
                       onCompositionEnd={() => setIsComposing(false)}
-                      onKeyDown={(e: React.KeyboardEvent<HTMLInputElement>) => {
+                      onKeyDown={(
+                        e: React.KeyboardEvent<HTMLInputElement>,
+                      ) => {
                         if (e.key === 'Escape' && replyTo) {
                           e.preventDefault();
                           setReplyTo(null);
@@ -609,8 +641,14 @@ export default function CommentsSheet({
                       disabled={!text.trim() || pending}
                       aria-disabled={!text.trim() || pending}
                     >
-                      {pending ? <Loader2 className="size-4 animate-spin" /> : <Send className="size-4" />}
-                      <span className="sr-only">Post {replyTo ? 'reply' : 'comment'}</span>
+                      {pending ? (
+                        <Loader2 className="size-4 animate-spin" />
+                      ) : (
+                        <Send className="size-4" />
+                      )}
+                      <span className="sr-only">
+                        Post {replyTo ? 'reply' : 'comment'}
+                      </span>
                     </Button>
                   </div>
                 </div>
@@ -618,8 +656,12 @@ export default function CommentsSheet({
             </form>
           ) : (
             <div className="flex items-center justify-between gap-3">
-              <p className="text-sm text-muted-foreground">Sign in to add a comment.</p>
-              <Button size="sm" onClick={() => onOpenChange(false)}>Close</Button>
+              <p className="text-sm text-muted-foreground">
+                Sign in to add a comment.
+              </p>
+              <Button size="sm" onClick={() => onOpenChange(false)}>
+                Close
+              </Button>
             </div>
           )}
         </div>

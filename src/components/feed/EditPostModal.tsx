@@ -115,7 +115,6 @@ export function EditPostModal({ isOpen, onOpenChange, post, onPostUpdated }: Edi
           setIsUploading(true);
           try {
             const arrayBuffer = await imageFile.arrayBuffer();
-            const fileData = Array.from(new Uint8Array(arrayBuffer));
 
             const uploadedUrl = await uploadImage({
               fileData: arrayBuffer,                                      // ✅ pass ArrayBuffer

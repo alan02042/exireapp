@@ -1,7 +1,8 @@
 // src/services/settings-service.ts
 'use server';
 
-import { getFirebaseAdmin, FieldValue } from '@/lib/firebase-admin';
+import { getFirebaseAdmin } from '@/lib/firebase-admin';
+import { FieldValue } from 'firebase-admin/firestore';
 import { revalidatePath } from 'next/cache';
 
 export interface NotificationSettings {

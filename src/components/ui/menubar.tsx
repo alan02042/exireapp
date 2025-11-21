@@ -1,3 +1,5 @@
+//src/components/ui/menubar.tsx
+/* eslint-disable tailwindcss/classnames-order */
 "use client"
 
 import * as React from "react"

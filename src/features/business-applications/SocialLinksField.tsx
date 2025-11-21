@@ -1,56 +1,85 @@
 // src/features/business-applications/SocialLinksField.tsx
-"use client";
+/* eslint-disable tailwindcss/classnames-order */
+'use client';
 
-import * as React from "react";
-import { useMemo } from "react";
+import * as React from 'react';
+import { useMemo } from 'react';
 import {
   useFieldArray,
   Controller,
   useFormContext,
   type Control,
   type FieldValues,
-} from "react-hook-form";
-import { Input } from "@/components/ui/input";
-import { Label } from "@/components/ui/label";
-import { Button } from "@/components/ui/button";
-import { cn } from "@/lib/utils";
+} from 'react-hook-form';
+import { Input } from '@/components/ui/input';
+import { Label } from '@/components/ui/label';
+import { Button } from '@/components/ui/button';
+import { cn } from '@/lib/utils';
 import {
   Select,
   SelectTrigger,
   SelectContent,
   SelectItem,
   SelectValue,
-} from "@/components/ui/select";
-import { Trash2, Plus, Link as LinkIcon } from "lucide-react";
+} from '@/components/ui/select';
+import { Trash2, Plus, Link as LinkIcon } from 'lucide-react';
 
 export type SocialType =
-  | "google"
-  | "facebook"
-  | "instagram"
-  | "linkedin"
-  | "tiktok"
-  | "youtube"
-  | "x";
+  | 'google'
+  | 'facebook'
+  | 'instagram'
+  | 'linkedin'
+  | 'tiktok'
+  | 'youtube'
+  | 'x';
 
 export type SocialLinkRow = { type: SocialType; url: string };
 
 type Option = { value: SocialType; label: string; placeholder?: string };
 
 const DEFAULT_OPTIONS: Option[] = [
-  { value: "google", label: "Google Business Profile", placeholder: "https://maps.google.com/..." },
-  { value: "facebook", label: "Facebook", placeholder: "https://facebook.com/yourbrand" },
-  { value: "instagram", label: "Instagram", placeholder: "https://instagram.com/yourbrand" },
-  { value: "linkedin", label: "LinkedIn", placeholder: "https://linkedin.com/company/yourbrand" },
-  { value: "tiktok", label: "TikTok", placeholder: "https://tiktok.com/@yourbrand" },
-  { value: "youtube", label: "YouTube", placeholder: "https://youtube.com/@yourbrand" },
-  { value: "x", label: "X (Twitter)", placeholder: "https://x.com/yourbrand" },
+  {
+    value: 'google',
+    label: 'Google Business Profile',
+    placeholder: 'https://maps.google.com/...',
+  },
+  {
+    value: 'facebook',
+    label: 'Facebook',
+    placeholder: 'https://facebook.com/yourbrand',
+  },
+  {
+    value: 'instagram',
+    label: 'Instagram',
+    placeholder: 'https://instagram.com/yourbrand',
+  },
+  {
+    value: 'linkedin',
+    label: 'LinkedIn',
+    placeholder: 'https://linkedin.com/company/yourbrand',
+  },
+  {
+    value: 'tiktok',
+    label: 'TikTok',
+    placeholder: 'https://tiktok.com/@yourbrand',
+  },
+  {
+    value: 'youtube',
+    label: 'YouTube',
+    placeholder: 'https://youtube.com/@yourbrand',
+  },
+  {
+    value: 'x',
+    label: 'X (Twitter)',
+    placeholder: 'https://x.com/yourbrand',
+  },
 ];
 
 function httpsify(v?: string) {
-  if (!v) return "";
+  if (!v) return '';
   const s = v.trim();
-  if (!s) return "";
-  if (s.startsWith("http://") || s.startsWith("https://")) return s;
+  if (!s) return '';
+  if (s.startsWith('http://') || s.startsWith('https://')) return s;
   return `https://${s}`;
 }
 
@@ -59,7 +88,7 @@ function isUrlish(v?: string) {
   const s = v.trim();
   if (!s) return true;
   try {
-    const u = new URL(s.startsWith("http") ? s : `https://${s}`);
+    const u = new URL(s.startsWith('http') ? s : `https://${s}`);
     return !!u.host && !!u.protocol;
   } catch {
     return false;
@@ -87,15 +116,16 @@ export type SocialLinksFieldProps<T extends FieldValues = any> = {
 
 export function SocialLinksField<T extends FieldValues>({
   control: controlProp,
-  name = "socials",
-  label = "Social profiles",
-  description = "Add links to your business profiles. Include at least one.",
+  name = 'socials',
+  label = 'Social profiles',
+  description = 'Add links to your business profiles. Include at least one.',
   maxRows = 7,
   options = DEFAULT_OPTIONS,
   preventDuplicates = true,
   className,
 }: SocialLinksFieldProps<T>) {
-  const { control: ctxControl, formState, setError, clearErrors, getValues } = useFormContext<T>();
+  const { control: ctxControl, formState, setError, clearErrors, getValues } =
+    useFormContext<T>();
   const control = controlProp ?? ctxControl;
 
   const { fields, append, remove, update } = useFieldArray({
@@ -107,7 +137,7 @@ export function SocialLinksField<T extends FieldValues>({
   const usedTypes = useMemo(() => {
     const vals: SocialLinkRow[] = (getValues(name as any) as any) || [];
     return new Set(vals?.map((v) => v?.type).filter(Boolean));
-  }, [getValues, fields, name]);
+  }, [getValues, name]);
 
   const canAdd = fields.length < maxRows;
 
@@ -116,11 +146,13 @@ export function SocialLinksField<T extends FieldValues>({
     // Choose the first available type that isn't used yet
     const available = options
       .map((o) => o.value)
-      .find((t) => !preventDuplicates || !usedTypes.has(t)) as SocialType | undefined;
+      .find((t) => !preventDuplicates || !usedTypes.has(t)) as
+      | SocialType
+      | undefined;
 
     append({
       type: (available ?? options[0].value) as any,
-      url: "",
+      url: '',
     } as any);
   };
 
@@ -135,8 +167,8 @@ export function SocialLinksField<T extends FieldValues>({
   const onTypeChange = (idx: number, newType: SocialType) => {
     if (preventDuplicates && usedTypes.has(newType)) {
       setError(`${name}.${idx}.type` as any, {
-        type: "manual",
-        message: "Already added this network.",
+        type: 'manual',
+        message: 'Already added this network.',
       });
       return;
     }
@@ -146,17 +178,19 @@ export function SocialLinksField<T extends FieldValues>({
   };
 
   return (
-    <div className={cn("space-y-2", className)}>
+    <div className={cn('space-y-2', className)}>
       <div>
         <Label className="font-medium">{label}</Label>
         {description && (
-          <p className="text-sm text-muted-foreground mt-1">{description}</p>
+          <p className="mt-1 text-sm text-muted-foreground">{description}</p>
         )}
       </div>
 
       <div className="space-y-3">
         {fields.length === 0 && (
-          <div className="text-sm text-muted-foreground">No socials added yet.</div>
+          <div className="text-sm text-muted-foreground">
+            No socials added yet.
+          </div>
         )}
 
         {fields.map((field, idx) => {
@@ -170,12 +204,12 @@ export function SocialLinksField<T extends FieldValues>({
 
           const placeholder =
             options.find((o) => o.value === selected)?.placeholder ||
-            "https://…";
+            'https://…';
 
           return (
             <div
               key={field.id}
-              className="grid grid-cols-1 md:grid-cols-[220px_1fr_96px] gap-2 items-start"
+              className="grid grid-cols-1 items-start gap-2 md:grid-cols-[220px_1fr_96px]"
             >
               {/* Type */}
               <Controller
@@ -196,7 +230,11 @@ export function SocialLinksField<T extends FieldValues>({
                           <SelectItem
                             key={o.value}
                             value={o.value}
-                            disabled={preventDuplicates && usedTypes.has(o.value) && o.value !== selected}
+                            disabled={
+                              preventDuplicates &&
+                              usedTypes.has(o.value) &&
+                              o.value !== selected
+                            }
                           >
                             {o.label}
                           </SelectItem>
@@ -204,7 +242,9 @@ export function SocialLinksField<T extends FieldValues>({
                       </SelectContent>
                     </Select>
                     {rowError?.type?.message && (
-                      <p className="text-xs text-destructive">{rowError.type.message}</p>
+                      <p className="text-xs text-destructive">
+                        {rowError.type.message}
+                      </p>
                     )}
                   </div>
                 )}
@@ -219,10 +259,12 @@ export function SocialLinksField<T extends FieldValues>({
                     <Label className="sr-only">URL</Label>
                     <div className="relative">
                       <Input
-                        className="pr-9 rounded-[10px]"
+                        className="rounded-[10px] pr-9"
                         placeholder={placeholder}
-                        value={f.value || ""}
-                        onChange={(e: React.ChangeEvent<HTMLInputElement>) => {
+                        value={f.value || ''}
+                        onChange={(
+                          e: React.ChangeEvent<HTMLInputElement>,
+                        ) => {
                           const v = e.target.value;
                           f.onChange(v);
                           // Clear error as user types
@@ -234,18 +276,20 @@ export function SocialLinksField<T extends FieldValues>({
                           const v = e.target.value;
                           if (!isUrlish(v)) {
                             setError(`${name}.${idx}.url` as any, {
-                              type: "validate",
-                              message: "Enter a valid URL",
+                              type: 'validate',
+                              message: 'Enter a valid URL',
                             });
                           }
                           onUrlBlur(idx, v);
                           f.onBlur();
                         }}
                       />
-                      <LinkIcon className="absolute right-2 top-1/2 -translate-y-1/2 size-4 text-muted-foreground" />
+                      <LinkIcon className="absolute right-2 top-1/2 size-4 -translate-y-1/2 text-muted-foreground" />
                     </div>
                     {rowError?.url?.message && (
-                      <p className="text-xs text-destructive">{rowError.url.message}</p>
+                      <p className="text-xs text-destructive">
+                        {rowError.url.message}
+                      </p>
                     )}
                   </div>
                 )}
@@ -256,10 +300,10 @@ export function SocialLinksField<T extends FieldValues>({
                 <Button
                   type="button"
                   variant="outline"
-                  className="w-full md:w-auto rounded-[10px]"
+                  className="rounded-[10px] w-full md:w-auto"
                   onClick={() => remove(idx)}
                 >
-                  <Trash2 className="size-4 mr-2" />
+                  <Trash2 className="mr-2 size-4" />
                   Remove
                 </Button>
               </div>
@@ -276,7 +320,7 @@ export function SocialLinksField<T extends FieldValues>({
           onClick={addRow}
           disabled={!canAdd}
         >
-          <Plus className="size-4 mr-2" />
+          <Plus className="mr-2 size-4" />
           Add social
         </Button>
         {!canAdd && (

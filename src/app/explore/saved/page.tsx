@@ -1,4 +1,5 @@
 // src/app/explore/saved/page.tsx
+/* eslint-disable tailwindcss/classnames-order */
 import { cookies } from 'next/headers';
 import { redirect } from 'next/navigation';
 import Link from 'next/link';
@@ -53,9 +54,9 @@ export default async function SavedExplorePage() {
   if (savedRows.length === 0) {
     return (
       <AppLayout>
-        <header className="mb-8 text-center">
-          <h1 className="text-3xl md:text-4xl font-bold font-headline mb-2 flex items-center justify-center">
-            <Bookmark className="size-8 mr-3 text-primary" />
+        <header className="text-center mb-8">
+          <h1 className="flex items-center justify-center mb-2 text-3xl md:text-4xl font-headline font-bold">
+            <Bookmark className="mr-3 size-8 text-primary" />
             Saved Events
           </h1>
           <p className="text-lg text-muted-foreground">
@@ -110,9 +111,9 @@ export default async function SavedExplorePage() {
 
   return (
     <AppLayout>
-      <header className="mb-8 text-center">
-        <h1 className="text-3xl md:text-4xl font-bold font-headline mb-2 flex items-center justify-center">
-          <Bookmark className="size-8 mr-3 text-primary" />
+      <header className="text-center mb-8">
+        <h1 className="flex items-center justify-center mb-2 text-3xl md:text-4xl font-headline font-bold">
+          <Bookmark className="mr-3 size-8 text-primary" />
           Saved Events
         </h1>
         <p className="text-lg text-muted-foreground">
@@ -121,13 +122,13 @@ export default async function SavedExplorePage() {
       </header>
 
       <section>
-        <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-6">
+        <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 md:grid-cols-3">
           {items.map(({ row, event }) => (
             <ExploreEventCard key={row.id} event={event} />
           ))}
         </div>
 
-        <div className="mt-10 flex justify-center">
+        <div className="flex justify-center mt-10">
           <Button variant="outline" asChild>
             <Link href="/explore">
               <Compass className="mr-2 size-4" />

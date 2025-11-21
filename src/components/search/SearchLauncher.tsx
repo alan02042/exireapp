@@ -3,12 +3,11 @@
 
 import { useEffect, useState } from "react";
 import clsx from "clsx";
-import { Button } from "@/components/ui/button";
 import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
 import { Search as SearchIcon } from "lucide-react";
 import GlobalSearch from "@/components/search/GlobalSearch";
 
-const ICON_SIZE =22;            // bigger icon
+const ICON_SIZE = 22;
 const STROKE_INACTIVE = 1.8;
 const STROKE_ACTIVE = 1.8;
 
@@ -46,8 +45,8 @@ export default function SearchLauncher() {
       aria-label="Open search"
       aria-expanded={open}
       className={clsx(
-        'relative size-8 rounded-full flex items-center justify-center',
-        'transition-colors transition-transform',
+        "relative size-8 rounded-full flex items-center justify-center",
+        "transition-all",        // ✅ replaces conflicting transitions
         colorClass,
         open && "scale-[1.06]"
       )}
@@ -60,7 +59,7 @@ export default function SearchLauncher() {
   return (
     <Popover open={open} onOpenChange={setOpen}>
       <PopoverTrigger asChild>{Trigger}</PopoverTrigger>
-        <PopoverContent
+      <PopoverContent
         side="bottom"
         align="end"
         sideOffset={10}
@@ -71,13 +70,13 @@ export default function SearchLauncher() {
         <GlobalSearch
           headerRight={
             <button
-              className="text-sm text-primary px-2 py-2"
+              className="text-sm text-primary p-2"   // ✅ shorthand
               onClick={() => setOpen(false)}
             >
               Cancel
             </button>
           }
-          headerRightClassName="basis-[20%] text-right"  // 80/20; use 30% for 70/30
+          headerRightClassName="basis-[20%] text-right"
         />
       </PopoverContent>
     </Popover>

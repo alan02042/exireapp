@@ -18,7 +18,7 @@ import { useClaims } from "@/lib/use-claims";
 const EventComposer = dynamic(() => import("@/components/events/EventComposer"), {
   ssr: false,
   loading: () => (
-    <div className="flex items-center justify-center h-40 text-muted-foreground">
+    <div className="flex h-40 items-center justify-center text-muted-foreground">
       <Loader2 className="mr-2 size-4 animate-spin" />
       Loading composer…
     </div>
@@ -55,7 +55,7 @@ export default function NewEventPage() {
 
   if (loading) {
     return (
-      <div className="flex items-center justify-center h-64 text-muted-foreground">
+      <div className="flex h-64 items-center justify-center text-muted-foreground">
         <Loader2 className="mr-2 size-4 animate-spin" />
         Checking your posting privileges…
       </div>
@@ -65,7 +65,7 @@ export default function NewEventPage() {
   if (!isAllowed) {
     // We’ve kicked off a redirect — render a minimal state while it happens.
     return (
-      <div className="flex items-center justify-center h-64 text-muted-foreground">
+      <div className="flex h-64 items-center justify-center text-muted-foreground">
         Redirecting to Explore…
       </div>
     );
@@ -76,7 +76,7 @@ export default function NewEventPage() {
     <div className="px-4 py-6">
       <Suspense
         fallback={
-          <div className="flex items-center justify-center h-40 text-muted-foreground">
+          <div className="flex h-40 items-center justify-center text-muted-foreground">
             <Loader2 className="mr-2 size-4 animate-spin" />
             Loading composer…
           </div>

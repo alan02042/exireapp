@@ -383,7 +383,7 @@ export function Comment({
               </div>
             </div>
           ) : (
-            <div className="text-sm leading-relaxed whitespace-pre-wrap break-words [overflow-wrap:anywhere]">
+            <div className="text-sm leading-relaxed whitespace-pre-wrap break-words">
               {parsedBody}
             </div>
           )}

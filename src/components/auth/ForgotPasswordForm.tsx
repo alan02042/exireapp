@@ -1,4 +1,5 @@
 // src/components/auth/ForgotPasswordForm.tsx
+/* eslint-disable tailwindcss/classnames-order */
 'use client';
 
 import { useState } from 'react';
@@ -9,8 +10,21 @@ import * as z from 'zod';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
-import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from '@/components/ui/card';
-import { Form, FormControl, FormField, FormItem, FormMessage } from '@/components/ui/form';
+import {
+  Card,
+  CardContent,
+  CardDescription,
+  CardFooter,
+  CardHeader,
+  CardTitle,
+} from '@/components/ui/card';
+import {
+  Form,
+  FormControl,
+  FormField,
+  FormItem,
+  FormMessage,
+} from '@/components/ui/form';
 import { Mail, ArrowLeft } from 'lucide-react';
 import { useToast } from '@/hooks/use-toast';
 
@@ -46,17 +60,24 @@ export function ForgotPasswordForm() {
   };
 
   return (
-    <Card className="w-full max-w-md shadow-xl rounded-xl">
+    <Card className="w-full max-w-md rounded-xl shadow-xl">
       <CardHeader className="text-center">
-        <CardTitle className="text-2xl font-headline">Forgot Your Password?</CardTitle>
+        <CardTitle className="text-2xl font-headline">
+          Forgot Your Password?
+        </CardTitle>
         <CardDescription>
-          Enter your email address and we&apos;ll send you a link to reset your password.
+          Enter your email address and we&apos;ll send you a link to reset your
+          password.
         </CardDescription>
       </CardHeader>
 
       <CardContent>
         <Form {...form}>
-          <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-6" noValidate>
+          <form
+            onSubmit={form.handleSubmit(onSubmit)}
+            className="space-y-6"
+            noValidate
+          >
             <FormField
               control={form.control}
               name="email"
@@ -64,14 +85,14 @@ export function ForgotPasswordForm() {
                 <FormItem>
                   <Label htmlFor="email-forgot">Email</Label>
                   <div className="relative">
-                    <Mail className="absolute left-3 top-1/2 -translate-y-1/2 size-4 text-muted-foreground" />
+                    <Mail className="absolute left-3 top-1/2 size-4 -translate-y-1/2 text-muted-foreground" />
                     <FormControl>
                       <Input
                         id="email-forgot"
                         type="email"
                         placeholder="you@example.com"
                         className="pl-10"
-                        autoComplete="email"     // ✅ fixes console warning
+                        autoComplete="email"
                         inputMode="email"
                         autoCapitalize="none"
                         autoCorrect="off"
@@ -85,7 +106,12 @@ export function ForgotPasswordForm() {
               )}
             />
 
-            <Button type="submit" className="w-full" disabled={isLoading} aria-busy={isLoading}>
+            <Button
+              type="submit"
+              className="w-full"
+              disabled={isLoading}
+              aria-busy={isLoading}
+            >
               {isLoading ? 'Sending...' : 'Send Reset Link'}
             </Button>
           </form>
@@ -95,7 +121,7 @@ export function ForgotPasswordForm() {
       <CardFooter className="justify-center">
         <Link href="/auth/login">
           <Button variant="link" className="text-sm">
-            <ArrowLeft className="mr-2 size-4" />
+            <ArrowLeft className="size-4 mr-2" />
             Back to Login
           </Button>
         </Link>

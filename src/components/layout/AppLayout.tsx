@@ -23,7 +23,6 @@ interface AppLayoutProps {
  */
 export default function AppLayout({ children, currentUserCountry }: AppLayoutProps) {
   const pathname = usePathname() || '';
-  const onAuthRoute = pathname.startsWith('/auth');
 
   const isMinimalPage =
     pathname.startsWith('/auth') ||

@@ -2,7 +2,6 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { getFirebaseAdmin, ensureAdminReady } from '@/lib/firebase-admin';
 import { USER_PROFILE_COLLECTION } from '@/lib/constants';
-import { toSerializable } from '@/lib/serialize';
 
 export const runtime = 'nodejs';
 export const dynamic = 'force-dynamic';
@@ -16,6 +15,17 @@ const baseHeaders = {
 
 function json(body: any, status = 200) {
   return NextResponse.json(body, { status, headers: baseHeaders });
+}
+
+function safeMillis(v: any): number | null {
+  try {
+    if (v && typeof v.toMillis === 'function') {
+      return v.toMillis();
+    }
+  } catch {
+    // ignore and fall through
+  }
+  return null;
 }
 
 export async function GET(
@@ -38,13 +48,29 @@ export async function GET(
 
     const snap = await adminDb.collection(col).doc(id).get();
 
+    // If the user document doesn't exist yet, return a minimal shell profile
     if (!snap.exists) {
       console.warn('[GET /api/users/[id]] not_found for id', id);
-      return json({ ok: false, reason: 'not_found' }, 404);
+
+      const profile = {
+        id,
+        uid: id,
+        exists: false,
+        profileComplete: false,
+      };
+
+      return json({ ok: true, profile }, 200);
     }
 
     const data = snap.data() || {};
-    const profile = toSerializable({ id: snap.id, ...data });
+
+    const profile = {
+      id: snap.id,
+      ...data,
+      // Safely convert Firestore Timestamp fields if present
+      createdAt: safeMillis((data as any).createdAt),
+      updatedAt: safeMillis((data as any).updatedAt),
+    };
 
     return json({ ok: true, profile }, 200);
   } catch (error: any) {

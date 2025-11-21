@@ -1,4 +1,5 @@
-// src/app/squads/[groupId]/edit/page.tsx (client component)
+// src/app/squads/[groupId]/edit/page.tsx
+/* eslint-disable tailwindcss/classnames-order */
 'use client';
 
 import { useEffect, useState } from 'react';

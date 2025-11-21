@@ -3,7 +3,6 @@
 
 import { Button } from '@/components/ui/button';
 import type { ProfileType, ProfileViewMode } from '@/types/profile';
-import type { UserProfile } from '@/types/user';
 import Link from 'next/link';
 import { FollowButton } from '@/components/profile/FollowButton';
 import { MessageButton } from '@/components/profile/MessageButton';

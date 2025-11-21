@@ -115,7 +115,8 @@ export default function MessagesPage() {
         partnerId,
         name: partner?.name ?? 'Unknown user',
         avatarUrl: partner?.avatarUrl ?? partner?.photoURL ?? undefined,
-        lastText: typeof last?.content === 'string' ? last.content : 'No messages yet',
+        lastText:
+          typeof last?.content === 'string' ? last.content : 'No messages yet',
         lastAt: ts,
         unread,
         raw: c,
@@ -153,11 +154,11 @@ export default function MessagesPage() {
    * Render
    * ------------------------------------------------------------------ */
   return (
-    <div className="container mx-auto max-w-3xl px-4 pb-24 pt-6">
+    <div className="container mx-auto max-w-3xl px-4 pt-6 pb-24">
       {/* Sticky header */}
       <div className="sticky top-16 z-40 bg-background/80 backdrop-blur supports-[backdrop-filter]:bg-background/60">
         <div className="flex items-center justify-between py-3">
-          <h1 className="text-2xl font-headline font-bold flex items-center gap-2">
+          <h1 className="flex items-center gap-2 text-2xl font-headline font-bold">
             <MessageSquare className="size-6" />
             Chats
           </h1>
@@ -170,35 +171,42 @@ export default function MessagesPage() {
 
         {/* Search */}
         <div className="relative pb-3">
-          <Search className="absolute left-3 top-1/3 size-4 -translate-y-1/2 opacity-60" />
+          <Search className="absolute left-3 top-1/2 size-4 -translate-y-1/2 opacity-60" />
           <Input
             value={query}
-            onChange={(e: React.ChangeEvent<HTMLInputElement>) => setQuery(e.target.value)}
+            onChange={(e: React.ChangeEvent<HTMLInputElement>) =>
+              setQuery(e.target.value)
+            }
             placeholder="Search messages"
-            className="pl-9 rounded-xl"
+            className="rounded-xl pl-9"
           />
         </div>
 
         {/* Tabs (pill filters) */}
         <div className="flex gap-2 pb-3">
-          {([
-            { key: 'all', label: 'All' },
-            { key: 'unread', label: 'Unread' },
-            { key: 'requests', label: 'Requests' },
-          ] as { key: TabKey; label: string }[]).map((t) => (
+          {(
+            [
+              { key: 'all', label: 'All' },
+              { key: 'unread', label: 'Unread' },
+              { key: 'requests', label: 'Requests' },
+            ] as { key: TabKey; label: string }[]
+          ).map((t) => (
             <button
               key={t.key}
               onClick={() => setActive(t.key)}
               className={cn(
-                'px-3 py-1.5 rounded-full text-sm transition border',
+                'rounded-full border px-3 py-1.5 text-sm transition',
                 active === t.key
-                  ? 'bg-primary text-primary-foreground border-primary'
-                  : 'bg-muted/50 hover:bg-muted border-transparent',
+                  ? 'border-primary bg-primary text-primary-foreground'
+                  : 'border-transparent bg-muted/50 hover:bg-muted',
               )}
             >
               <span className="align-middle">{t.label}</span>
               {t.key === 'unread' && unreadCount > 0 && (
-                <Badge variant="secondary" className="ml-2 h-5 px-1.5 rounded-full">
+                <Badge
+                  variant="secondary"
+                  className="ml-2 h-5 rounded-full px-1.5"
+                >
                   {unreadCount}
                 </Badge>
               )}
@@ -216,7 +224,7 @@ export default function MessagesPage() {
                 <Skeleton className="size-12 rounded-full" />
                 <div className="flex-1 space-y-2">
                   <Skeleton className="h-4 w-2/5" />
-                  <Skeleton className="size-3/5" />
+                  <Skeleton className="h-4 w-3/5" />
                 </div>
                 <Skeleton className="h-4 w-10" />
               </div>
@@ -229,24 +237,30 @@ export default function MessagesPage() {
                 <li key={row.id}>
                   <Link
                     href={`/messages/${row.partnerId}`}
-                    className="flex items-center gap-3 p-3 hover:bg-muted/60 focus-visible:bg-muted/60 transition"
+                    className="flex items-center gap-3 p-3 transition hover:bg-muted/60 focus-visible:bg-muted/60"
                   >
                     <UserAvatar
-                      user={{ name: row.name, avatarUrl: row.avatarUrl, photoURL: row.avatarUrl }}
+                      user={{
+                        name: row.name,
+                        avatarUrl: row.avatarUrl,
+                        photoURL: row.avatarUrl,
+                      }}
                       className="size-12 rounded-2xl"
                     />
-                    <div className="min-w-0 flex-1">
+                    <div className="flex-1 min-w-0">
                       <div className="flex items-center gap-2">
-                        <span className="font-semibold truncate">{row.name}</span>
+                        <span className="truncate font-semibold">
+                          {row.name}
+                        </span>
                         {row.unread && (
-                          <span className="ml-1 inline-block size-2 rounded-full bg-primary" />
+                          <span className="inline-block size-2 rounded-full bg-primary ml-1" />
                         )}
                       </div>
-                      <p className="text-sm text-muted-foreground line-clamp-1">
+                      <p className="line-clamp-1 text-sm text-muted-foreground">
                         {row.lastText}
                       </p>
                     </div>
-                    <div className="pl-2 text-xs tabular-nums text-muted-foreground">
+                    <div className="pl-2 text-xs text-muted-foreground tabular-nums">
                       {formatWhen(row.lastAt)}
                     </div>
                   </Link>
@@ -262,7 +276,7 @@ export default function MessagesPage() {
       {/* Floating Action Button (mobile-first) */}
       <Link
         href="/messages/new"
-        className="fixed bottom-20 right-5 md:right-8 md:bottom-8 inline-flex size-14 items-center justify-center rounded-2xl shadow-lg bg-primary text-primary-foreground hover:opacity-95 focus-visible:ring-2"
+        className="fixed bottom-20 right-5 inline-flex size-14 items-center justify-center rounded-2xl bg-primary text-primary-foreground shadow-lg hover:opacity-95 focus-visible:ring-2 md:bottom-8 md:right-8"
         aria-label="Compose new message"
       >
         <Plus className="size-5" />

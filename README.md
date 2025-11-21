@@ -1,3 +1,4 @@
+
 # Exire - Your NextJS Social Adventure App
 
 This is a NextJS application built with Firebase, ready to be deployed.
